@@ -1,6 +1,8 @@
 // EditableGridDemo — Issue #20 EditableGrid: inline cell editing, validation, dirty tracking
 // Also showcases: Issue #19 (Toast, Alert, Progress), #53 (hover), #54 (shadows)
 
+@import "../sources.spec"
+
 surface EditableGridDemo() {
   @state {
     hasChanges: false

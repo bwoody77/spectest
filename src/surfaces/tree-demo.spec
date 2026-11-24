@@ -2,6 +2,8 @@
 // Also showcases: Issue #49 (sizing, overflow), #50 (positioned layout),
 //   #53 (hover/focus states), #54 (shadows), #55 (text styling), #56 (individual borders)
 
+@import "../sources.spec"
+
 surface TreeDemo() {
   @state {
     selectedNode: null

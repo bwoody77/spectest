@@ -2,6 +2,8 @@
 // Uses: Pagination (Issue #18), Skeleton (Issue #19), hover states (Issue #53),
 //   transitions (Issue #52), shadows (Issue #54), individual borders (Issue #56)
 
+@import "../sources.spec"
+
 surface TaskTable(selectedTask, view) {
   @state {
     filter: "all"

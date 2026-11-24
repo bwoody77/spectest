@@ -2,6 +2,8 @@
 // Uses: Alert (Issue #19), Badge (Issue #17), Card (Issue #17),
 //   hover states (Issue #53), transitions (Issue #52), text styling (Issue #55)
 
+@import "../sources.spec"
+
 surface NotificationsPanel {
   @source {
     notifications: NotificationsAPI

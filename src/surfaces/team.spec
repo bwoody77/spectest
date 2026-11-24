@@ -3,6 +3,8 @@
 //   responsive grid (Issue #58), hover states (Issue #53), transitions (Issue #52),
 //   shadows (Issue #54), transforms (Issue #54), Skeleton (Issue #19)
 
+@import "../sources.spec"
+
 surface TeamDirectory {
   @source {
     users: UsersAPI

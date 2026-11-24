@@ -2,6 +2,8 @@
 // Uses: Timeline (Issue #17), Card (Issue #17), Badge (Issue #17),
 //   hover states (Issue #53), transitions (Issue #52), Skeleton (Issue #19)
 
+@import "../sources.spec"
+
 surface ActivityFeed {
   @source {
     activityItems: ActivityAPI

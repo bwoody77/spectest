@@ -4,6 +4,8 @@
 //   gradients (Issue #54), shadows (Issue #54), transforms (Issue #54),
 //   hover states (Issue #53), transitions (Issue #52), text styling (Issue #55)
 
+@import "../sources.spec"
+
 surface AnalyticsView {
   @source {
     stats: StatsAPI

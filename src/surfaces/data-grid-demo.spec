@@ -2,6 +2,8 @@
 // Also showcases: Issue #49 (sizing, cursor), #52 (transitions), #53 (hover states),
 //   #54 (shadows), #55 (text styling), #56 (individual borders)
 
+@import "../sources.spec"
+
 surface DataGridDemo() {
   @state {
     selectedProduct: null
