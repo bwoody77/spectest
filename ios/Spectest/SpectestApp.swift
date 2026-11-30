@@ -12,9 +12,8 @@ enum NavDestination: String, CaseIterable, Identifiable {
   case team
   case activity, notifications
   case perfgrid, perfsignals, reactivityperf
-  case landing2
   case themepreview
-  case charts, drag, formdemo, routing, mobiledemo
+  case charts, drag, formdemo, routing, mobiledemo, layouts
   case featuretest
   case settings
 
@@ -36,13 +35,13 @@ enum NavDestination: String, CaseIterable, Identifiable {
     case .perfgrid: return "Grid 10K"
     case .perfsignals: return "Signal Test"
     case .reactivityperf: return "Reactivity Perf"
-    case .landing2: return "Landing Page"
     case .themepreview: return "Theme Preview"
     case .charts: return "Charts"
     case .drag: return "Drag & Drop"
     case .formdemo: return "Form Validation"
     case .routing: return "Routing"
     case .mobiledemo: return "Mobile Demo"
+    case .layouts: return "Layout Packages"
     case .featuretest: return "Feature Test (P1-P8)"
     case .settings: return "Settings"
     }
@@ -64,13 +63,13 @@ enum NavDestination: String, CaseIterable, Identifiable {
     case .perfgrid: return "bolt.fill"
     case .perfsignals: return "waveform.path.ecg"
     case .reactivityperf: return "bolt.fill"
-    case .landing2: return "arrow.triangle.branch"
     case .themepreview: return "paintpalette.fill"
     case .charts: return "chart.bar.fill"
     case .drag: return "tablecells.fill"
     case .formdemo: return "pencil.and.list.clipboard"
     case .routing: return "arrow.triangle.branch"
     case .mobiledemo: return "iphone"
+    case .layouts: return "tablecells.fill"
     case .featuretest: return "checkmark.seal.fill"
     case .settings: return "gearshape.fill"
     }
@@ -84,9 +83,8 @@ enum NavDestination: String, CaseIterable, Identifiable {
       ("People", [.team]),
       ("Monitoring", [.activity, .notifications]),
       ("Performance", [.perfgrid, .perfsignals, .reactivityperf]),
-      ("Marketing", [.landing2]),
       ("Design", [.themepreview]),
-      ("Components", [.charts, .drag, .formdemo, .routing, .mobiledemo]),
+      ("Components", [.charts, .drag, .formdemo, .routing, .mobiledemo, .layouts]),
       ("Testing", [.featuretest]),
       ("System", [.settings]),
     ]
@@ -142,7 +140,7 @@ struct ContentDestinationView: View {
         TaskTableView()
       }
     case .analytics: AnalyticsViewView()
-    case .detail: TaskTableView()
+    case .detail: TaskDetailView()
     case .create: TaskFormView()
     case .wizard: TaskWizardView()
     case .datagrid: DataGridDemoView()
@@ -151,16 +149,16 @@ struct ContentDestinationView: View {
     case .team: TeamDirectoryView()
     case .activity: ActivityFeedView()
     case .notifications: NotificationsPanelView()
-    case .perfgrid: DataGridDemoView()
-    case .perfsignals: FeatureTestView()
-    case .reactivityperf: PerfGridView()
-    case .landing2: ThemePreviewView() // placeholder
-    case .themepreview: ThemeBuilderView()
+    case .perfgrid: PerfGridView()
+    case .perfsignals: PerfSignalsView()
+    case .reactivityperf: ReactivityPerfView()
+    case .themepreview: ThemePreviewView()
     case .charts: ChartDemoView()
     case .drag: DragDemoView()
-    case .formdemo: TaskFormView()
+    case .formdemo: FormDemoView()
     case .routing: RoutingDemoView()
-    case .mobiledemo: DataGridDemoView()
+    case .mobiledemo: MobileDemoView()
+    case .layouts: LayoutsDemoView()
     case .featuretest: FeatureTestView()
     case .settings: SettingsPanelView()
     }
@@ -235,13 +233,13 @@ private let moreDestinations: [NavDestination] = [
   .perfgrid,
   .perfsignals,
   .reactivityperf,
-  .landing2,
   .themepreview,
   .charts,
   .drag,
   .formdemo,
   .routing,
   .mobiledemo,
+  .layouts,
   .featuretest,
   .settings,
 ]

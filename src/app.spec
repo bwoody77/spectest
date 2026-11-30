@@ -55,8 +55,8 @@
 @import { FeatureTest } from "./surfaces/feature-test.spec"
 @import { MobileDemo } from "./surfaces/mobile-demo.spec"
 @import { LayoutsDemo } from "./surfaces/layouts-demo.spec"
-// @import { PerfGrid } from "./surfaces/perf-grid.spec"
-// @import { PerfSignals } from "./surfaces/perf-signals.spec"
+@import { PerfGrid } from "./surfaces/perf-grid.spec"
+@import { PerfSignals } from "./surfaces/perf-signals.spec"
 
 // Internationalization
 @i18n {
@@ -93,8 +93,8 @@
       {id: "notifications", label: "Notifications", icon: "bell", surface: NotificationsPanel}
     ]},
     {heading: "Performance", items: [
-      {id: "perfgrid", label: "Grid 10K", icon: "zap"},
-      {id: "perfsignals", label: "Signal Test", icon: "activity"},
+      {id: "perfgrid", label: "Grid 10K", icon: "zap", surface: PerfGrid},
+      {id: "perfsignals", label: "Signal Test", icon: "activity", surface: PerfSignals},
       {id: "reactivityperf", label: "Reactivity Perf", icon: "zap", surface: ReactivityPerf}
     ]},
     {heading: "Design", items: [
@@ -522,7 +522,7 @@ surface App {
         layout: horizontal, gap: spacing.2
         textInput(builderSaveName) {
           placeholder: 'Theme name to save as...'
-          on change(value): { setBuilderSaveName(value) }
+          on change(value): { setBuilderSaveName(value.target.value) }
         }
         Button(label: 'Save', variant: 'primary', disabled: builderSaveName == '') {
           on click: saveBuilderTheme()
