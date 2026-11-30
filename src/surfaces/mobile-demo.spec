@@ -1,4 +1,4 @@
-surface MobileDemo(api) {
+surface MobileDemo() {
   @state {
     activeTab: "home"
     sheetOpen: false

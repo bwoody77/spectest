@@ -601,7 +601,7 @@ surface App {
         aria-label: "Dashboard"
         visibility: showDashboard
         layout: vertical, gap: spacing.5
-        StatsBar(statsTotal, statsDone, statsInProgress, statsTodo, themePreset)
+        StatsBar(statsTotal, statsDone, statsInProgress, statsTodo)
         TaskTable(selectedTask, view)
       }
 
@@ -618,7 +618,7 @@ surface App {
         role: "region"
         aria-label: "Create task"
         visibility: showCreate
-        TaskForm(themePreset)
+        TaskForm()
       }
 
       // Wizard view with Stepper (Issue #18)
@@ -675,7 +675,7 @@ surface App {
         role: "region"
         aria-label: "Product catalog"
         visibility: showDataGrid
-        DataGridDemo(themePreset)
+        DataGridDemo()
       }
 
       // EditableGrid view (Issue #20)
@@ -683,7 +683,7 @@ surface App {
         role: "region"
         aria-label: "Editable inventory"
         visibility: showEditGrid
-        EditableGridDemo(themePreset)
+        EditableGridDemo()
       }
 
       // Tree view (Issue #17)
@@ -691,7 +691,7 @@ surface App {
         role: "region"
         aria-label: "Category browser"
         visibility: showTree
-        TreeDemo(themePreset)
+        TreeDemo()
       }
 
       // Theme Preview
