@@ -60,7 +60,12 @@ function startDev(args) {
 
 async function get(url, method = 'GET') {
   const res = await fetch(url, { method });
-  return { status: res.status, type: res.headers.get('content-type'), body: method === 'HEAD' ? '' : await res.text() };
+  return {
+    status: res.status,
+    type: res.headers.get('content-type'),
+    cache: res.headers.get('cache-control'),
+    body: method === 'HEAD' ? '' : await res.text(),
+  };
 }
 
 describe('dev.mjs --api-port', () => {
@@ -92,6 +97,12 @@ describe('dev.mjs --api-port', () => {
     const origin = await get(`http://localhost:${port}/src/api-origin.mjs`);
     expect(origin.status).toBe(200);
     expect(origin.type).toMatch(/javascript/);
+
+    // A rebuilt bundle reaches the page on one reload (spec#241); the headers on
+    // every path are held in prod-server.test.mjs.
+    expect(page.cache).toBe('no-store');
+    expect(origin.cache).toBe('no-store');
+    expect((await get(`http://localhost:${port}/bundle.js`)).cache).toBe('no-store');
   }, 180_000);
 
   it('the port module it writes is gitignored', () => {

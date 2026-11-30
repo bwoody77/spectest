@@ -26,13 +26,9 @@
 
 import { spawn } from 'node:child_process';
 import { createConnection } from 'node:net';
-import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gzip } from 'node:zlib';
-import { promisify } from 'node:util';
 import {
   DEFAULT_API_PORT,
   DEFAULT_CLIENT_PORT,
@@ -45,8 +41,8 @@ import {
   apiPortModuleSource,
   writeApiPortModule,
 } from './scripts/dev-ports.mjs';
+import { createProdServer } from './scripts/prod-server.mjs';
 
-const gzipAsync = promisify(gzip);
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const PID_FILE = process.env.SPECTEST_DEV_PIDFILE || join(ROOT, '.dev-pids.json');
 const SPEC_BIN = join(ROOT, 'node_modules', '@spec', 'cli', 'bin', 'spec.js');
@@ -271,58 +267,8 @@ else {
 </body>
 </html>`;
 
-  // --- Static file server ---
-  const server = createServer(async (req, res) => {
-    const url = req.url ?? '/';
-
-    if (url === '/bundle.js') {
-      try {
-        const content = await readFile(join(distDir, 'bundle.js'));
-        const acceptGzip = (req.headers['accept-encoding'] || '').includes('gzip');
-        if (acceptGzip) {
-          const compressed = await gzipAsync(content);
-          res.writeHead(200, { 'Content-Type': 'application/javascript', 'Content-Encoding': 'gzip' });
-          res.end(compressed);
-        } else {
-          res.writeHead(200, { 'Content-Type': 'application/javascript' });
-          res.end(content);
-        }
-      } catch {
-        res.writeHead(404);
-        res.end('Not found');
-      }
-      return;
-    }
-
-    if (url === '/src/api-origin.mjs') {
-      try {
-        const content = await readFile(join(ROOT, 'src', 'api-origin.mjs'));
-        res.writeHead(200, { 'Content-Type': 'application/javascript' });
-        res.end(content);
-      } catch {
-        res.writeHead(404);
-        res.end('Not found');
-      }
-      return;
-    }
-
-    // Serve theme files from dist/themes/
-    if (url.startsWith('/themes/') && url.endsWith('.js')) {
-      try {
-        const content = await readFile(join(distDir, url));
-        res.writeHead(200, { 'Content-Type': 'application/javascript' });
-        res.end(content);
-      } catch {
-        res.writeHead(404);
-        res.end('Not found');
-      }
-      return;
-    }
-
-    // Everything else → HTML shell
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end(PROD_HTML);
-  });
+  // --- Static file server (scripts/prod-server.mjs) ---
+  const server = createProdServer({ root: ROOT, distDir, html: PROD_HTML });
 
   server.on('error', (err) => {
     console.error(`  ERROR: app server could not listen on port ${CLIENT_PORT}: ${err.message}`);
