@@ -130,9 +130,17 @@ surface LayoutsDemo {
           padding-top: spacing.3
           border-top: borders.default
           layout: horizontal, gap: spacing.2, justify: center, align: center
-          text("Forgot password?") { style: type.body-sm, color: semantic.interactive, cursor: "pointer" }
+          block {
+            cursor: "pointer"
+            layout: horizontal
+            text("Forgot password?") { style: type.body-sm, color: semantic.interactive }
+          }
           text("\u00B7") { color: semantic.text-tertiary }
-          text("Create account") { style: type.body-sm, color: semantic.interactive, cursor: "pointer" }
+          block {
+            cursor: "pointer"
+            layout: horizontal
+            text("Create account") { style: type.body-sm, color: semantic.interactive }
+          }
         }
       }
     }
