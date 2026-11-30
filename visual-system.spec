@@ -142,7 +142,6 @@
 // 1. Dark — dark surfaces, light text, indigo interactive
 // ---------------------------------------------------------------------------
 @theme dark {
-  palette.primary: indigo
   semantic.surface: "#0f172a"
   semantic.surface-raised: "#1e293b"
   semantic.surface-hover: "#334155"
@@ -297,7 +296,6 @@
 // 2. MUI — Material Design inspired
 // ---------------------------------------------------------------------------
 @theme mui {
-  palette.primary: blue
   semantic.interactive: "#1976d2"
   semantic.interactive-hover: "#1565c0"
   semantic.interactive-active: "#0d47a1"
@@ -415,8 +413,6 @@
 // 3. shadcn — Minimal black/white, sharp corners
 // ---------------------------------------------------------------------------
 @theme shadcn {
-  palette.primary: zinc
-  palette.neutral: zinc
   semantic.interactive: "#18181b"
   semantic.interactive-hover: "#27272a"
   semantic.interactive-active: "#09090b"
@@ -542,7 +538,6 @@
 // 4. Cartoon — Warm, playful, thick borders, very rounded
 // ---------------------------------------------------------------------------
 @theme cartoon {
-  palette.primary: emerald
   semantic.interactive: "#2d6a4f"
   semantic.interactive-hover: "#1b4332"
   semantic.interactive-active: "#081c15"
@@ -692,7 +687,6 @@
 // 5. Illustration — Clean green accent, pill buttons
 // ---------------------------------------------------------------------------
 @theme illustration {
-  palette.primary: green
   semantic.interactive: "#52c41a"
   semantic.interactive-hover: "#389e0d"
   semantic.interactive-active: "#237804"
@@ -830,7 +824,6 @@
 // 6. Bootstrap — Classic Bootstrap feel
 // ---------------------------------------------------------------------------
 @theme bootstrap {
-  palette.primary: blue
   semantic.interactive: "#0d6efd"
   semantic.interactive-hover: "#0b5ed7"
   semantic.interactive-active: "#0a58ca"
@@ -944,7 +937,6 @@
 // 7. Glass — Frosted glass on purple gradient
 // ---------------------------------------------------------------------------
 @theme glass {
-  palette.primary: violet
   semantic.surface: "rgba(255,255,255,0.15)"
   semantic.surface-raised: "rgba(255,255,255,0.2)"
   semantic.surface-hover: "rgba(255,255,255,0.25)"
@@ -1107,7 +1099,6 @@
 // 8. Geek — Terminal/hacker matrix green on black
 // ---------------------------------------------------------------------------
 @theme geek {
-  palette.primary: green
   semantic.surface: "#0a0a0a"
   semantic.surface-raised: "#111111"
   semantic.surface-hover: "#1a1a1a"
@@ -1275,7 +1266,6 @@
 // 9. Nord — Arctic blue-gray, frost-blue accent
 // ---------------------------------------------------------------------------
 @theme nord {
-  palette.primary: blue
   semantic.surface: "#2E3440"
   semantic.surface-raised: "#3B4252"
   semantic.surface-hover: "#434C5E"
@@ -1433,7 +1423,6 @@
 // 10. Sunset — Warm golden-hour, coral-orange accent
 // ---------------------------------------------------------------------------
 @theme sunset {
-  palette.primary: orange
   semantic.surface: "#FFF8F1"
   semantic.surface-raised: "#FFFFFF"
   semantic.surface-hover: "#FFF0E1"
@@ -1587,7 +1576,6 @@
 // 11. Cyberpunk — Neon magenta/cyan on deep purple-black
 // ---------------------------------------------------------------------------
 @theme cyberpunk {
-  palette.primary: pink
   semantic.surface: "#0D001A"
   semantic.surface-raised: "#1A0033"
   semantic.surface-hover: "#2D0052"
@@ -1759,7 +1747,6 @@
 // 12. Sakura — Soft cherry blossom pink, rose accent
 // ---------------------------------------------------------------------------
 @theme sakura {
-  palette.primary: rose
   semantic.surface: "#FFF5F5"
   semantic.surface-raised: "#FFFFFF"
   semantic.surface-hover: "#FFE4E8"
@@ -1915,7 +1902,6 @@
 // 13. Dracula — Iconic developer dark theme
 // ---------------------------------------------------------------------------
 @theme dracula {
-  palette.primary: purple
   semantic.surface: "#282A36"
   semantic.surface-raised: "#343746"
   semantic.surface-hover: "#44475A"
@@ -2073,7 +2059,6 @@
 // 14. Ocean — Deep-sea navy/teal, aquamarine accent
 // ---------------------------------------------------------------------------
 @theme ocean {
-  palette.primary: teal
   semantic.surface: "#0C1929"
   semantic.surface-raised: "#132237"
   semantic.surface-hover: "#1B3048"
@@ -2234,7 +2219,6 @@
 // 15. Lavender — Soft purple elegance, violet accent
 // ---------------------------------------------------------------------------
 @theme lavender {
-  palette.primary: violet
   semantic.surface: "#F5F3FF"
   semantic.surface-raised: "#FFFFFF"
   semantic.surface-hover: "#EDE9FE"
@@ -2390,7 +2374,6 @@
 // 16. Brutalist — Raw, stark, zero-decoration
 // ---------------------------------------------------------------------------
 @theme brutalist {
-  palette.primary: slate
   semantic.surface: "#FFFFFF"
   semantic.surface-raised: "#FFFFFF"
   semantic.surface-hover: "#F0F0F0"
@@ -2558,7 +2541,6 @@
 // 17. Solarized — Ethan Schoonover's precision-calibrated palette
 // ---------------------------------------------------------------------------
 @theme solarized {
-  palette.primary: cyan
   semantic.surface: "#EEE8D5"
   semantic.surface-raised: "#FDF6E3"
   semantic.surface-hover: "#E8E0CC"
@@ -2712,7 +2694,6 @@
 // 18. Monokai — Iconic warm dark theme with vibrant accents
 // ---------------------------------------------------------------------------
 @theme monokai {
-  palette.primary: pink
   semantic.surface: "#272822"
   semantic.surface-raised: "#2E2F28"
   semantic.surface-hover: "#3E3D32"
@@ -2870,7 +2851,6 @@
 // 19. Earth — Organic, natural, terracotta accent
 // ---------------------------------------------------------------------------
 @theme earth {
-  palette.primary: orange
   semantic.surface: "#F5F0EB"
   semantic.surface-raised: "#FDFAF7"
   semantic.surface-hover: "#EDE5DB"
@@ -3024,7 +3004,6 @@
 // 20. Retro — Amber phosphor CRT terminal
 // ---------------------------------------------------------------------------
 @theme retro {
-  palette.primary: amber
   semantic.surface: "#0A0800"
   semantic.surface-raised: "#141200"
   semantic.surface-hover: "#1E1A00"
@@ -3196,7 +3175,6 @@
 // 21. Gruvbox — Retro groove, warm earthy dark
 // ---------------------------------------------------------------------------
 @theme gruvbox {
-  palette.primary: orange
   semantic.surface: "#282828"
   semantic.surface-raised: "#3C3836"
   semantic.surface-hover: "#504945"
@@ -3353,7 +3331,6 @@
 // 22. Catppuccin — Modern pastel dark (Mocha flavor)
 // ---------------------------------------------------------------------------
 @theme catppuccin {
-  palette.primary: purple
   semantic.surface: "#1E1E2E"
   semantic.surface-raised: "#313244"
   semantic.surface-hover: "#45475A"
@@ -3514,7 +3491,6 @@
 // 23. Newspaper — Editorial typography, restrained color
 // ---------------------------------------------------------------------------
 @theme newspaper {
-  palette.primary: slate
   semantic.surface: "#F5F1EB"
   semantic.surface-raised: "#FFFEF9"
   semantic.surface-hover: "#EDE8E0"
@@ -3671,7 +3647,6 @@
 // 24. Synthwave — 80s retrowave neon
 // ---------------------------------------------------------------------------
 @theme synthwave {
-  palette.primary: pink
   semantic.surface: "#241B2F"
   semantic.surface-raised: "#2E2440"
   semantic.surface-hover: "#3B3050"
@@ -3830,7 +3805,6 @@
 // 25. Rosé Pine — Warm rose-based palette on muted purple
 // ---------------------------------------------------------------------------
 @theme rose-pine {
-  palette.primary: rose
   semantic.surface: "#191724"
   semantic.surface-raised: "#1F1D2E"
   semantic.surface-hover: "#26233A"
@@ -3989,7 +3963,6 @@
 // 26. Cobalt — Deep blue with gold accents
 // ---------------------------------------------------------------------------
 @theme cobalt {
-  palette.primary: blue
   semantic.surface: "#15232D"
   semantic.surface-raised: "#1A2D3A"
   semantic.surface-hover: "#203848"
@@ -4148,7 +4121,6 @@
 // 27. Pastel — Soft pastel colors with purple accent
 // ---------------------------------------------------------------------------
 @theme pastel {
-  palette.primary: purple
   semantic.surface: "#F8F6FF"
   semantic.surface-raised: "#FFFFFF"
   semantic.surface-hover: "#F0ECF8"
@@ -4307,7 +4279,6 @@
 // 28. High-Contrast — Maximum accessibility, WCAG AAA
 // ---------------------------------------------------------------------------
 @theme high-contrast {
-  palette.primary: blue
   semantic.surface: "#FFFFFF"
   semantic.surface-raised: "#FFFFFF"
   semantic.surface-hover: "#E8E8E8"
@@ -4466,7 +4437,6 @@
 // 29. Stranger Things — Dark with red Upside Down accents
 // ---------------------------------------------------------------------------
 @theme stranger-things {
-  palette.primary: red
   semantic.surface: "#0C0808"
   semantic.surface-raised: "#181010"
   semantic.surface-hover: "#241818"
@@ -4625,7 +4595,6 @@
 // 30. MTG — Magic: The Gathering inspired, brown/gold parchment
 // ---------------------------------------------------------------------------
 @theme mtg {
-  palette.primary: amber
   semantic.surface: "#1C1712"
   semantic.surface-raised: "#262018"
   semantic.surface-hover: "#302820"
