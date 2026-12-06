@@ -140,7 +140,7 @@ surface WizardStep3 {
   text("Please review your task details and confirm submission.") { style: type.body-sm, color: semantic.text-secondary }
 
   // Info alert (Issue #19)
-  Alert(severity: "info", message: "All fields can be edited after creation.", title: "Editable Later")
+  Alert(tone: "info", message: "All fields can be edited after creation.", title: "Editable Later")
 
   Card() {
     block {

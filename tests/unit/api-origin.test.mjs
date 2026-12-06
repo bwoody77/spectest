@@ -78,7 +78,13 @@ describe('the port dev.mjs hands the page', () => {
 
   it('is written as a module the dev page imports', async () => {
     const src = apiPortModuleSource(4600);
-    const mod = await import('data:text/javascript,' + encodeURIComponent(src));
+    // @vite-ignore is load-bearing, not cosmetic. Without it vite warns that it
+    // cannot analyze this import() and draws a code frame for the warning, and
+    // vite 5.4's generateCodeFrame never returns when the frame runs past the
+    // last line of a CRLF file (git's autocrlf checkout on Windows). That
+    // spun vitest's main thread with no output, so a full `pnpm test` hung
+    // for six days from 2026-11-30 (spec#318).
+    const mod = await import(/* @vite-ignore */ 'data:text/javascript,' + encodeURIComponent(src));
     expect(mod.API_PORT).toBe(4600);
   });
 });

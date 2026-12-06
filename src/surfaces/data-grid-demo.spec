@@ -80,7 +80,7 @@ surface DataGridDemo() {
   // Error state with Alert
   block {
     visibility: productsError
-    Alert(severity: "error", message: "The product catalog could not be loaded.", title: "Failed to load products")
+    Alert(tone: "destructive", message: "The product catalog could not be loaded.", title: "Failed to load products")
   }
 
   // DataGrid — sorting, filtering, row selection
@@ -129,7 +129,7 @@ surface DataGridDemo() {
   }
 
   // Product detail Drawer
-  Drawer(open: drawerOpen, side: "right", width: "400px") {
+  Drawer(open: drawerOpen, width: "400px") {
     on close: closeDrawer()
 
     block {
@@ -146,7 +146,7 @@ surface DataGridDemo() {
       // Stock warning Alert
       block {
         visibility: stockWarning
-        Alert(severity: "warning", message: "This product has fewer than 10 units remaining.", title: "Low Stock")
+        Alert(tone: "warning", message: "This product has fewer than 10 units remaining.", title: "Low Stock")
       }
 
       // Detail cards using CSS Grid

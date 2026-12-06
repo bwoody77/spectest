@@ -579,10 +579,10 @@ surface ThemePreview() {
 
           text("Alerts") { style: type.heading-sm, color: semantic.text-primary }
 
-          Alert(severity: "success", message: "Operation completed.", title: "Success")
-          Alert(severity: "error", message: "Something went wrong.", title: "Error")
-          Alert(severity: "warning", message: "Cannot be undone.", title: "Warning")
-          Alert(severity: "info", message: "New features available.", title: "Info")
+          Alert(tone: "success", message: "Operation completed.", title: "Success")
+          Alert(tone: "destructive", message: "Something went wrong.", title: "Error")
+          Alert(tone: "warning", message: "Cannot be undone.", title: "Warning")
+          Alert(tone: "info", message: "New features available.", title: "Info")
         }
       }
 

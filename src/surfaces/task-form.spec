@@ -83,15 +83,17 @@ surface TaskForm() {
   // Success Alert
   block {
     visibility: successVisible
-    Alert(severity: "success", message: "Your new task has been added to the backlog.", title: "Task created!", dismissible: true) {
-      on dismiss: dismissSuccess()
+    Alert(tone: "success", message: "Your new task has been added to the backlog.", title: "Task created!") {
+      Button(label: "Dismiss", variant: "ghost", size: "xs") {
+        on click: dismissSuccess()
+      }
     }
   }
 
   // Error Alert
   block {
     visibility: hasError
-    Alert(severity: "error", message: error, title: "Submission failed")
+    Alert(tone: "destructive", message: error, title: "Submission failed")
   }
 
   // Form card with shadow and hover

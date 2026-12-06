@@ -210,6 +210,9 @@ else {
   // --- Compile ---
   console.log('\nCompiling (production)...');
   const compile = spawn(process.execPath, [SPEC_BIN, 'compile', '--mode', 'prod', '--standalone'], { cwd: ROOT, stdio: 'inherit' });
+  // Not own(): its normal exit is not a failure. Listed so a Ctrl+C or a stop
+  // during the compile ends it too (spec#318).
+  children.push(compile);
 
   const compileOk = await new Promise((resolve) => {
     compile.on('close', (code) => resolve(code === 0));

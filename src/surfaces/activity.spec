@@ -71,7 +71,7 @@ surface ActivityFeed {
   // Error
   block {
     visibility: activityItemsError
-    Alert(severity: "error", message: "Could not retrieve the activity feed.", title: "Failed to load activity")
+    Alert(tone: "destructive", message: "Could not retrieve the activity feed.", title: "Failed to load activity")
   }
 
   // Empty state (Issue #17)

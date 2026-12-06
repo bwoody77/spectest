@@ -1,0 +1,5 @@
+# Keep JS/MJS LF on every checkout, Windows autocrlf included. vite 5.4 (under
+# vitest 1.6) draws a warning code frame that never returns on a CRLF file
+# with an unanalyzable import(), which hung `pnpm test` for six days (spec#318).
+*.js text eol=lf
+*.mjs text eol=lf

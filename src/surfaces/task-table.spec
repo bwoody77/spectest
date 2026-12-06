@@ -81,7 +81,7 @@ surface TaskTable(selectedTask, view) {
   // Error display with Alert
   block {
     visibility: tasksError
-    Alert(severity: "error", message: "The task list could not be retrieved from the server.", title: "Failed to load tasks")
+    Alert(tone: "destructive", message: "The task list could not be retrieved from the server.", title: "Failed to load tasks")
   }
 
   // Task rows with hover effects and transitions

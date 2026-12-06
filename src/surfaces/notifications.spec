@@ -43,7 +43,7 @@ surface NotificationsPanel {
   // Summary banner with Alert (Issue #19)
   block {
     visibility: hasUnread
-    Alert(severity: "info", message: "Review your notifications below to stay up to date.", title: "You have unread notifications")
+    Alert(tone: "info", message: "Review your notifications below to stay up to date.", title: "You have unread notifications")
   }
 
   // Filters
@@ -85,7 +85,7 @@ surface NotificationsPanel {
   // Error
   block {
     visibility: notificationsError
-    Alert(severity: "error", message: "Could not retrieve notifications from the server.", title: "Failed to load notifications")
+    Alert(tone: "destructive", message: "Could not retrieve notifications from the server.", title: "Failed to load notifications")
   }
 
   // Notification rows with hover

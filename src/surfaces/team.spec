@@ -75,7 +75,7 @@ surface TeamDirectory {
   // Error
   block {
     visibility: usersError
-    Alert(severity: "error", message: "Could not retrieve team member data.", title: "Failed to load team directory")
+    Alert(tone: "destructive", message: "Could not retrieve team member data.", title: "Failed to load team directory")
   }
 
   // User cards with responsive grid (Issue #58) and hover states (Issue #53)

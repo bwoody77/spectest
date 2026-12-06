@@ -61,7 +61,7 @@ surface TreeDemo() {
   // Error
   block {
     visibility: categoriesError
-    Alert(severity: "error", message: "Could not load the category tree.", title: "Failed to load categories")
+    Alert(tone: "destructive", message: "Could not load the category tree.", title: "Failed to load categories")
   }
 
   // Split layout: tree on left, detail on right

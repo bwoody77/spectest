@@ -64,8 +64,10 @@ surface SettingsPanel {
   // Success Alert (Issue #19)
   block {
     visibility: savedVisible
-    Alert(severity: "success", message: "Your preferences have been updated.", title: "Settings saved!", dismissible: true) {
-      on dismiss: dismissSaved()
+    Alert(tone: "success", message: "Your preferences have been updated.", title: "Settings saved!") {
+      Button(label: "Dismiss", variant: "ghost", size: "xs") {
+        on click: dismissSaved()
+      }
     }
   }
 

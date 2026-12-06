@@ -6,9 +6,15 @@
  * These start the real dev.mjs on free ports, in dev and in prod mode. Each run
  * records its servers in a temp pid file, and afterEach stops exactly those
  * (a kill of dev.mjs on Windows does not reach its children).
+ *
+ * A dev.mjs that never prints its banner (a compile or server that stalls)
+ * fails within READY_MS, under the test's own timeout, and afterEach then
+ * kills dev.mjs's whole process tree: the prod compile it spawned and that
+ * compile's esbuild service are in no pid file, and on Windows they would
+ * otherwise outlive the run holding this worker's stdout pipe open (spec#318).
  */
 import { describe, it, expect, afterEach } from 'vitest';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:net';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -19,13 +25,36 @@ import { stopOwnLeftovers, API_PORT_MODULE } from '../../scripts/dev-ports.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DEV_MJS = join(ROOT, 'dev.mjs');
 
+// The banner must show within this, well under each test's 180 s timeout, so a
+// stalled start fails the test with dev.mjs's output instead of timing out.
+const READY_MS = 150_000;
+
 const runs = [];
 afterEach(async () => {
   for (const { child, pidFile } of runs.splice(0)) {
     await stopOwnLeftovers(pidFile);
-    try { child.kill(); } catch {}
+    await killTree(child);
   }
-});
+}, 60_000);
+
+/** Kill dev.mjs and everything under it, and wait until it has exited. */
+async function killTree(child) {
+  if (child.exitCode === null && child.signalCode === null) {
+    const exited = new Promise((resolve) => child.once('exit', resolve));
+    try {
+      if (process.platform === 'win32') {
+        execFileSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore', timeout: 15_000 });
+      } else {
+        process.kill(-child.pid, 'SIGKILL'); // spawned detached: its own process group
+      }
+    } catch {
+      try { child.kill('SIGKILL'); } catch {}
+    }
+    await Promise.race([exited, new Promise((r) => setTimeout(r, 5_000))]);
+  }
+  child.stdout?.destroy();
+  child.stderr?.destroy();
+}
 
 function freePort() {
   return new Promise((resolve, reject) => {
@@ -44,17 +73,21 @@ function startDev(args) {
   const child = spawn(process.execPath, [DEV_MJS, ...args], {
     cwd: ROOT,
     env: { ...process.env, SPECTEST_DEV_PIDFILE: pidFile },
+    detached: process.platform !== 'win32',
   });
   runs.push({ child, pidFile });
   let out = '';
   return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      reject(new Error(`dev.mjs printed no ready banner in ${READY_MS / 1000} s:\n${out}`));
+    }, READY_MS);
     const onData = (d) => {
       out += d;
-      if (out.includes('Press Ctrl+C')) resolve(out);
+      if (out.includes('Press Ctrl+C')) { clearTimeout(timer); resolve(out); }
     };
     child.stdout.on('data', onData);
     child.stderr.on('data', onData);
-    child.once('exit', (code) => reject(new Error(`dev.mjs exited ${code}:\n${out}`)));
+    child.once('exit', (code) => { clearTimeout(timer); reject(new Error(`dev.mjs exited ${code}:\n${out}`)); });
   });
 }
 

@@ -85,7 +85,7 @@ surface EditableGridDemo() {
     // Dirty changes alert
     block {
       visibility: hasChanges
-      Alert(severity: "info", message: "You have modified cells. Click Save to persist.", title: "Unsaved changes")
+      Alert(tone: "info", message: "You have modified cells. Click Save to persist.", title: "Unsaved changes")
     }
   }
 
