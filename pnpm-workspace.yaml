@@ -1,0 +1,6 @@
+# Settings only: spectest is a single package, not a workspace. pnpm 10 reads
+# patchedDependencies here. The vite patch stops vite 5.4.21's code frame from
+# looping forever on a CRLF file (bwoody77/spec#320, #322); it is spec's
+# patches/vite@5.4.21.patch, byte for byte.
+patchedDependencies:
+  vite@5.4.21: patches/vite@5.4.21.patch

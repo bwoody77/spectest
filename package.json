@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",
-    "@spec/cli": "file:../spec/packages/cli",
+    "@spec/cli": "link:../spec/packages/cli",
     "vitest": "^1.6.1"
   }
 }

@@ -1,0 +1,77 @@
+diff --git a/dist/node/chunks/dep-BK3b2jBa.js b/dist/node/chunks/dep-BK3b2jBa.js
+index 7992b2f430e08577b7b4ae9e9d28c0d306707ca7..b8924560ef7abe06ab7da54daeae02705e112766 100644
+--- a/dist/node/chunks/dep-BK3b2jBa.js
++++ b/dist/node/chunks/dep-BK3b2jBa.js
+@@ -16960,6 +16960,13 @@ function isFilePathESM(filePath, packageCache) {
+ }
+ const splitRE = /\r?\n/g;
+ const range = 2;
++// [spec patch, vite 5.4.21] Count each line break at its real length, so a
++// CRLF source (CR LF is 2) does not leave these counts one short per line.
++// generateCodeFrame looped forever once `end` passed the short count
++// (bwoody77/spec#320; patches/vite@5.4.21.patch).
++function lineBreakLengths(source) {
++  return (source.match(splitRE) || []).map((b) => b.length);
++}
+ function pad$1(source, n = 2) {
+   const lines = source.split(splitRE);
+   return lines.map((l) => ` `.repeat(n) + l).join(`
+@@ -16968,10 +16975,11 @@ function pad$1(source, n = 2) {
+ function posToNumber(source, pos) {
+   if (typeof pos === "number") return pos;
+   const lines = source.split(splitRE);
++  const breaks = lineBreakLengths(source);
+   const { line, column } = pos;
+   let start = 0;
+   for (let i = 0; i < line - 1 && i < lines.length; i++) {
+-    start += lines[i].length + 1;
++    start += lines[i].length + (breaks[i] ?? 1);
+   }
+   return start + column;
+ }
+@@ -16983,11 +16991,12 @@ function numberToPos(source, offset) {
+     );
+   }
+   const lines = source.split(splitRE);
++  const breaks = lineBreakLengths(source);
+   let counted = 0;
+   let line = 0;
+   let column = 0;
+   for (; line < lines.length; line++) {
+-    const lineLength = lines[line].length + 1;
++    const lineLength = lines[line].length + (breaks[line] ?? 1);
+     if (counted + lineLength >= offset) {
+       column = offset - counted + 1;
+       break;
+@@ -17003,13 +17012,15 @@ function generateCodeFrame(source, start = 0, end) {
+     source.length
+   );
+   const lines = source.split(splitRE);
++  const breaks = lineBreakLengths(source);
+   let count = 0;
+   const res = [];
+   for (let i = 0; i < lines.length; i++) {
+     count += lines[i].length;
+     if (count >= start) {
+       for (let j = i - range; j <= i + range || end > count; j++) {
+-        if (j < 0 || j >= lines.length) continue;
++        if (j >= lines.length) break;
++        if (j < 0) continue;
+         const line = j + 1;
+         res.push(
+           `${line}${" ".repeat(Math.max(3 - String(line).length, 0))}|  ${lines[j]}`
+@@ -17027,12 +17038,12 @@ function generateCodeFrame(source, start = 0, end) {
+             const length = Math.max(Math.min(end - count, lineLength), 1);
+             res.push(`   |  ` + "^".repeat(length));
+           }
+-          count += lineLength + 1;
++          count += lineLength + (breaks[j - 1] ?? 1);
+         }
+       }
+       break;
+     }
+-    count++;
++    count += breaks[i] ?? 1;
+   }
+   return res.join("\n");
+ }

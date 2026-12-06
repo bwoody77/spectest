@@ -3,3 +3,6 @@
 # with an unanalyzable import(), which hung `pnpm test` for six days (spec#318).
 *.js text eol=lf
 *.mjs text eol=lf
+# The vite patch must apply byte for byte, so it stays LF on a CRLF checkout too
+# (bwoody77/spec#322).
+patches/* text eol=lf
