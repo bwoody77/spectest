@@ -84,7 +84,6 @@ struct TaskDetailView: View {
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.task, task) { vm.task = task }; if !specSame(vm.view, view) { vm.view = view } }
-    .task(id: specPropsKey([task, view])) { if !specSame(vm.task, task) { vm.task = task }; if !specSame(vm.view, view) { vm.view = view } }
   }
 
   private var _specArm0: AnyView {

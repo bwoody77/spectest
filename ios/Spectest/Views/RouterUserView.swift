@@ -76,6 +76,5 @@ struct RouterUserView: View {
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.userId, userId) { vm.userId = userId } }
-    .task(id: specPropsKey([userId])) { if !specSame(vm.userId, userId) { vm.userId = userId } }
   }
 }

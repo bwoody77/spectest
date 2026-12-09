@@ -528,6 +528,7 @@ struct ThemePreviewView: View {
                 .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               TableView(columns: [["key": "name" as Any, "header": "Name" as Any] as [String: Any], ["key": "role" as Any, "header": "Role" as Any] as [String: Any], ["key": "status" as Any, "header": "Status" as Any] as [String: Any]] as [Any], rows: [["name": "Alice" as Any, "role": "Engineer" as Any, "status": "Active" as Any] as [String: Any], ["name": "Bob" as Any, "role": "Designer" as Any, "status": "Away" as Any] as [String: Any], ["name": "Carol" as Any, "role": "Manager" as Any, "status": "Active" as Any] as [String: Any]] as [Any], striped: true)
+                .environment(\.specMountFills, true)
             }
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
@@ -544,8 +545,7 @@ struct ThemePreviewView: View {
               }
               .frame(maxWidth: .infinity)
 
-              DisclosureGroup(specString("")) {
-              }
+              SpecAccordion(items: [["id": "1" as Any, "title": "What is Spec?" as Any, "content": "Spec is a declarative UI language that compiles to efficient JavaScript." as Any] as [String: Any], ["id": "2" as Any, "title": "How does theming work?" as Any, "content": "Themes use semantic tokens that map to your visual system palette." as Any] as [String: Any], ["id": "3" as Any, "title": "Is it production ready?" as Any, "content": "Spec is under active development with growing component coverage." as Any] as [String: Any]] as [Any], multiple: vm.accordionMultiple)
             }
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
@@ -774,7 +774,7 @@ struct ThemePreviewView: View {
                     .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   VStack(alignment: .leading, spacing: 0) {
-                    ProgressView(value: (vm.progressValue as? Double ?? 0) / 100.0)
+                    ProgressView(value: specProgressValue(specDouble(vm.progressValue), 0, 100), total: 100)
                       .tint(.accentColor)
                   }
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -787,7 +787,7 @@ struct ThemePreviewView: View {
                     .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   VStack(alignment: .leading, spacing: 0) {
-                    ProgressView(value: (vm.progressHalf as? Double ?? 0) / 100.0)
+                    ProgressView(value: specProgressValue(specDouble(vm.progressHalf), 0, 100), total: 100)
                       .tint(.accentColor)
                   }
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -818,8 +818,8 @@ struct ThemePreviewView: View {
               .padding(12)
               .background(specAlertColor(specString("success")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
               HStack(alignment: .top, spacing: 12) {
-                Image(systemName: specAlertIcon(specString("error")))
-                  .foregroundStyle(specAlertColor(specString("error")))
+                Image(systemName: specAlertIcon(specString("destructive")))
+                  .foregroundStyle(specAlertColor(specString("destructive")))
                 VStack(alignment: .leading, spacing: 4) {
                   Text(specString("Error")).font(.subheadline.weight(.semibold))
                   Text(specString("Something went wrong.")).font(.subheadline)
@@ -827,7 +827,7 @@ struct ThemePreviewView: View {
                 Spacer(minLength: 0)
               }
               .padding(12)
-              .background(specAlertColor(specString("error")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
+              .background(specAlertColor(specString("destructive")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
               HStack(alignment: .top, spacing: 12) {
                 Image(systemName: specAlertIcon(specString("warning")))
                   .foregroundStyle(specAlertColor(specString("warning")))
@@ -929,8 +929,7 @@ struct ThemePreviewView: View {
                 }
                 VStack(alignment: .leading, spacing: 4) {
                   Text(specString("Message")).font(.subheadline).foregroundStyle(.secondary).accessibilityHidden(true)
-                  SpecTextEditor(text: Binding(get: { vm.textareaValue as? String ?? "" }, set: { newValue in vm.textareaValue = newValue; let v: Any = newValue; vm.setTextarea(v) }))
-                  .frame(minHeight: 88)
+                  SpecTextEditor(text: Binding(get: { vm.textareaValue as? String ?? "" }, set: { newValue in vm.textareaValue = newValue; let v: Any = newValue; vm.setTextarea(v) }), placeholder: specString("Write here..."), lines: specTextareaLines(4))
                   .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(.separator)))
                   .specAccessibilityLabel(specFieldName("", "Message"))
                 }
@@ -959,6 +958,7 @@ struct ThemePreviewView: View {
                   SpecTextField(specString("Disabled"), text: .constant(specString("Read only")))
                   .textFieldStyle(.roundedBorder)
                   .specAccessibilityLabel(specFieldName("", "Disabled"))
+                  .disabled(specTruthy(true))
                 }
                 VStack(alignment: .leading, spacing: 4) {
                   if !specString("Pick a Date").isEmpty {
@@ -977,11 +977,12 @@ struct ThemePreviewView: View {
                           Text(specString(specGet(opt, "label")))
                           if !optSub.isEmpty { Text(optSub) }
                         }
+                        .disabled(specTruthy(specGet(opt, "disabled")))
                       }
                     } else {
                     Picker(specString("Dropdown"), selection: Binding(get: { specString(vm.selectValue) }, set: { newValue in vm.selectValue = newValue; let v: Any = newValue; vm.setSelect(v) })) {
                       ForEach(Array(specArr([["value": "react" as Any, "label": "React" as Any] as [String: Any], ["value": "vue" as Any, "label": "Vue" as Any] as [String: Any], ["value": "angular" as Any, "label": "Angular" as Any] as [String: Any], ["value": "svelte" as Any, "label": "Svelte" as Any] as [String: Any]] as [Any]).enumerated()), id: \.offset) { _, opt in
-                        Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value")))
+                        Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value"))).disabled(specTruthy(specGet(opt, "disabled")))
                       }
                     }
                     }
@@ -1343,6 +1344,8 @@ struct ThemePreviewView: View {
                   .navigationTitle(specString("Example Modal"))
                   .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { vm.modalOpen = false; vm.closeModal() } } }
                 }
+                .accessibilityElement(children: .contain)
+                .specAccessibilityLabel("Example Modal")
               }
             }
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
@@ -1389,6 +1392,8 @@ struct ThemePreviewView: View {
                   }
 
                 }
+                .accessibilityElement(children: .contain)
+                .specAccessibilityLabel("Navigation")
                 .presentationDetents([.medium, .large])
               }
             }
@@ -1468,7 +1473,7 @@ struct ThemePreviewView: View {
             .font(.title2)
             .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
-          HStack() {
+          HStack(alignment: .center, spacing: 0) {
             Text(specString("A"))
               .font(.caption.weight(.medium))
               .padding(.horizontal, 8)
@@ -1488,6 +1493,7 @@ struct ThemePreviewView: View {
               .foregroundStyle(specBadgeForeground(specString("warning")))
               .background(specBadgeBackground(specString("warning")), in: Capsule())
           }
+
         }
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
@@ -1598,11 +1604,12 @@ struct ThemePreviewView: View {
                     Text(specString(specGet(opt, "label")))
                     if !optSub.isEmpty { Text(optSub) }
                   }
+                  .disabled(specTruthy(specGet(opt, "disabled")))
                 }
               } else {
               Picker(specString("Framework"), selection: Binding(get: { specString(vm.select2Value) }, set: { newValue in vm.select2Value = newValue; let v: Any = newValue; vm.setSelect2(v) })) {
                 ForEach(Array(specArr([["value": "react" as Any, "label": "React" as Any] as [String: Any], ["value": "vue" as Any, "label": "Vue" as Any] as [String: Any], ["value": "angular" as Any, "label": "Angular" as Any] as [String: Any], ["value": "svelte" as Any, "label": "Svelte" as Any] as [String: Any]] as [Any]).enumerated()), id: \.offset) { _, opt in
-                  Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value")))
+                  Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value"))).disabled(specTruthy(specGet(opt, "disabled")))
                 }
               }
               }
@@ -1821,6 +1828,7 @@ struct ThemePreviewView: View {
               }
             })
           }
+          .specPercentHost()
           .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
           .specFrameHeight(CGFloat(300), alignment: .top)
           .frame(maxWidth: .infinity, alignment: .leading)

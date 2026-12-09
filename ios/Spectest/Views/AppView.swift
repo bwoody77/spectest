@@ -345,7 +345,7 @@ struct AppView: View {
                 if (vm.showWizard) as? Bool ?? false {
                   TaskWizardView()
                     .padding(CGFloat(0))
-                    .background(Color(hex: "surface-raised"))
+                    .background(ThemeManager.shared.color("surface-raised"))
                     .clipShape(RoundedRectangle(cornerRadius: CGFloat(0)))
                     .overlay(RoundedRectangle(cornerRadius: CGFloat(0)).stroke(Color.gray.opacity(0.2)))
                 }
@@ -537,6 +537,7 @@ struct AppView: View {
             .specFlexGrow(1)
             .specFullBasis(specString(vm.fullWidth) == "100%")
           }
+          .specPercentHost()
           .frame(maxHeight: .infinity, alignment: .leading)
           .clipped()
           .specFlexGrow(1)
@@ -562,6 +563,7 @@ struct AppView: View {
       .frame(maxWidth: .infinity, alignment: .leading)
       .background(ThemeManager.shared.color("gradient-app-background"))
       .clipped()
+      .environment(\.colorScheme, (specString(vm.appColorScheme) == "dark") ? .dark : .light)
     }
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .accessibilityLabel(specString("Main content"))

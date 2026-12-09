@@ -14,7 +14,7 @@ case specString("task_completed"): return "completed"
 case specString("deploy"): return "completed"
 default: return "active"
 } })() as Any] as [String: Any] }) }
-  let activityItemsSource = DataSource(endpoint: "http://localhost:4500/api/activity", method: "GET")
+  let activityItemsSource = DataSource(endpoint: "http://localhost:4500/api/activity", method: "GET", cacheTtl: 120)
   var activityItems: Any? { activityItemsSource.data }
   var activityItemsLoading: Bool { activityItemsSource.loading }
   var activityItemsError: String? { activityItemsSource.error }
@@ -94,8 +94,8 @@ struct ActivityFeedView: View {
       VStack(alignment: .leading, spacing: 0) {
         if (vm.activityItemsError) as? Bool ?? false {
           HStack(alignment: .top, spacing: 12) {
-            Image(systemName: specAlertIcon(specString("error")))
-              .foregroundStyle(specAlertColor(specString("error")))
+            Image(systemName: specAlertIcon(specString("destructive")))
+              .foregroundStyle(specAlertColor(specString("destructive")))
             VStack(alignment: .leading, spacing: 4) {
               Text(specString("Failed to load activity")).font(.subheadline.weight(.semibold))
               Text(specString("Could not retrieve the activity feed.")).font(.subheadline)
@@ -103,7 +103,7 @@ struct ActivityFeedView: View {
             Spacer(minLength: 0)
           }
           .padding(12)
-          .background(specAlertColor(specString("error")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
+          .background(specAlertColor(specString("destructive")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
         }
       }
 

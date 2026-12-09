@@ -137,6 +137,7 @@ struct SidebarView: View {
       .accessibilityLabel(specString("Sidebar navigation"))
       .specFullBasis(specString(((vm.collapsed) as? Bool ?? false ? vm.collapsedWidth : vm.width)) == "100%")
     }
+    .specPercentHost()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .specFullBasis(specString(((vm.collapsed) as? Bool ?? false ? vm.collapsedWidth : vm.width)) == "100%")
     .onChange(of: _specParamKey) { _, _ in
@@ -151,6 +152,5 @@ struct SidebarView: View {
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.sections, sections) { vm.sections = sections }; if !specSame(vm.activeItem, activeItem) { vm.activeItem = activeItem }; if !specSame(vm.collapsed, collapsed) { vm.collapsed = collapsed }; if !specSame(vm.width, width) { vm.width = width }; if !specSame(vm.collapsedWidth, collapsedWidth) { vm.collapsedWidth = collapsedWidth } }
-    .task(id: specPropsKey([sections, activeItem, collapsed, width, collapsedWidth])) { if !specSame(vm.sections, sections) { vm.sections = sections }; if !specSame(vm.activeItem, activeItem) { vm.activeItem = activeItem }; if !specSame(vm.collapsed, collapsed) { vm.collapsed = collapsed }; if !specSame(vm.width, width) { vm.width = width }; if !specSame(vm.collapsedWidth, collapsedWidth) { vm.collapsedWidth = collapsedWidth } }
   }
 }

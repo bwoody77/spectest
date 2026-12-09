@@ -46,6 +46,7 @@ struct SkeletonBlockView: View {
       }
       .specFullBasis(specString(vm.width) == "100%")
     }
+    .specPercentHost()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .specFullBasis(specString(vm.width) == "100%")
     .onChange(of: _specParamKey) { _, _ in
@@ -58,6 +59,5 @@ struct SkeletonBlockView: View {
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.width, width) { vm.width = width }; if !specSame(vm.height, height) { vm.height = height }; if !specSame(vm.radius, radius) { vm.radius = radius } }
-    .task(id: specPropsKey([width, height, radius])) { if !specSame(vm.width, width) { vm.width = width }; if !specSame(vm.height, height) { vm.height = height }; if !specSame(vm.radius, radius) { vm.radius = radius } }
   }
 }

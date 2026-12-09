@@ -13,7 +13,7 @@ final class EditableGridDemoViewModel {
   var productCount: Any { "\(specString(specLength(productList))) products" }
   var canSave: Any { ((hasChanges) as? Bool ?? false && ((!((saving) as? Bool ?? false))) as? Bool ?? false) }
   var showSaved: Any { saved }
-  let productsSource = DataSource(endpoint: "http://localhost:4500/api/products", method: "GET")
+  let productsSource = DataSource(endpoint: "http://localhost:4500/api/products", method: "GET", cacheTtl: 300)
   var products: Any? { productsSource.data }
   var productsLoading: Bool { productsSource.loading }
   var productsError: String? { productsSource.error }
@@ -73,8 +73,9 @@ struct EditableGridDemoView: View {
             if (vm.saving) as? Bool ?? false {
             VStack(alignment: .leading, spacing: 0) {
               if (vm.saving) as? Bool ?? false {
-                ProgressView(value: (vm.saveProgress as? Double ?? 0) / 100.0)
+                ProgressView(value: specProgressValue(specDouble(vm.saveProgress), 0, 100), total: 100)
                   .tint(.accentColor)
+                  .accessibilityLabel(specString("Saving..."))
               }
             }
 

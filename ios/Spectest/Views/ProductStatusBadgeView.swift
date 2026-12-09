@@ -50,6 +50,5 @@ default: return "neutral"
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.status, status) { vm.status = status } }
-    .task(id: specPropsKey([status])) { if !specSame(vm.status, status) { vm.status = status } }
   }
 }

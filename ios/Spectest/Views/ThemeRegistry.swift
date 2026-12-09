@@ -386,6 +386,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #0f172a, #1e293b)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #0f172a, #334155)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(129,140,248,0.15), rgba(129,140,248,0.05))",
+    "interactive-text": "#818cf8",
+    "interactive-bg": "#1b2144",
+    "borders-accent-error": "3px solid #fb7185",
+    "borders-accent-warning": "3px solid #fbbf24",
+    "borders-accent-success": "3px solid #34d399",
+    "borders-accent-interactive": "3px solid #818cf8",
+    "borders-accent-interactive-strong": "4px solid #818cf8",
+    "borders-section-accent": "2px solid #818cf830",
+    "borders-interactive": "1px solid #818cf84d",
+    "borders-warning": "1px solid #fbbf244d",
+    "borders-destructive": "1px solid #fb71854d",
+    "borders-subtle": "1px solid #5c7aa34d",
   ]) { _, new in new }
 
   static let muiTokens: [String: String] = defaultTokens.merging([
@@ -418,6 +430,12 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #f5f5f5, #e0e0e0)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #f5f5f5, #eeeeee)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(25,118,210,0.1), rgba(25,118,210,0.03))",
+    "interactive-text": "#176dc1",
+    "interactive-bg": "#e8f1fb",
+    "borders-accent-interactive": "3px solid #1976d2",
+    "borders-accent-interactive-strong": "4px solid #1976d2",
+    "borders-section-accent": "2px solid #1976d230",
+    "borders-interactive": "1px solid #1976d24d",
   ]) { _, new in new }
 
   static let shadcnTokens: [String: String] = defaultTokens.merging([
@@ -454,6 +472,12 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #f4f4f5, #e4e4e7)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #fafafa, #f4f4f5)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(24,24,27,0.05), rgba(24,24,27,0.02))",
+    "interactive-text": "#18181b",
+    "interactive-bg": "#f8f8f8",
+    "borders-accent-interactive": "3px solid #18181b",
+    "borders-accent-interactive-strong": "4px solid #18181b",
+    "borders-section-accent": "2px solid #18181b30",
+    "borders-interactive": "1px solid #18181b4d",
   ]) { _, new in new }
 
   static let cartoonTokens: [String: String] = defaultTokens.merging([
@@ -502,6 +526,12 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #fdf6ec, #e8d5b8)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #fdf6ec, #f0e0cc)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(45,106,79,0.15), rgba(45,106,79,0.05))",
+    "interactive-text": "#2d6a4f",
+    "interactive-bg": "#e9ede5",
+    "borders-accent-interactive": "3px solid #2d6a4f",
+    "borders-accent-interactive-strong": "4px solid #2d6a4f",
+    "borders-section-accent": "2px solid #2d6a4f30",
+    "borders-interactive": "1px solid #2d6a4f4d",
   ]) { _, new in new }
 
   static let illustrationTokens: [String: String] = defaultTokens.merging([
@@ -540,6 +570,12 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #fff9f0, #e8d8c0)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #fff9f0, #f0e4d0)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(82,196,26,0.15), rgba(82,196,26,0.05))",
+    "interactive-text": "#347d11",
+    "interactive-bg": "#eef4db",
+    "borders-accent-interactive": "3px solid #52c41a",
+    "borders-accent-interactive-strong": "4px solid #52c41a",
+    "borders-section-accent": "2px solid #52c41a30",
+    "borders-interactive": "1px solid #52c41a4d",
   ]) { _, new in new }
 
   static let bootstrapTokens: [String: String] = defaultTokens.merging([
@@ -571,6 +607,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #e2e3e5, #ced4da)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #f8f9fa, #e2e3e5)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(13,110,253,0.1), rgba(13,110,253,0.03))",
+    "interactive-text": "#0c65e9",
+    "interactive-bg": "#e7f1ff",
+    "borders-accent-error": "3px solid #dc3545",
+    "borders-accent-warning": "3px solid #ffc107",
+    "borders-accent-success": "3px solid #198754",
+    "borders-accent-interactive": "3px solid #0d6efd",
+    "borders-accent-interactive-strong": "4px solid #0d6efd",
+    "borders-success": "1px solid #1987544d",
+    "borders-section-accent": "2px solid #0d6efd30",
+    "borders-warning": "1px solid #ffc1074d",
+    "borders-destructive": "1px solid #dc35454d",
+    "borders-interactive": "1px solid #0d6efd4d",
   ]) { _, new in new }
 
   static let glassTokens: [String: String] = defaultTokens.merging([
@@ -631,6 +679,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, rgba(255,255,255,0.25), rgba(255,255,255,0.12))",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08))",
     "gradient-header-accent": "linear-gradient(135deg, rgba(167,139,250,0.15), rgba(167,139,250,0.05))",
+    "interactive-text": "#a78bfa",
+    "interactive-bg": "#363147",
+    "borders-accent-error": "3px solid #fb7185",
+    "borders-accent-warning": "3px solid #fbbf24",
+    "borders-accent-success": "3px solid #34d399",
+    "borders-accent-interactive": "3px solid #a78bfa",
+    "borders-accent-interactive-strong": "4px solid #a78bfa",
+    "borders-success": "1px solid #34d3994d",
+    "borders-section-accent": "2px solid #a78bfa30",
+    "borders-warning": "1px solid #fbbf244d",
+    "borders-destructive": "1px solid #fb71854d",
+    "borders-interactive": "1px solid #a78bfa4d",
   ]) { _, new in new }
 
   static let geekTokens: [String: String] = defaultTokens.merging([
@@ -690,6 +750,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #0a0a0a, #111111)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #0a0a0a, #0f0f0f)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(0,255,65,0.15), rgba(0,255,65,0.05))",
+    "interactive-text": "#00ff41",
+    "interactive-bg": "#00330d",
+    "borders-accent-error": "3px solid #ff0040",
+    "borders-accent-warning": "3px solid #ffff00",
+    "borders-accent-success": "3px solid #00ff41",
+    "borders-accent-interactive": "3px solid #00ff41",
+    "borders-accent-interactive-strong": "4px solid #00ff41",
+    "borders-success": "1px solid #00ff414d",
+    "borders-section-accent": "2px solid #00ff4130",
+    "borders-warning": "1px solid #ffff004d",
+    "borders-destructive": "1px solid #ff00404d",
+    "borders-interactive": "1px solid #00ff414d",
   ]) { _, new in new }
 
   static let nordTokens: [String: String] = defaultTokens.merging([
@@ -752,6 +824,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #2E3440, #3B4252)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #2E3440, #353C4A)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(136,192,208,0.15), rgba(136,192,208,0.05))",
+    "interactive-text": "#88c0d0",
+    "interactive-bg": "#384752",
+    "borders-accent-error": "3px solid #BF616A",
+    "borders-accent-warning": "3px solid #EBCB8B",
+    "borders-accent-success": "3px solid #A3BE8C",
+    "borders-accent-interactive": "3px solid #88C0D0",
+    "borders-accent-interactive-strong": "4px solid #88C0D0",
+    "borders-success": "1px solid #A3BE8C4d",
+    "borders-section-accent": "2px solid #88C0D030",
+    "borders-warning": "1px solid #EBCB8B4d",
+    "borders-destructive": "1px solid #BF616A4d",
+    "borders-interactive": "1px solid #88C0D04d",
   ]) { _, new in new }
 
   static let sunsetTokens: [String: String] = defaultTokens.merging([
@@ -812,6 +896,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #FFF8F1, #F5D0B0)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #FFF8F1, #FAEADB)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(234,88,12,0.12), rgba(234,88,12,0.04))",
+    "interactive-text": "#bb460a",
+    "interactive-bg": "#fdece1",
+    "borders-accent-error": "3px solid #DC2626",
+    "borders-accent-warning": "3px solid #D97706",
+    "borders-accent-success": "3px solid #16A34A",
+    "borders-accent-interactive": "3px solid #EA580C",
+    "borders-accent-interactive-strong": "4px solid #EA580C",
+    "borders-success": "1px solid #16A34A4d",
+    "borders-section-accent": "2px solid #EA580C30",
+    "borders-warning": "1px solid #D977064d",
+    "borders-destructive": "1px solid #DC26264d",
+    "borders-interactive": "1px solid #EA580C4d",
   ]) { _, new in new }
 
   static let cyberpunkTokens: [String: String] = defaultTokens.merging([
@@ -874,6 +970,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #0D001A, #1A0033)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #0D001A, #140026)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(255,45,149,0.15), rgba(0,240,255,0.08))",
+    "interactive-text": "#ff2d95",
+    "interactive-bg": "#39092a",
+    "borders-accent-error": "3px solid #FF2D2D",
+    "borders-accent-warning": "3px solid #FFE600",
+    "borders-accent-success": "3px solid #00FF88",
+    "borders-accent-interactive": "3px solid #FF2D95",
+    "borders-accent-interactive-strong": "4px solid #FF2D95",
+    "borders-success": "1px solid #00FF884d",
+    "borders-section-accent": "2px solid #FF2D9530",
+    "borders-warning": "1px solid #FFE6004d",
+    "borders-destructive": "1px solid #FF2D2D4d",
+    "borders-interactive": "1px solid #FF2D954d",
   ]) { _, new in new }
 
   static let sakuraTokens: [String: String] = defaultTokens.merging([
@@ -934,6 +1042,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #FFF5F5, #FECDD3)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #FFF5F5, #FFE4E8)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(225,29,72,0.08), rgba(225,29,72,0.03))",
+    "interactive-text": "#cf1b42",
+    "interactive-bg": "#fce5e9",
+    "borders-accent-error": "3px solid #DC2626",
+    "borders-accent-warning": "3px solid #D97706",
+    "borders-accent-success": "3px solid #059669",
+    "borders-accent-interactive": "3px solid #E11D48",
+    "borders-accent-interactive-strong": "4px solid #E11D48",
+    "borders-success": "1px solid #0596694d",
+    "borders-section-accent": "2px solid #E11D4830",
+    "borders-warning": "1px solid #D977064d",
+    "borders-destructive": "1px solid #DC26264d",
+    "borders-interactive": "1px solid #E11D484d",
   ]) { _, new in new }
 
   static let draculaTokens: [String: String] = defaultTokens.merging([
@@ -996,6 +1116,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #282A36, #343746)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #282A36, #2E3040)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(189,147,249,0.15), rgba(189,147,249,0.05))",
+    "interactive-text": "#bd93f9",
+    "interactive-bg": "#403955",
+    "borders-accent-error": "3px solid #FF5555",
+    "borders-accent-warning": "3px solid #FFB86C",
+    "borders-accent-success": "3px solid #50FA7B",
+    "borders-accent-interactive": "3px solid #BD93F9",
+    "borders-accent-interactive-strong": "4px solid #BD93F9",
+    "borders-success": "1px solid #50FA7B4d",
+    "borders-section-accent": "2px solid #BD93F930",
+    "borders-warning": "1px solid #FFB86C4d",
+    "borders-destructive": "1px solid #FF55554d",
+    "borders-interactive": "1px solid #BD93F94d",
   ]) { _, new in new }
 
   static let oceanTokens: [String: String] = defaultTokens.merging([
@@ -1058,6 +1190,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #0C1929, #132237)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #0C1929, #0F1C2E)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(45,212,191,0.15), rgba(45,212,191,0.05))",
+    "interactive-text": "#2dd4bf",
+    "interactive-bg": "#0f3940",
+    "borders-accent-error": "3px solid #FB7185",
+    "borders-accent-warning": "3px solid #FBBF24",
+    "borders-accent-success": "3px solid #34D399",
+    "borders-accent-interactive": "3px solid #2DD4BF",
+    "borders-accent-interactive-strong": "4px solid #2DD4BF",
+    "borders-success": "1px solid #34D3994d",
+    "borders-section-accent": "2px solid #2DD4BF30",
+    "borders-warning": "1px solid #FBBF244d",
+    "borders-destructive": "1px solid #FB71854d",
+    "borders-interactive": "1px solid #2DD4BF4d",
   ]) { _, new in new }
 
   static let lavenderTokens: [String: String] = defaultTokens.merging([
@@ -1118,6 +1262,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #F5F3FF, #DDD6FE)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #F5F3FF, #EDE9FE)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(124,58,237,0.08), rgba(124,58,237,0.03))",
+    "interactive-text": "#7c3aed",
+    "interactive-bg": "#ede7fc",
+    "borders-accent-error": "3px solid #DC2626",
+    "borders-accent-warning": "3px solid #D97706",
+    "borders-accent-success": "3px solid #059669",
+    "borders-accent-interactive": "3px solid #7C3AED",
+    "borders-accent-interactive-strong": "4px solid #7C3AED",
+    "borders-success": "1px solid #0596694d",
+    "borders-section-accent": "2px solid #7C3AED30",
+    "borders-warning": "1px solid #D977064d",
+    "borders-destructive": "1px solid #DC26264d",
+    "borders-interactive": "1px solid #7C3AED4d",
   ]) { _, new in new }
 
   static let brutalistTokens: [String: String] = defaultTokens.merging([
@@ -1179,6 +1335,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #F0F0F0, #E0E0E0)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #F5F5F5, #F0F0F0)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(0,0,0,0.05), rgba(0,0,0,0.02))",
+    "interactive-text": "#000000",
+    "interactive-bg": "#e6e6e6",
+    "borders-accent-error": "3px solid #FF0000",
+    "borders-accent-warning": "3px solid #FF8800",
+    "borders-accent-success": "3px solid #008000",
+    "borders-accent-interactive": "3px solid #000000",
+    "borders-accent-interactive-strong": "4px solid #000000",
+    "borders-success": "1px solid #0080004d",
+    "borders-section-accent": "2px solid #00000030",
+    "borders-warning": "1px solid #FF88004d",
+    "borders-destructive": "1px solid #FF00004d",
+    "borders-interactive": "1px solid #0000004d",
   ]) { _, new in new }
 
   static let solarizedTokens: [String: String] = defaultTokens.merging([
@@ -1239,6 +1407,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #EEE8D5, #D3CBB7)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #F5F0E0, #EEE8D5)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(42,161,152,0.1), rgba(42,161,152,0.03))",
+    "interactive-text": "#1f7770",
+    "interactive-bg": "#e8eedc",
+    "borders-accent-error": "3px solid #DC322F",
+    "borders-accent-warning": "3px solid #B58900",
+    "borders-accent-success": "3px solid #859900",
+    "borders-accent-interactive": "3px solid #2AA198",
+    "borders-accent-interactive-strong": "4px solid #2AA198",
+    "borders-success": "1px solid #8599004d",
+    "borders-section-accent": "2px solid #2AA19830",
+    "borders-warning": "1px solid #B589004d",
+    "borders-destructive": "1px solid #DC322F4d",
+    "borders-interactive": "1px solid #2AA1984d",
   ]) { _, new in new }
 
   static let monokaiTokens: [String: String] = defaultTokens.merging([
@@ -1301,6 +1481,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #272822, #2E2F28)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #272822, #2A2B24)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(249,38,114,0.15), rgba(249,38,114,0.05))",
+    "interactive-text": "#fa5a94",
+    "interactive-bg": "#4a202c",
+    "borders-accent-error": "3px solid #F92672",
+    "borders-accent-warning": "3px solid #FD971F",
+    "borders-accent-success": "3px solid #A6E22E",
+    "borders-accent-interactive": "3px solid #F92672",
+    "borders-accent-interactive-strong": "4px solid #F92672",
+    "borders-success": "1px solid #A6E22E4d",
+    "borders-section-accent": "2px solid #F9267230",
+    "borders-warning": "1px solid #FD971F4d",
+    "borders-destructive": "1px solid #F926724d",
+    "borders-interactive": "1px solid #F926724d",
   ]) { _, new in new }
 
   static let earthTokens: [String: String] = defaultTokens.merging([
@@ -1361,6 +1553,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #F5F0EB, #D5C8B8)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #F5F0EB, #E8DFD2)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(180,83,9,0.1), rgba(180,83,9,0.03))",
+    "interactive-text": "#a94e08",
+    "interactive-bg": "#f3e7dd",
+    "borders-accent-error": "3px solid #C0392B",
+    "borders-accent-warning": "3px solid #C27C0E",
+    "borders-accent-success": "3px solid #5F7A2E",
+    "borders-accent-interactive": "3px solid #B45309",
+    "borders-accent-interactive-strong": "4px solid #B45309",
+    "borders-success": "1px solid #5F7A2E4d",
+    "borders-section-accent": "2px solid #B4530930",
+    "borders-warning": "1px solid #C27C0E4d",
+    "borders-destructive": "1px solid #C0392B4d",
+    "borders-interactive": "1px solid #B453094d",
   ]) { _, new in new }
 
   static let retroTokens: [String: String] = defaultTokens.merging([
@@ -1423,6 +1627,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #0A0800, #141200)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #0A0800, #100E00)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(255,176,0,0.15), rgba(255,176,0,0.05))",
+    "interactive-text": "#ffb000",
+    "interactive-bg": "#372600",
+    "borders-accent-error": "3px solid #FF3300",
+    "borders-accent-warning": "3px solid #FFDD00",
+    "borders-accent-success": "3px solid #FFB000",
+    "borders-accent-interactive": "3px solid #FFB000",
+    "borders-accent-interactive-strong": "4px solid #FFB000",
+    "borders-success": "1px solid #FFB0004d",
+    "borders-section-accent": "2px solid #FFB00030",
+    "borders-warning": "1px solid #FFDD004d",
+    "borders-destructive": "1px solid #FF33004d",
+    "borders-interactive": "1px solid #FFB0004d",
   ]) { _, new in new }
 
   static let gruvboxTokens: [String: String] = defaultTokens.merging([
@@ -1485,6 +1701,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #282828, #3C3836)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #282828, #32302F)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(254,128,25,0.15), rgba(254,128,25,0.05))",
+    "interactive-text": "#fe8019",
+    "interactive-bg": "#4a331f",
+    "borders-accent-error": "3px solid #FB4934",
+    "borders-accent-warning": "3px solid #FABD2F",
+    "borders-accent-success": "3px solid #B8BB26",
+    "borders-accent-interactive": "3px solid #FE8019",
+    "borders-accent-interactive-strong": "4px solid #FE8019",
+    "borders-success": "1px solid #B8BB264d",
+    "borders-section-accent": "2px solid #FE801930",
+    "borders-warning": "1px solid #FABD2F4d",
+    "borders-destructive": "1px solid #FB49344d",
+    "borders-interactive": "1px solid #FE80194d",
   ]) { _, new in new }
 
   static let catppuccinTokens: [String: String] = defaultTokens.merging([
@@ -1547,6 +1775,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #1E1E2E, #313244)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #1E1E2E, #272738)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(203,166,247,0.15), rgba(203,166,247,0.05))",
+    "interactive-text": "#cba6f7",
+    "interactive-bg": "#3c344f",
+    "borders-accent-error": "3px solid #F38BA8",
+    "borders-accent-warning": "3px solid #F9E2AF",
+    "borders-accent-success": "3px solid #A6E3A1",
+    "borders-accent-interactive": "3px solid #CBA6F7",
+    "borders-accent-interactive-strong": "4px solid #CBA6F7",
+    "borders-success": "1px solid #A6E3A14d",
+    "borders-section-accent": "2px solid #CBA6F730",
+    "borders-warning": "1px solid #F9E2AF4d",
+    "borders-destructive": "1px solid #F38BA84d",
+    "borders-interactive": "1px solid #CBA6F74d",
   ]) { _, new in new }
 
   static let newspaperTokens: [String: String] = defaultTokens.merging([
@@ -1607,6 +1847,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #F5F1EB, #D8D0C4)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #F5F1EB, #EDE8E0)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(139,0,0,0.06), rgba(139,0,0,0.02))",
+    "interactive-text": "#8b0000",
+    "interactive-bg": "#f3e5e0",
+    "borders-accent-error": "3px solid #CC0000",
+    "borders-accent-warning": "3px solid #9E6B00",
+    "borders-accent-success": "3px solid #2E6B30",
+    "borders-accent-interactive": "3px solid #8B0000",
+    "borders-accent-interactive-strong": "4px solid #8B0000",
+    "borders-success": "1px solid #2E6B304d",
+    "borders-section-accent": "2px solid #8B000030",
+    "borders-warning": "1px solid #9E6B004d",
+    "borders-destructive": "1px solid #CC00004d",
+    "borders-interactive": "1px solid #8B00004d",
   ]) { _, new in new }
 
   static let synthwaveTokens: [String: String] = defaultTokens.merging([
@@ -1669,6 +1921,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #241B2F, #2E2440)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #241B2F, #282038)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(255,122,198,0.15), rgba(54,249,246,0.08))",
+    "interactive-text": "#ff7ac6",
+    "interactive-bg": "#482748",
+    "borders-accent-error": "3px solid #FF3860",
+    "borders-accent-warning": "3px solid #FEDE5D",
+    "borders-accent-success": "3px solid #72F1B8",
+    "borders-accent-interactive": "3px solid #FF7AC6",
+    "borders-accent-interactive-strong": "4px solid #FF7AC6",
+    "borders-success": "1px solid #72F1B84d",
+    "borders-section-accent": "2px solid #FF7AC630",
+    "borders-warning": "1px solid #FEDE5D4d",
+    "borders-destructive": "1px solid #FF38604d",
+    "borders-interactive": "1px solid #FF7AC64d",
   ]) { _, new in new }
 
   static let rose_pineTokens: [String: String] = defaultTokens.merging([
@@ -1731,6 +1995,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #191724, #1F1D2E)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #191724, #1C1A28)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(235,188,186,0.15), rgba(196,167,231,0.08))",
+    "interactive-text": "#ebbcba",
+    "interactive-bg": "#3e333f",
+    "borders-accent-error": "3px solid #EB6F92",
+    "borders-accent-warning": "3px solid #F6C177",
+    "borders-accent-success": "3px solid #9CCFD8",
+    "borders-accent-interactive": "3px solid #EBBCBA",
+    "borders-accent-interactive-strong": "4px solid #EBBCBA",
+    "borders-success": "1px solid #9CCFD84d",
+    "borders-section-accent": "2px solid #EBBCBA30",
+    "borders-warning": "1px solid #F6C1774d",
+    "borders-destructive": "1px solid #EB6F924d",
+    "borders-interactive": "1px solid #EBBCBA4d",
   ]) { _, new in new }
 
   static let cobaltTokens: [String: String] = defaultTokens.merging([
@@ -1793,6 +2069,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #15232D, #1A2D3A)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #15232D, #182530)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(255,198,0,0.15), rgba(94,196,255,0.08))",
+    "interactive-text": "#ffc600",
+    "interactive-bg": "#3f3e1e",
+    "borders-accent-error": "3px solid #FF5F56",
+    "borders-accent-warning": "3px solid #FFB020",
+    "borders-accent-success": "3px solid #3DD68C",
+    "borders-accent-interactive": "3px solid #FFC600",
+    "borders-accent-interactive-strong": "4px solid #FFC600",
+    "borders-success": "1px solid #3DD68C4d",
+    "borders-section-accent": "2px solid #FFC60030",
+    "borders-warning": "1px solid #FFB0204d",
+    "borders-destructive": "1px solid #FF5F564d",
+    "borders-interactive": "1px solid #FFC6004d",
   ]) { _, new in new }
 
   static let pastelTokens: [String: String] = defaultTokens.merging([
@@ -1855,6 +2143,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #F8F6FF, #F0ECF8)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #F8F6FF, #F4F2FA)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(155,114,207,0.1), rgba(155,114,207,0.03))",
+    "interactive-text": "#7f5daa",
+    "interactive-bg": "#f4f0fa",
+    "borders-accent-error": "3px solid #E07088",
+    "borders-accent-warning": "3px solid #E8A848",
+    "borders-accent-success": "3px solid #6DC090",
+    "borders-accent-interactive": "3px solid #9B72CF",
+    "borders-accent-interactive-strong": "4px solid #9B72CF",
+    "borders-success": "1px solid #6DC0904d",
+    "borders-section-accent": "2px solid #9B72CF30",
+    "borders-warning": "1px solid #E8A8484d",
+    "borders-destructive": "1px solid #E070884d",
+    "borders-interactive": "1px solid #9B72CF4d",
   ]) { _, new in new }
 
   static let high_contrastTokens: [String: String] = defaultTokens.merging([
@@ -1917,6 +2217,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #F0F0F0, #E0E0E0)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #FFFFFF, #F0F0F0)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(0,80,216,0.08), rgba(0,80,216,0.02))",
+    "interactive-text": "#0050d8",
+    "interactive-bg": "#e6eefb",
+    "borders-accent-error": "3px solid #CC0000",
+    "borders-accent-warning": "3px solid #885500",
+    "borders-accent-success": "3px solid #006600",
+    "borders-accent-interactive": "3px solid #0050D8",
+    "borders-accent-interactive-strong": "4px solid #0050D8",
+    "borders-success": "1px solid #0066004d",
+    "borders-section-accent": "2px solid #0050D830",
+    "borders-warning": "1px solid #8855004d",
+    "borders-destructive": "1px solid #CC00004d",
+    "borders-interactive": "1px solid #0050D84d",
   ]) { _, new in new }
 
   static let stranger_thingsTokens: [String: String] = defaultTokens.merging([
@@ -1979,6 +2291,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #0C0808, #181010)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #0C0808, #120C0C)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(232,32,32,0.15), rgba(232,32,32,0.05))",
+    "interactive-text": "#ec4444",
+    "interactive-bg": "#350a0a",
+    "borders-accent-error": "3px solid #FF3030",
+    "borders-accent-warning": "3px solid #E8A030",
+    "borders-accent-success": "3px solid #48C070",
+    "borders-accent-interactive": "3px solid #E82020",
+    "borders-accent-interactive-strong": "4px solid #E82020",
+    "borders-success": "1px solid #48C0704d",
+    "borders-section-accent": "2px solid #E8202030",
+    "borders-warning": "1px solid #E8A0304d",
+    "borders-destructive": "1px solid #FF30304d",
+    "borders-interactive": "1px solid #E820204d",
   ]) { _, new in new }
 
   static let mtgTokens: [String: String] = defaultTokens.merging([
@@ -2041,6 +2365,18 @@ enum SpecThemeRegistry {
     "gradient-stat-neutral": "linear-gradient(135deg, #1C1712, #262018)",
     "gradient-stat-neutral-subtle": "linear-gradient(135deg, #1C1712, #201C14)",
     "gradient-header-accent": "linear-gradient(135deg, rgba(212,168,54,0.15), rgba(212,168,54,0.05))",
+    "interactive-text": "#d4a836",
+    "interactive-bg": "#3a2e11",
+    "borders-accent-error": "3px solid #C84040",
+    "borders-accent-warning": "3px solid #D09030",
+    "borders-accent-success": "3px solid #5AAC58",
+    "borders-accent-interactive": "3px solid #D4A836",
+    "borders-accent-interactive-strong": "4px solid #D4A836",
+    "borders-success": "1px solid #5AAC584d",
+    "borders-section-accent": "2px solid #D4A83630",
+    "borders-warning": "1px solid #D090304d",
+    "borders-destructive": "1px solid #C840404d",
+    "borders-interactive": "1px solid #D4A8364d",
   ]) { _, new in new }
 
   static func registerAll() {

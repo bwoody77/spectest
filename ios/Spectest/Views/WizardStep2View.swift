@@ -48,11 +48,12 @@ struct WizardStep2View: View {
                     Text(specString(specGet(opt, "label")))
                     if !optSub.isEmpty { Text(optSub) }
                   }
+                  .disabled(specTruthy(specGet(opt, "disabled")))
                 }
               } else {
               Picker(specString("Priority"), selection: Binding(get: { specString(vm.priority) }, set: { newValue in vm.priority = newValue; let v: Any = newValue; vm.priority = v })) {
                 ForEach(Array(specArr([["value": "low" as Any, "label": "Low" as Any] as [String: Any], ["value": "medium" as Any, "label": "Medium" as Any] as [String: Any], ["value": "high" as Any, "label": "High" as Any] as [String: Any], ["value": "critical" as Any, "label": "Critical" as Any] as [String: Any]] as [Any]).enumerated()), id: \.offset) { _, opt in
-                  Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value")))
+                  Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value"))).disabled(specTruthy(specGet(opt, "disabled")))
                 }
               }
               }

@@ -13,6 +13,7 @@ final class UserAvatarViewModel {
 
 struct UserAvatarView: View {
   @State private var vm = UserAvatarViewModel()
+  @Environment(\.specMountFills) private var specMountFills
   var bgColor: Any? = nil
   var name: Any? = nil
   var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil
@@ -28,6 +29,7 @@ struct UserAvatarView: View {
           .foregroundStyle(ThemeManager.shared.color("background"))
       }
       .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
+      .frame(maxWidth: specMountFills ? .infinity : nil, alignment: .center)
       .background(Color(hex: vm.bgColor as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-full"))))
       .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-full"))))
       .specBoxShadow(ThemeManager.shared.rawToken("elevation-raised"), radius: specPx(ThemeManager.shared.rawToken("radius-full")))
@@ -43,6 +45,5 @@ struct UserAvatarView: View {
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.name, name) { vm.name = name }; if !specSame(vm.bgColor, bgColor) { vm.bgColor = bgColor } }
-    .task(id: specPropsKey([name, bgColor])) { if !specSame(vm.name, name) { vm.name = name }; if !specSame(vm.bgColor, bgColor) { vm.bgColor = bgColor } }
   }
 }

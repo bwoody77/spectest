@@ -18,12 +18,12 @@ final class AnalyticsViewViewModel {
   var aliceCount: Any { specLength(specFilter(taskList, { (t: Any) -> Bool in return specEq(specGet(t, "assignee"), "Alice") })) }
   var bobCount: Any { specLength(specFilter(taskList, { (t: Any) -> Bool in return specEq(specGet(t, "assignee"), "Bob") })) }
   var carolCount: Any { specLength(specFilter(taskList, { (t: Any) -> Bool in return specEq(specGet(t, "assignee"), "Carol") })) }
-  let statsSource = DataSource(endpoint: "http://localhost:4500/api/stats", method: "GET")
+  let statsSource = DataSource(endpoint: "http://localhost:4500/api/stats", method: "GET", cacheTtl: 60)
   var stats: Any? { statsSource.data }
   var statsLoading: Bool { statsSource.loading }
   var statsError: String? { statsSource.error }
   var statsErrorBody: Any? { statsSource.errorBody }
-  let tasksSource = DataSource(endpoint: "http://localhost:4500/api/tasks", method: "GET")
+  let tasksSource = DataSource(endpoint: "http://localhost:4500/api/tasks", method: "GET", cacheTtl: 60)
   var tasks: Any? { tasksSource.data }
   var tasksLoading: Bool { tasksSource.loading }
   var tasksError: String? { tasksSource.error }
@@ -200,8 +200,9 @@ struct AnalyticsViewView: View {
                 }
                 .frame(maxWidth: .infinity)
 
-                ProgressView(value: (vm.donePercent as? Double ?? 0) / 100.0)
+                ProgressView(value: specProgressValue(specDouble(vm.donePercent), 0, 100), total: 100)
                   .tint(.accentColor)
+                  .accessibilityLabel(specString("done"))
               }
 
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
@@ -218,8 +219,9 @@ struct AnalyticsViewView: View {
                 }
                 .frame(maxWidth: .infinity)
 
-                ProgressView(value: (vm.inProgressPercent as? Double ?? 0) / 100.0)
+                ProgressView(value: specProgressValue(specDouble(vm.inProgressPercent), 0, 100), total: 100)
                   .tint(.accentColor)
+                  .accessibilityLabel(specString("in progress"))
               }
 
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
@@ -236,8 +238,9 @@ struct AnalyticsViewView: View {
                 }
                 .frame(maxWidth: .infinity)
 
-                ProgressView(value: (vm.todoPercent as? Double ?? 0) / 100.0)
+                ProgressView(value: specProgressValue(specDouble(vm.todoPercent), 0, 100), total: 100)
                   .tint(.accentColor)
+                  .accessibilityLabel(specString("todo"))
               }
 
             }

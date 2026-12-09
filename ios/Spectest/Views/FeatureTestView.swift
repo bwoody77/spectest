@@ -251,12 +251,14 @@ struct FeatureTestView: View {
                 .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
             }))
+            .environment(\.specMountFills, true)
           InfoBoxView(specChildren: AnyView(Group {
               Text(verbatim: specString("Default title used — 'title' param defaulted to \"Info Box\"."))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
             }))
+            .environment(\.specMountFills, true)
         }
 
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
@@ -276,7 +278,6 @@ struct FeatureTestView: View {
                   .foregroundStyle(Color(hex: "#7c3aed"))
               }
               .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
-              .frame(maxWidth: .infinity, alignment: .leading)
               .background(Color(hex: "#ede9fe"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
               .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
             }), specSlot_right: AnyView(VStack(alignment: .leading, spacing: 0) {
@@ -291,7 +292,6 @@ struct FeatureTestView: View {
                   .foregroundStyle(Color(hex: "#166534"))
               }
               .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
-              .frame(maxWidth: .infinity, alignment: .leading)
               .background(Color(hex: "#dcfce7"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
               .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
             }))
@@ -308,6 +308,7 @@ struct FeatureTestView: View {
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
             CountDisplayView(value: vm.counter)
+              .environment(\.specMountFills, false)
             HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Button(action: { specClick { vm.increment() } }) {
               VStack(alignment: .leading, spacing: 0) {

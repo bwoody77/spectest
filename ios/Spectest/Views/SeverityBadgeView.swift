@@ -53,6 +53,5 @@ default: return "neutral"
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.severity, severity) { vm.severity = severity } }
-    .task(id: specPropsKey([severity])) { if !specSame(vm.severity, severity) { vm.severity = severity } }
   }
 }

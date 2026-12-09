@@ -42,6 +42,7 @@ struct SkeletonCircleView: View {
       }
       .specFullBasis(specString(vm.size) == "100%")
     }
+    .specPercentHost()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .specFullBasis(specString(vm.size) == "100%")
     .onChange(of: _specParamKey) { _, _ in
@@ -52,6 +53,5 @@ struct SkeletonCircleView: View {
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.size, size) { vm.size = size } }
-    .task(id: specPropsKey([size])) { if !specSame(vm.size, size) { vm.size = size } }
   }
 }

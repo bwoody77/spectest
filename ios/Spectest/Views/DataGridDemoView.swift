@@ -20,7 +20,7 @@ final class DataGridDemoViewModel {
   var selectedSku: Any { (!specIsNil(selectedProduct) ? specGet(selectedProduct, "sku") : "") }
   var selectedStatus: Any { (!specIsNil(selectedProduct) ? specGet(selectedProduct, "status") : "") }
   var stockWarning: Any { (!specIsNil(selectedProduct) ? specLt(specGet(selectedProduct, "stock"), 10) : false) }
-  let productsSource = DataSource(endpoint: "http://localhost:4500/api/products", method: "GET")
+  let productsSource = DataSource(endpoint: "http://localhost:4500/api/products", method: "GET", cacheTtl: 300)
   var products: Any? { productsSource.data }
   var productsLoading: Bool { productsSource.loading }
   var productsError: String? { productsSource.error }
@@ -95,8 +95,8 @@ struct DataGridDemoView: View {
       VStack(alignment: .leading, spacing: 0) {
         if (vm.productsError) as? Bool ?? false {
           HStack(alignment: .top, spacing: 12) {
-            Image(systemName: specAlertIcon(specString("error")))
-              .foregroundStyle(specAlertColor(specString("error")))
+            Image(systemName: specAlertIcon(specString("destructive")))
+              .foregroundStyle(specAlertColor(specString("destructive")))
             VStack(alignment: .leading, spacing: 4) {
               Text(specString("Failed to load products")).font(.subheadline.weight(.semibold))
               Text(specString("The product catalog could not be loaded.")).font(.subheadline)
@@ -104,7 +104,7 @@ struct DataGridDemoView: View {
             Spacer(minLength: 0)
           }
           .padding(12)
-          .background(specAlertColor(specString("error")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
+          .background(specAlertColor(specString("destructive")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
         }
       }
 
@@ -290,6 +290,8 @@ struct DataGridDemoView: View {
           }
           .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
         }
+        .accessibilityElement(children: .contain)
+        .specAccessibilityLabel("Drawer")
         .presentationDetents([.medium, .large])
       }
     }

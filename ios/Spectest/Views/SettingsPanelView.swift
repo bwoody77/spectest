@@ -108,7 +108,6 @@ struct SettingsPanelView: View {
               Text(specString("Your preferences have been updated.")).font(.subheadline)
             }
             Spacer(minLength: 0)
-            Button(action: { vm.dismissSaved() }) { Image(systemName: "xmark").foregroundStyle(.secondary) }.accessibilityLabel("Dismiss")
           }
           .padding(12)
           .background(specAlertColor(specString("success")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
@@ -168,8 +167,7 @@ struct SettingsPanelView: View {
 
           VStack(alignment: .leading, spacing: 4) {
             Text(specString("Bio")).font(.subheadline).foregroundStyle(.secondary).accessibilityHidden(true)
-            SpecTextEditor(text: Binding(get: { vm.bio as? String ?? "" }, set: { newValue in vm.bio = newValue; let v: Any = newValue; vm.bio = v }))
-            .frame(minHeight: 88)
+            SpecTextEditor(text: Binding(get: { vm.bio as? String ?? "" }, set: { newValue in vm.bio = newValue; let v: Any = newValue; vm.bio = v }), placeholder: specString("Tell us about yourself..."), lines: specTextareaLines(4))
             .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(.separator)))
             .specAccessibilityLabel(specFieldName("", "Bio"))
           }
@@ -200,11 +198,12 @@ struct SettingsPanelView: View {
                       Text(specString(specGet(opt, "label")))
                       if !optSub.isEmpty { Text(optSub) }
                     }
+                    .disabled(specTruthy(specGet(opt, "disabled")))
                   }
                 } else {
                 Picker(specString("Language"), selection: Binding(get: { specString(vm.language) }, set: { newValue in vm.language = newValue; let v: Any = newValue; vm.language = v })) {
                   ForEach(Array(specArr([["value": "en" as Any, "label": "English" as Any] as [String: Any], ["value": "es" as Any, "label": "Spanish" as Any] as [String: Any], ["value": "fr" as Any, "label": "French" as Any] as [String: Any], ["value": "de" as Any, "label": "German" as Any] as [String: Any], ["value": "ja" as Any, "label": "Japanese" as Any] as [String: Any]] as [Any]).enumerated()), id: \.offset) { _, opt in
-                    Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value")))
+                    Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value"))).disabled(specTruthy(specGet(opt, "disabled")))
                   }
                 }
                 }
@@ -231,11 +230,12 @@ struct SettingsPanelView: View {
                       Text(specString(specGet(opt, "label")))
                       if !optSub.isEmpty { Text(optSub) }
                     }
+                    .disabled(specTruthy(specGet(opt, "disabled")))
                   }
                 } else {
                 Picker(specString("Timezone"), selection: Binding(get: { specString(vm.timezone) }, set: { newValue in vm.timezone = newValue; let v: Any = newValue; vm.timezone = v })) {
                   ForEach(Array(specArr([["value": "utc" as Any, "label": "UTC" as Any] as [String: Any], ["value": "est" as Any, "label": "US Eastern" as Any] as [String: Any], ["value": "pst" as Any, "label": "US Pacific" as Any] as [String: Any], ["value": "cet" as Any, "label": "Central European" as Any] as [String: Any], ["value": "jst" as Any, "label": "Japan Standard" as Any] as [String: Any]] as [Any]).enumerated()), id: \.offset) { _, opt in
-                    Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value")))
+                    Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value"))).disabled(specTruthy(specGet(opt, "disabled")))
                   }
                 }
                 }
@@ -262,11 +262,12 @@ struct SettingsPanelView: View {
                       Text(specString(specGet(opt, "label")))
                       if !optSub.isEmpty { Text(optSub) }
                     }
+                    .disabled(specTruthy(specGet(opt, "disabled")))
                   }
                 } else {
                 Picker(specString("Date Format"), selection: Binding(get: { specString(vm.dateFormat) }, set: { newValue in vm.dateFormat = newValue; let v: Any = newValue; vm.dateFormat = v })) {
                   ForEach(Array(specArr([["value": "iso" as Any, "label": "YYYY-MM-DD" as Any] as [String: Any], ["value": "us" as Any, "label": "MM/DD/YYYY" as Any] as [String: Any], ["value": "eu" as Any, "label": "DD/MM/YYYY" as Any] as [String: Any]] as [Any]).enumerated()), id: \.offset) { _, opt in
-                    Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value")))
+                    Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value"))).disabled(specTruthy(specGet(opt, "disabled")))
                   }
                 }
                 }
@@ -337,11 +338,12 @@ struct SettingsPanelView: View {
                     Text(specString(specGet(opt, "label")))
                     if !optSub.isEmpty { Text(optSub) }
                   }
+                  .disabled(specTruthy(specGet(opt, "disabled")))
                 }
               } else {
               Picker(specString("Items per page"), selection: Binding(get: { specString(vm.itemsPerPage) }, set: { newValue in vm.itemsPerPage = newValue; let v: Any = newValue; vm.itemsPerPage = v })) {
                 ForEach(Array(specArr([["value": "10" as Any, "label": "10 per page" as Any] as [String: Any], ["value": "25" as Any, "label": "25 per page" as Any] as [String: Any], ["value": "50" as Any, "label": "50 per page" as Any] as [String: Any], ["value": "100" as Any, "label": "100 per page" as Any] as [String: Any]] as [Any]).enumerated()), id: \.offset) { _, opt in
-                  Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value")))
+                  Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value"))).disabled(specTruthy(specGet(opt, "disabled")))
                 }
               }
               }

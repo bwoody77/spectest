@@ -44,6 +44,7 @@ struct SkeletonLineView: View {
       }
       .specFullBasis(specString(vm.width) == "100%")
     }
+    .specPercentHost()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .specFullBasis(specString(vm.width) == "100%")
     .onChange(of: _specParamKey) { _, _ in
@@ -55,6 +56,5 @@ struct SkeletonLineView: View {
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.width, width) { vm.width = width }; if !specSame(vm.height, height) { vm.height = height } }
-    .task(id: specPropsKey([width, height])) { if !specSame(vm.width, width) { vm.width = width }; if !specSame(vm.height, height) { vm.height = height } }
   }
 }

@@ -107,7 +107,6 @@ struct TaskFormView: View {
               Text(specString("Your new task has been added to the backlog.")).font(.subheadline)
             }
             Spacer(minLength: 0)
-            Button(action: { vm.dismissSuccess() }) { Image(systemName: "xmark").foregroundStyle(.secondary) }.accessibilityLabel("Dismiss")
           }
           .padding(12)
           .background(specAlertColor(specString("success")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
@@ -119,8 +118,8 @@ struct TaskFormView: View {
       VStack(alignment: .leading, spacing: 0) {
         if (vm.hasError) as? Bool ?? false {
           HStack(alignment: .top, spacing: 12) {
-            Image(systemName: specAlertIcon(specString("error")))
-              .foregroundStyle(specAlertColor(specString("error")))
+            Image(systemName: specAlertIcon(specString("destructive")))
+              .foregroundStyle(specAlertColor(specString("destructive")))
             VStack(alignment: .leading, spacing: 4) {
               Text(specString("Submission failed")).font(.subheadline.weight(.semibold))
               Text(specString(vm.error)).font(.subheadline)
@@ -128,7 +127,7 @@ struct TaskFormView: View {
             Spacer(minLength: 0)
           }
           .padding(12)
-          .background(specAlertColor(specString("error")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
+          .background(specAlertColor(specString("destructive")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
         }
       }
 
@@ -156,8 +155,7 @@ struct TaskFormView: View {
 
           VStack(alignment: .leading, spacing: 4) {
             Text(specString("Notes")).font(.subheadline).foregroundStyle(.secondary).accessibilityHidden(true)
-            SpecTextEditor(text: Binding(get: { vm.notes as? String ?? "" }, set: { newValue in vm.notes = newValue; let v: Any = newValue; vm.notes = v }))
-            .frame(minHeight: 88)
+            SpecTextEditor(text: Binding(get: { vm.notes as? String ?? "" }, set: { newValue in vm.notes = newValue; let v: Any = newValue; vm.notes = v }), placeholder: specString("Optional notes..."), lines: specTextareaLines(4))
             .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(.separator)))
             .specAccessibilityLabel(specFieldName("", "Notes"))
           }
@@ -174,11 +172,12 @@ struct TaskFormView: View {
                         Text(specString(specGet(opt, "label")))
                         if !optSub.isEmpty { Text(optSub) }
                       }
+                      .disabled(specTruthy(specGet(opt, "disabled")))
                     }
                   } else {
                   Picker(specString("Assignee"), selection: Binding(get: { specString(vm.assignee) }, set: { newValue in vm.assignee = newValue; let v: Any = newValue; vm.assignee = v })) {
                     ForEach(Array(specArr([["value": "alice" as Any, "label": "Alice" as Any] as [String: Any], ["value": "bob" as Any, "label": "Bob" as Any] as [String: Any], ["value": "carol" as Any, "label": "Carol" as Any] as [String: Any]] as [Any]).enumerated()), id: \.offset) { _, opt in
-                      Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value")))
+                      Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value"))).disabled(specTruthy(specGet(opt, "disabled")))
                     }
                   }
                   }
@@ -216,11 +215,12 @@ struct TaskFormView: View {
                       Text(specString(specGet(opt, "label")))
                       if !optSub.isEmpty { Text(optSub) }
                     }
+                    .disabled(specTruthy(specGet(opt, "disabled")))
                   }
                 } else {
                 Picker(specString("Priority"), selection: Binding(get: { specString(vm.priority) }, set: { newValue in vm.priority = newValue; let v: Any = newValue; vm.priority = v })) {
                   ForEach(Array(specArr([["value": "low" as Any, "label": "Low" as Any] as [String: Any], ["value": "medium" as Any, "label": "Medium" as Any] as [String: Any], ["value": "high" as Any, "label": "High" as Any] as [String: Any], ["value": "critical" as Any, "label": "Critical" as Any] as [String: Any]] as [Any]).enumerated()), id: \.offset) { _, opt in
-                    Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value")))
+                    Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value"))).disabled(specTruthy(specGet(opt, "disabled")))
                   }
                 }
                 }
@@ -250,11 +250,12 @@ struct TaskFormView: View {
                       Text(specString(specGet(opt, "label")))
                       if !optSub.isEmpty { Text(optSub) }
                     }
+                    .disabled(specTruthy(specGet(opt, "disabled")))
                   }
                 } else {
                 Picker(specString("Status"), selection: Binding(get: { specString(vm.status) }, set: { newValue in vm.status = newValue; let v: Any = newValue; vm.status = v })) {
                   ForEach(Array(specArr([["value": "todo" as Any, "label": "Todo" as Any] as [String: Any], ["value": "in-progress" as Any, "label": "In Progress" as Any] as [String: Any], ["value": "done" as Any, "label": "Done" as Any] as [String: Any]] as [Any]).enumerated()), id: \.offset) { _, opt in
-                    Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value")))
+                    Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value"))).disabled(specTruthy(specGet(opt, "disabled")))
                   }
                 }
                 }
@@ -283,8 +284,9 @@ struct TaskFormView: View {
           if (vm.isSubmitting) as? Bool ?? false {
           HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
             if (vm.isSubmitting) as? Bool ?? false {
-              ProgressView(value: (75 as? Double ?? 0) / 100.0)
+              ProgressView(value: specProgressValue(specDouble(75), 0, 100), total: 100)
                 .tint(.accentColor)
+                .accessibilityLabel(specString("Submitting..."))
             }
           }
           .padding(.leading, specBorderWidth(ThemeManager.shared.rawToken("borders-accent-interactive")))

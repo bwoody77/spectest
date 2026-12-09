@@ -47,62 +47,73 @@ struct ActionSheetView: View {
       Color.clear.frame(width: 0, height: 0).sheet(isPresented: Binding(get: { (vm.showing) as? Bool ?? false }, set: { shown in if !shown { vm.showing = false; specSheetDismiss { vm.doClose() } } })) {
         ScrollView(.vertical, showsIndicators: true) {
           VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: CGFloat(8)) {
-              VStack(alignment: .leading, spacing: 0) {
-                if specNeq(vm.title, "") {
-                Text(verbatim: specString(vm.title))
-                  .font(.caption2)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
-                  .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
-                  .textCase(.uppercase)
-                }
-                ForEach(Array(specArr(vm.actions).enumerated()), id: \.offset) { _idx, action in
-                  Button(action: { specClick { vm.selectAction(specGet(action, "id")) } }) {
+            VStack(alignment: .leading, spacing: 0) {
+              VStack(alignment: .leading, spacing: CGFloat(8)) {
+                VStack(alignment: .leading, spacing: 0) {
+                  if specNeq(vm.title, "") {
                   HStack(alignment: .center, spacing: 0) {
                     Spacer(minLength: 0)
-                    Text(verbatim: specString(specGet(action, "label")))
-                      .font(.body)
-                      .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
-                      .foregroundStyle(({ () -> Color in switch specString(specGet(action, "destructive")) {
-case specString(true): return Color(hex: "rgb(239, 68, 68)" as? String ?? "transparent")
-default: return ThemeManager.shared.color("accent")
-} })())
+                    Text(verbatim: specString(vm.title))
+                      .font(.caption2)
+                      .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                      .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
+                      .textCase(.uppercase)
                     Spacer(minLength: 0)
                   }
                   .frame(maxWidth: .infinity)
-                  .padding(.top, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
                   .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
-                  .frame(maxWidth: .infinity, alignment: .center)
-                  .specBorderSides(nil, top: ThemeManager.shared.rawToken("borders-default"), right: nil, bottom: nil, left: nil, radius: CGFloat(0))
-                  .hoverEffect(.highlight)
-                    .contentShape(Rectangle())
                   }
-                  .buttonStyle(.plain)
+                  ForEach(Array(specArr(vm.actions).enumerated()), id: \.offset) { _idx, action in
+                    Button(action: { specClick { vm.selectAction(specGet(action, "id")) } }) {
+                    HStack(alignment: .center, spacing: 0) {
+                      Spacer(minLength: 0)
+                      Text(verbatim: specString(specGet(action, "label")))
+                        .font(.body)
+                        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                        .foregroundStyle(({ () -> Color in switch specString(specGet(action, "destructive")) {
+case specString(true): return Color(hex: "rgb(239, 68, 68)" as? String ?? "transparent")
+default: return ThemeManager.shared.color("accent")
+} })())
+                      Spacer(minLength: 0)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
+                    .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .specBorderSides(nil, top: ThemeManager.shared.rawToken("borders-default"), right: nil, bottom: nil, left: nil, radius: CGFloat(0))
+                    .hoverEffect(.highlight)
+                      .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                  }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: CGFloat(14)))
+                .clipShape(RoundedRectangle(cornerRadius: CGFloat(14)))
+                Button(action: { specClick { vm.doClose() } }) {
+                HStack(alignment: .center, spacing: 0) {
+                  Spacer(minLength: 0)
+                  Text(verbatim: specString("Cancel"))
+                    .font(.body)
+                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-strong-fontWeight")))
+                    .foregroundStyle(ThemeManager.shared.color("accent"))
+                  Spacer(minLength: 0)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
+                .frame(maxWidth: .infinity, alignment: .center)
+                .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: CGFloat(14)))
+                .clipShape(RoundedRectangle(cornerRadius: CGFloat(14)))
+                .hoverEffect(.highlight)
+                  .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
               }
-              .frame(maxWidth: .infinity, alignment: .leading)
-              .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: CGFloat(14)))
-              .clipShape(RoundedRectangle(cornerRadius: CGFloat(14)))
-              Button(action: { specClick { vm.doClose() } }) {
-              HStack(alignment: .center, spacing: 0) {
-                Spacer(minLength: 0)
-                Text(verbatim: specString("Cancel"))
-                  .font(.body)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-strong-fontWeight")))
-                  .foregroundStyle(ThemeManager.shared.color("accent"))
-                Spacer(minLength: 0)
-              }
-              .frame(maxWidth: .infinity)
-              .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
-              .frame(maxWidth: .infinity, alignment: .center)
-              .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: CGFloat(14)))
-              .clipShape(RoundedRectangle(cornerRadius: CGFloat(14)))
-              .hoverEffect(.highlight)
-                .contentShape(Rectangle())
-              }
-              .buttonStyle(.plain)
+              .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
             }
-            .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: CGFloat(420), alignment: .leading)
+            .specFullBasis()
           }
           .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -122,6 +133,5 @@ default: return ThemeManager.shared.color("accent")
     .task { if !_specWatchRan_open { _specWatchRan_open = true; if !specSame(open, false) { await vm._specWatch_open() } } }
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.open, open) { vm.open = open }; if !specSame(vm.title, title) { vm.title = title }; if !specSame(vm.actions, actions) { vm.actions = actions } }
-    .task(id: specPropsKey([open, title, actions])) { if !specSame(vm.open, open) { vm.open = open }; if !specSame(vm.title, title) { vm.title = title }; if !specSame(vm.actions, actions) { vm.actions = actions } }
   }
 }

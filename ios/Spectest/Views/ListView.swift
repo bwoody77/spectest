@@ -122,6 +122,5 @@ struct ListView: View {
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.items, items) { vm.items = items }; if !specSame(vm.selection, selection) { vm.selection = selection }; if !specSame(vm.selected, selected) { vm.selected = selected }; if !specSame(vm.searchable, searchable) { vm.searchable = searchable }; if !specSame(vm.searchPlaceholder, searchPlaceholder) { vm.searchPlaceholder = searchPlaceholder }; if !specSame(vm.height, height) { vm.height = height } }
-    .task(id: specPropsKey([items, selection, selected, searchable, searchPlaceholder, height])) { if !specSame(vm.items, items) { vm.items = items }; if !specSame(vm.selection, selection) { vm.selection = selection }; if !specSame(vm.selected, selected) { vm.selected = selected }; if !specSame(vm.searchable, searchable) { vm.searchable = searchable }; if !specSame(vm.searchPlaceholder, searchPlaceholder) { vm.searchPlaceholder = searchPlaceholder }; if !specSame(vm.height, height) { vm.height = height } }
   }
 }

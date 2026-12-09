@@ -676,7 +676,7 @@ struct ThemeBuilderView: View {
                     .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                 }
-                .frame(maxWidth: .infinity, alignment: .center)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .specFlexGrow(1)
               }
               .padding(specBorderWidth((specEq(vm.fontPreset, specGet(f, "id")) ? ThemeManager.shared.rawToken("borders-accent-interactive") : ThemeManager.shared.rawToken("borders-default"))))
@@ -792,7 +792,7 @@ default: return ThemeManager.shared.rawToken("elevation-raised")
                     .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                 }
-                .frame(maxWidth: .infinity, alignment: .center)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .specFlexGrow(1)
               }
               .padding(specBorderWidth((specEq(vm.motionPreset, specGet(p, "id")) ? ThemeManager.shared.rawToken("borders-accent-interactive") : ThemeManager.shared.rawToken("borders-default"))))

@@ -12,7 +12,7 @@ final class TreeDemoViewModel {
   var selectedId: Any { (!specIsNil(selectedNode) ? specGet(selectedNode, "id") : "") }
   var treeMinHeight: Any { "400px" }
   var treeCols: Any { "280px 1fr" }
-  let categoriesSource = DataSource(endpoint: "http://localhost:4500/api/categories", method: "GET")
+  let categoriesSource = DataSource(endpoint: "http://localhost:4500/api/categories", method: "GET", cacheTtl: 600)
   var categories: Any? { categoriesSource.data }
   var categoriesLoading: Bool { categoriesSource.loading }
   var categoriesError: String? { categoriesSource.error }
@@ -88,8 +88,8 @@ struct TreeDemoView: View {
       VStack(alignment: .leading, spacing: 0) {
         if (vm.categoriesError) as? Bool ?? false {
           HStack(alignment: .top, spacing: 12) {
-            Image(systemName: specAlertIcon(specString("error")))
-              .foregroundStyle(specAlertColor(specString("error")))
+            Image(systemName: specAlertIcon(specString("destructive")))
+              .foregroundStyle(specAlertColor(specString("destructive")))
             VStack(alignment: .leading, spacing: 4) {
               Text(specString("Failed to load categories")).font(.subheadline.weight(.semibold))
               Text(specString("Could not load the category tree.")).font(.subheadline)
@@ -97,7 +97,7 @@ struct TreeDemoView: View {
             Spacer(minLength: 0)
           }
           .padding(12)
-          .background(specAlertColor(specString("error")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
+          .background(specAlertColor(specString("destructive")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
         }
       }
 
@@ -148,7 +148,6 @@ struct TreeDemoView: View {
             }
             .padding(.leading, specBorderWidth(ThemeManager.shared.rawToken("borders-accent-interactive")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
-            .frame(maxWidth: .infinity, alignment: .leading)
             .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
             .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
             .specBorderSides(nil, top: nil, right: nil, bottom: nil, left: ThemeManager.shared.rawToken("borders-accent-interactive"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))

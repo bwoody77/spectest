@@ -94,6 +94,5 @@ struct TreeView: View {
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.nodes, nodes) { vm.nodes = nodes }; if !specSame(vm.selection, selection) { vm.selection = selection }; if !specSame(vm.selected, selected) { vm.selected = selected }; if !specSame(vm.expanded, expanded) { vm.expanded = expanded }; if !specSame(vm.expandMode, expandMode) { vm.expandMode = expandMode } }
-    .task(id: specPropsKey([nodes, selection, selected, expanded, expandMode])) { if !specSame(vm.nodes, nodes) { vm.nodes = nodes }; if !specSame(vm.selection, selection) { vm.selection = selection }; if !specSame(vm.selected, selected) { vm.selected = selected }; if !specSame(vm.expanded, expanded) { vm.expanded = expanded }; if !specSame(vm.expandMode, expandMode) { vm.expandMode = expandMode } }
   }
 }

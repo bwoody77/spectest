@@ -159,16 +159,22 @@ struct LayoutsDemoView: View {
             .specFullBasis()
             HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Spacer(minLength: 0)
-              Text(verbatim: specString("Forgot password?"))
-                .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
-                .foregroundStyle(ThemeManager.shared.color("interactive"))
+              HStack(alignment: .center, spacing: 0) {
+                Text(verbatim: specString("Forgot password?"))
+                  .font(.footnote)
+                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .foregroundStyle(ThemeManager.shared.color("interactive"))
+              }
+
               Text(verbatim: specString("·"))
                 .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
-              Text(verbatim: specString("Create account"))
-                .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
-                .foregroundStyle(ThemeManager.shared.color("interactive"))
+              HStack(alignment: .center, spacing: 0) {
+                Text(verbatim: specString("Create account"))
+                  .font(.footnote)
+                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .foregroundStyle(ThemeManager.shared.color("interactive"))
+              }
+
               Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity)

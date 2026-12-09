@@ -15,6 +15,9 @@ func computeFillDown(_ activeRow: Any = Optional<Any>.none as Any, _ activeCol: 
     return ["editedValues": editedValues as Any, "dirtyCells": dirtyCells as Any, "undoChanges": ([] as [Any]) as Any]
   }
   var col: Any = visibleColumns[Int(activeCol)]
+  if specEq(specGet(col, "editable"), false) {
+    return ["editedValues": editedValues as Any, "dirtyCells": dirtyCells as Any, "undoChanges": ([] as [Any]) as Any]
+  }
   var sourceRow: Any = rows[Int(activeRow)]
   var sourceRowId: Any = (specString(specGet(sourceRow, rowIdField)) as Any)
   var sourceCk: Any = _buildCellKey(sourceRowId, specGet(col, "key"))

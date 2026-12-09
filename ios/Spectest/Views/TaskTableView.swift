@@ -11,7 +11,7 @@ final class TaskTableViewModel {
   var filteredTasks: Any { (specEq(filter, "all") ? taskList : specFilter(taskList, { (t: Any) -> Bool in return specEq(specGet(t, "status"), filter) })) }
   var taskCount: Any { "\(specString(specLength(filteredTasks))) tasks" }
   var hasNoResults: Any { specEq(specLength(filteredTasks), 0) }
-  let tasksSource = DataSource(endpoint: "http://localhost:4500/api/tasks", method: "GET")
+  let tasksSource = DataSource(endpoint: "http://localhost:4500/api/tasks", method: "GET", cacheTtl: 60)
   var tasks: Any? { tasksSource.data }
   var tasksLoading: Bool { tasksSource.loading }
   var tasksError: String? { tasksSource.error }
@@ -105,8 +105,8 @@ struct TaskTableView: View {
       VStack(alignment: .leading, spacing: 0) {
         if (vm.tasksError) as? Bool ?? false {
           HStack(alignment: .top, spacing: 12) {
-            Image(systemName: specAlertIcon(specString("error")))
-              .foregroundStyle(specAlertColor(specString("error")))
+            Image(systemName: specAlertIcon(specString("destructive")))
+              .foregroundStyle(specAlertColor(specString("destructive")))
             VStack(alignment: .leading, spacing: 4) {
               Text(specString("Failed to load tasks")).font(.subheadline.weight(.semibold))
               Text(specString("The task list could not be retrieved from the server.")).font(.subheadline)
@@ -114,7 +114,7 @@ struct TaskTableView: View {
             Spacer(minLength: 0)
           }
           .padding(12)
-          .background(specAlertColor(specString("error")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
+          .background(specAlertColor(specString("destructive")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
         }
       }
 
@@ -181,6 +181,5 @@ struct TaskTableView: View {
     .task { await vm.loadSources() }
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.selectedTask, selectedTask) { vm.selectedTask = selectedTask }; if !specSame(vm.view, view) { vm.view = view } }
-    .task(id: specPropsKey([selectedTask, view])) { if !specSame(vm.selectedTask, selectedTask) { vm.selectedTask = selectedTask }; if !specSame(vm.view, view) { vm.view = view } }
   }
 }

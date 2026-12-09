@@ -33,6 +33,7 @@
 // Multi-file imports
 @import { StatusBadge, PriorityBadge, SeverityBadge, ActivityIcon, UserAvatar, ProductStatusBadge } from "./components/badges.spec"
 @import { StatsBar } from "./surfaces/stats-bar.spec"
+@import { DashboardHome } from "./surfaces/dashboard-home.spec"
 @import { TaskTable } from "./surfaces/task-table.spec"
 @import { TaskForm } from "./surfaces/task-form.spec"
 @import { TaskDetail } from "./surfaces/task-detail.spec"
@@ -72,7 +73,7 @@
 @navigation {
   sections: [
     {heading: "Overview", items: [
-      {id: "dashboard", label: "Dashboard", icon: "home", surface: StatsBar},
+      {id: "dashboard", label: "Dashboard", icon: "home", surface: DashboardHome},
       {id: "analytics", label: "Analytics", icon: "bar-chart", surface: AnalyticsView}
     ]},
     {heading: "Tasks", items: [

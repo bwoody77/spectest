@@ -11,7 +11,7 @@ final class TeamDirectoryViewModel {
   var searchResults: Any { (specEq(search, "") ? filteredUsers : specFilter(filteredUsers, { (u: Any) -> Bool in return specIncludes(specToLowerCase(specGet(u, "name")), specToLowerCase(search)) })) }
   var userCount: Any { "\(specString(specLength(searchResults))) members" }
   var hasNoUsers: Any { specEq(specLength(searchResults), 0) }
-  let usersSource = DataSource(endpoint: "http://localhost:4500/api/users", method: "GET")
+  let usersSource = DataSource(endpoint: "http://localhost:4500/api/users", method: "GET", cacheTtl: 300)
   var users: Any? { usersSource.data }
   var usersLoading: Bool { usersSource.loading }
   var usersError: String? { usersSource.error }
@@ -67,11 +67,12 @@ struct TeamDirectoryView: View {
                     Text(specString(specGet(opt, "label")))
                     if !optSub.isEmpty { Text(optSub) }
                   }
+                  .disabled(specTruthy(specGet(opt, "disabled")))
                 }
               } else {
               Picker(specString("Role"), selection: Binding(get: { specString(vm.roleFilter) }, set: { newValue in vm.roleFilter = newValue; let v: Any = newValue; vm.roleFilter = v })) {
                 ForEach(Array(specArr([["value": "all" as Any, "label": "All Roles" as Any] as [String: Any], ["value": "admin" as Any, "label": "Admin" as Any] as [String: Any], ["value": "dev" as Any, "label": "Developer" as Any] as [String: Any], ["value": "design" as Any, "label": "Designer" as Any] as [String: Any]] as [Any]).enumerated()), id: \.offset) { _, opt in
-                  Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value")))
+                  Text(specString(specGet(opt, "label"))).tag(specString(specGet(opt, "value"))).disabled(specTruthy(specGet(opt, "disabled")))
                 }
               }
               }
@@ -120,8 +121,8 @@ struct TeamDirectoryView: View {
       VStack(alignment: .leading, spacing: 0) {
         if (vm.usersError) as? Bool ?? false {
           HStack(alignment: .top, spacing: 12) {
-            Image(systemName: specAlertIcon(specString("error")))
-              .foregroundStyle(specAlertColor(specString("error")))
+            Image(systemName: specAlertIcon(specString("destructive")))
+              .foregroundStyle(specAlertColor(specString("destructive")))
             VStack(alignment: .leading, spacing: 4) {
               Text(specString("Failed to load team directory")).font(.subheadline.weight(.semibold))
               Text(specString("Could not retrieve team member data.")).font(.subheadline)
@@ -129,7 +130,7 @@ struct TeamDirectoryView: View {
             Spacer(minLength: 0)
           }
           .padding(12)
-          .background(specAlertColor(specString("error")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
+          .background(specAlertColor(specString("destructive")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
         }
       }
 
@@ -139,6 +140,7 @@ struct TeamDirectoryView: View {
           VStack(alignment: .leading) {
             VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               UserAvatarView(bgColor: ThemeManager.shared.rawToken("interactive"), name: specGet(user, "name"))
+                .environment(\.specMountFills, false)
               VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                 Text(verbatim: specString(specGet(user, "name")))
                   .font(.body.weight(.semibold))

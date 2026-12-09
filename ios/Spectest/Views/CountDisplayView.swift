@@ -16,6 +16,7 @@ final class CountDisplayViewModel {
 
 struct CountDisplayView: View {
   @State private var vm = CountDisplayViewModel()
+  @Environment(\.specMountFills) private var specMountFills
   var value: Any? = nil
   var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil
   init(value: Any? = nil, onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil) { let _m = CountDisplayViewModel(); _m.value = value; _m.onDispatch = onDispatch; self._vm = State(initialValue: _m); self.value = value; self.onDispatch = onDispatch }
@@ -36,6 +37,7 @@ struct CountDisplayView: View {
       }
       .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
       .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
+      .frame(maxWidth: specMountFills ? .infinity : nil, alignment: .leading)
       .background(ThemeManager.shared.color("surface-raised"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
@@ -51,6 +53,5 @@ struct CountDisplayView: View {
     .task { if !_specWatchRan_value { _specWatchRan_value = true; if !specIsNil(value) { await vm._specWatch_value() } } }
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.value, value) { vm.value = value } }
-    .task(id: specPropsKey([value])) { if !specSame(vm.value, value) { vm.value = value } }
   }
 }

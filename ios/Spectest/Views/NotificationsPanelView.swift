@@ -13,7 +13,7 @@ final class NotificationsPanelViewModel {
   var hasUnread: Any { specGt(unreadCount, 0) }
   var unreadLabel: Any { "\(specString(unreadCount)) unread" }
   var hasNoNotifications: Any { specEq(specLength(filteredNotifications), 0) }
-  let notificationsSource = DataSource(endpoint: "http://localhost:4500/api/notifications", method: "GET")
+  let notificationsSource = DataSource(endpoint: "http://localhost:4500/api/notifications", method: "GET", cacheTtl: 120)
   var notifications: Any? { notificationsSource.data }
   var notificationsLoading: Bool { notificationsSource.loading }
   var notificationsError: String? { notificationsSource.error }
@@ -124,8 +124,8 @@ struct NotificationsPanelView: View {
       VStack(alignment: .leading, spacing: 0) {
         if (vm.notificationsError) as? Bool ?? false {
           HStack(alignment: .top, spacing: 12) {
-            Image(systemName: specAlertIcon(specString("error")))
-              .foregroundStyle(specAlertColor(specString("error")))
+            Image(systemName: specAlertIcon(specString("destructive")))
+              .foregroundStyle(specAlertColor(specString("destructive")))
             VStack(alignment: .leading, spacing: 4) {
               Text(specString("Failed to load notifications")).font(.subheadline.weight(.semibold))
               Text(specString("Could not retrieve notifications from the server.")).font(.subheadline)
@@ -133,7 +133,7 @@ struct NotificationsPanelView: View {
             Spacer(minLength: 0)
           }
           .padding(12)
-          .background(specAlertColor(specString("error")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
+          .background(specAlertColor(specString("destructive")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
         }
       }
 

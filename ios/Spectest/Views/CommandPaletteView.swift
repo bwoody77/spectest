@@ -11,11 +11,41 @@ final class CommandPaletteViewModel {
   var query: Any = ""
   var highlightIndex: Any = 0
   var filtered: Any { (specNeq(query, "") ? specFilter(commands, { (c: Any) -> Bool in return specIncludes(specToLowerCase(specGet(c, "label")), specToLowerCase(query)) }) : commands) }
-  var results: Any { ((specGt(specLength(filtered), maxResults)) as? Bool ?? false ? specSlice(filtered, 0, maxResults) : filtered) }
-  var hasResults: Any { specGt(specLength(results), 0) }
+  var ranked: Any { specArr(specArr(filtered).enumerated().map { (i, el) in ({ (c: Any, i: Any) -> Any in ["cmd": c as Any, "rank": (((specIsNil(specGet(c, "group"))) as? Bool ?? false || specEq(specGet(c, "group"), "")) ? -1 : specFindIndex(commands, { (d: Any) -> Bool in return specEq(specGet(d, "group"), specGet(c, "group")) })) as Any, "pos": i as Any] as [String: Any] })(el, Double(i)) }).sorted { specDouble({ (a: Any, b: Any) -> Any in (specNeq(specGet(a, "rank"), specGet(b, "rank")) ? (specDouble(specGet(a, "rank")) - specDouble(specGet(b, "rank"))) : (specDouble(specGet(a, "pos")) - specDouble(specGet(b, "pos")))) }($0, $1)) < 0 } }
+  var shown: Any { ((specGt(specLength(ranked), maxResults)) as? Bool ?? false ? specSlice(ranked, 0, maxResults) : ranked) }
+  var rows: Any { specArr(shown).enumerated().map { (i, el) in ({ (r: Any, i: Any) -> Any in ["cmd": specGet(r, "cmd") as Any, "header": ((specGte(specGet(r, "rank"), 0)) as? Bool ?? false && (specEq(i, 0) || specNeq(specGet(specGet(shown, (specDouble(i) - specDouble(1))), "rank"), specGet(r, "rank")))) as Any] as [String: Any] })(el, Double(i)) } }
+  var hasResults: Any { specGt(specLength(rows), 0) }
   func setQuery(_ v: Any) {
     query = v
     highlightIndex = 0
+  }
+  func onKey(_ e: Any) {
+    if specEq(specGet(e, "key"), "ArrowDown") {
+      specDomNoop()
+      moveHighlight(1)
+    } else {
+      if specEq(specGet(e, "key"), "ArrowUp") {
+        specDomNoop()
+        moveHighlight(-1)
+      } else {
+        if specEq(specGet(e, "key"), "Enter") {
+          specDomNoop()
+          selectHighlighted()
+        }
+      }
+    }
+  }
+  func moveHighlight(_ delta: Any) {
+    var last: Any = (specDouble(specLength(rows)) - specDouble(1))
+    var next: Any = specAdd(highlightIndex, delta)
+    highlightIndex = (((specLt(next, 0)) as? Bool ?? false || (specLt(last, 0)) as? Bool ?? false) ? 0 : ((specGt(next, last)) as? Bool ?? false ? last : next))
+  }
+  func selectHighlighted() {
+    if ((!((hasResults) as? Bool ?? false))) as? Bool ?? false {
+      return
+    }
+    var i: Any = ((specGt(highlightIndex, (specDouble(specLength(rows)) - specDouble(1)))) as? Bool ?? false ? (specDouble(specLength(rows)) - specDouble(1)) : highlightIndex)
+    selectItem(specGet(specGet(specGet(rows, i), "cmd"), "id"))
   }
   func selectItem(_ id: Any) {
     dispatch("select", [id] as [Any])
@@ -26,6 +56,12 @@ final class CommandPaletteViewModel {
     dispatch("close")
     query = ""
     highlightIndex = 0
+  }
+  func _specWatch_open() async {
+    if (open) as? Bool ?? false {
+      query = ""
+      highlightIndex = 0
+    }
   }
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
@@ -41,6 +77,7 @@ struct CommandPaletteView: View {
   var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil
   init(commands: Any = [] as [Any], maxResults: Any = 50, open: Any = false, placeholder: Any = "Type a command...", onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil) { let _m = CommandPaletteViewModel(); _m.commands = commands; _m.maxResults = maxResults; _m.open = open; _m.placeholder = placeholder; _m.onDispatch = onDispatch; self._vm = State(initialValue: _m); self.commands = commands; self.maxResults = maxResults; self.open = open; self.placeholder = placeholder; self.onDispatch = onDispatch }
   private var _specParamKey: String { specChangeKey(commands) + "\u{1}" + specChangeKey(maxResults) + "\u{1}" + specChangeKey(open) + "\u{1}" + specChangeKey(placeholder) }
+  @State private var _specWatchRan_open = false
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
     VStack(alignment: .leading, spacing: 0) {
@@ -56,10 +93,70 @@ struct CommandPaletteView: View {
               .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
               .frame(maxWidth: .infinity, alignment: .leading)
               .specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0))
+              ScrollViewReader { _sp0 in
               SpecHugScroll(maxHeight: CGFloat(360)) {
               VStack(alignment: .leading, spacing: 0) {
                 if (vm.hasResults) as? Bool ?? false {
-                  _specArm0
+                VStack(alignment: .leading, spacing: 0) {
+                  ForEach(Array(specArr(vm.rows).enumerated()), id: \.offset) { idx, row in
+                    if (specGet(row, "header")) as? Bool ?? false {
+                    VStack(alignment: .leading, spacing: 0) {
+                      Text(verbatim: ({ () -> String in
+          if (specGet(row, "header")) as? Bool ?? false { return specString(specGet(specGet(row, "cmd"), "group")) }
+          return specString("")
+        })())
+                        .font(.footnote)
+                        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-strong-fontWeight")))
+                        .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
+                    }
+                    .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
+                    .padding(.leading, specPx(ThemeManager.shared.rawToken("spacing-3")))
+                    }
+                    Button(action: { specClick { vm.selectItem(specGet(specGet(row, "cmd"), "id")) } }) {
+                    HStack(alignment: .center, spacing: 0) {
+                      VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
+                        Text(verbatim: specString(specGet(specGet(row, "cmd"), "label")))
+                          .font(.body)
+                          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                          .foregroundStyle(ThemeManager.shared.color("text-primary"))
+                        if (!specIsNil(specGet(specGet(row, "cmd"), "description")) && specNeq(specGet(specGet(row, "cmd"), "description"), "")) {
+                        VStack(alignment: .leading, spacing: 0) {
+                          Text(verbatim: specString(specGet(specGet(row, "cmd"), "description")))
+                            .font(.caption2)
+                            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                            .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
+                        }
+
+                        }
+                      }
+
+                      Spacer(minLength: 0)
+                      if (!specIsNil(specGet(specGet(row, "cmd"), "shortcut")) && specNeq(specGet(specGet(row, "cmd"), "shortcut"), "")) {
+                      VStack(alignment: .leading, spacing: 0) {
+                        Text(verbatim: specString(specGet(specGet(row, "cmd"), "shortcut")))
+                          .font(.caption2)
+                          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                          .foregroundStyle(ThemeManager.shared.color("text-secondary"))
+                      }
+                      .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
+                      .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
+                      .background(ThemeManager.shared.color("surface-raised"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
+                      .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
+                      .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
+                      }
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .background((specEq(idx, vm.highlightIndex) ? ThemeManager.shared.color("surface-hover") : Color.clear))
+                    .hoverEffect(.highlight)
+                    .specScrollTo(specEq(idx, vm.highlightIndex), id: "_st0-\(idx)", proxy: _sp0)
+                      .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                  }
+                }
+
                 }
                 if (specEq(vm.hasResults, false) && specNeq(vm.query, "")) {
                 HStack(alignment: .center, spacing: 0) {
@@ -73,6 +170,7 @@ struct CommandPaletteView: View {
                 .frame(maxWidth: .infinity)
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
                 }
+              }
               }
               }
 
@@ -101,59 +199,9 @@ struct CommandPaletteView: View {
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
+    .onChange(of: specChangeKey(open)) { _, _ in vm.open = open; Task { @MainActor in await vm._specWatch_open() } }
+    .task { if !_specWatchRan_open { _specWatchRan_open = true; if !specSame(open, false) { await vm._specWatch_open() } } }
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.commands, commands) { vm.commands = commands }; if !specSame(vm.open, open) { vm.open = open }; if !specSame(vm.placeholder, placeholder) { vm.placeholder = placeholder }; if !specSame(vm.maxResults, maxResults) { vm.maxResults = maxResults } }
-    .task(id: specPropsKey([commands, open, placeholder, maxResults])) { if !specSame(vm.commands, commands) { vm.commands = commands }; if !specSame(vm.open, open) { vm.open = open }; if !specSame(vm.placeholder, placeholder) { vm.placeholder = placeholder }; if !specSame(vm.maxResults, maxResults) { vm.maxResults = maxResults } }
-  }
-
-  private var _specArm0: AnyView {
-    AnyView(Group {
-                VStack(alignment: .leading, spacing: 0) {
-                  ForEach(Array(specArr(vm.results).enumerated()), id: \.offset) { idx, cmd in
-                    Button(action: { specClick { vm.selectItem(specGet(cmd, "id")) } }) {
-                    HStack(alignment: .center, spacing: 0) {
-                      VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
-                        Text(verbatim: specString(specGet(cmd, "label")))
-                          .font(.body)
-                          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
-                          .foregroundStyle(ThemeManager.shared.color("text-primary"))
-                        if !specIsNil(specGet(cmd, "description")) {
-                        VStack(alignment: .leading, spacing: 0) {
-                          Text(verbatim: specString(specGet(cmd, "description")))
-                            .font(.caption2)
-                            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
-                            .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
-                        }
-
-                        }
-                      }
-
-                      Spacer(minLength: 0)
-                      if !specIsNil(specGet(cmd, "shortcut")) {
-                      VStack(alignment: .leading, spacing: 0) {
-                        Text(verbatim: specString(specGet(cmd, "shortcut")))
-                          .font(.caption2)
-                          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
-                          .foregroundStyle(ThemeManager.shared.color("text-secondary"))
-                      }
-                      .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
-                      .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
-                      .background(ThemeManager.shared.color("surface-raised"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
-                      .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
-                      .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
-                      }
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .background((specEq(idx, vm.highlightIndex) ? ThemeManager.shared.color("surface-raised") : Color.clear))
-                    .hoverEffect(.highlight)
-                      .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                  }
-                }
-
-    })
   }
 }

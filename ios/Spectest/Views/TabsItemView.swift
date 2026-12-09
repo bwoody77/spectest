@@ -9,6 +9,7 @@ final class TabsItemViewModel {
   var divider: Any = false
   var fillColumn: Any = true
   var focused: Any = false
+  var grouped: Any = false
   var labelNoWrap: Any = false
   var labelScale: Any = ""
   var size: Any = "md"
@@ -20,14 +21,16 @@ final class TabsItemViewModel {
   var itemRadius: Any { (specEq(variant, "pill") ? "8px" : (specEq(variant, "segmented") ? "7px" : "0px")) }
   var itemBg: Any { ((specEq(variant, "pill") && (active) as? Bool ?? false) ? ThemeManager.shared.rawToken("interactive-bg") : ((specEq(variant, "segmented") && (active) as? Bool ?? false) ? ThemeManager.shared.rawToken("surface") : "transparent")) }
   var itemShadow: Any { ((specEq(variant, "segmented") && (active) as? Bool ?? false) ? "0 1px 3px rgba(0,0,0,0.12), 0 0 0 0.5px rgba(0,0,0,0.04)" : "none") }
-  var itemBorder: Any { ((specEq(variant, "pill") && (active) as? Bool ?? false) ? "1px solid #bfdbfe" : "1px solid transparent") }
-  var itemBorderBot: Any { (specEq(variant, "underline") ? ((active) as? Bool ?? false ? specAdd("2px solid ", ThemeManager.shared.rawToken("interactive")) : "2px solid transparent") : ((specEq(variant, "pill") && (active) as? Bool ?? false) ? "1px solid #bfdbfe" : "1px solid transparent")) }
+  var itemBorder: Any { ((specEq(variant, "pill") && (active) as? Bool ?? false) ? ThemeManager.shared.rawToken("borders-interactive") : "1px solid transparent") }
+  var itemBorderBot: Any { (specEq(variant, "underline") ? ((active) as? Bool ?? false ? specAdd("2px solid ", ThemeManager.shared.rawToken("interactive")) : "2px solid transparent") : ((specEq(variant, "pill") && (active) as? Bool ?? false) ? ThemeManager.shared.rawToken("borders-interactive") : "1px solid transparent")) }
   var hoverBg: Any { ((active) as? Bool ?? false ? (specEq(variant, "pill") ? ThemeManager.shared.rawToken("interactive-bg") : (specEq(variant, "segmented") ? ThemeManager.shared.rawToken("surface") : "transparent")) : (specEq(variant, "segmented") ? "transparent" : ThemeManager.shared.rawToken("surface-hover"))) }
-  var fg: Any { ((active) as? Bool ?? false ? (specEq(variant, "segmented") ? ThemeManager.shared.rawToken("text-primary") : ThemeManager.shared.rawToken("interactive-hover")) : ThemeManager.shared.rawToken("text-secondary")) }
-  var iconFg: Any { ((active) as? Bool ?? false ? (specEq(variant, "segmented") ? ThemeManager.shared.rawToken("text-primary") : ThemeManager.shared.rawToken("interactive-hover")) : ThemeManager.shared.rawToken("text-tertiary")) }
+  var onTint: Any { ((active) as? Bool ?? false && (specEq(variant, "pill") || (specEq(variant, "underline") && (grouped) as? Bool ?? false))) }
+  var activeFg: Any { (specEq(variant, "segmented") ? ThemeManager.shared.rawToken("text-primary") : ((onTint) as? Bool ?? false ? ThemeManager.shared.rawToken("interactive-text") : ThemeManager.shared.rawToken("interactive-hover"))) }
+  var fg: Any { ((active) as? Bool ?? false ? activeFg : ThemeManager.shared.rawToken("text-secondary")) }
+  var iconFg: Any { ((active) as? Bool ?? false ? activeFg : ThemeManager.shared.rawToken("text-tertiary")) }
   var countText: Any { (!specIsNil(specGet(tab, "count")) ? specString(specGet(tab, "count")) : "") }
   var countBg: Any { (specEq(countTone, "strong") ? ThemeManager.shared.rawToken("tab-countStrongBg") : ((active) as? Bool ?? false ? ThemeManager.shared.rawToken("interactive-bg") : ThemeManager.shared.rawToken("surface-hover"))) }
-  var countFg: Any { (specEq(countTone, "strong") ? ThemeManager.shared.rawToken("tab-countStrongColor") : ((active) as? Bool ?? false ? ThemeManager.shared.rawToken("interactive-hover") : ThemeManager.shared.rawToken("text-tertiary"))) }
+  var countFg: Any { (specEq(countTone, "strong") ? ThemeManager.shared.rawToken("tab-countStrongColor") : ((active) as? Bool ?? false ? ThemeManager.shared.rawToken("interactive-text") : ThemeManager.shared.rawToken("text-tertiary"))) }
   var tabStopOrder: Any { ((tabStop) as? Bool ?? false ? "0" : "-1") }
   var labelWhiteSpace: Any { ((labelNoWrap) as? Bool ?? false ? "nowrap" : "") }
   var labelFontSize: Any { labelScale }
@@ -45,6 +48,7 @@ struct TabsItemView: View {
   var divider: Any = false
   var fillColumn: Any = true
   var focused: Any = false
+  var grouped: Any = false
   var labelNoWrap: Any = false
   var labelScale: Any = ""
   var size: Any = "md"
@@ -52,8 +56,8 @@ struct TabsItemView: View {
   var tabStop: Any = true
   var variant: Any = "pill"
   var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil
-  init(active: Any = false, countTone: Any = "state", divider: Any = false, fillColumn: Any = true, focused: Any = false, labelNoWrap: Any = false, labelScale: Any = "", size: Any = "md", tab: Any? = nil, tabStop: Any = true, variant: Any = "pill", onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil) { let _m = TabsItemViewModel(); _m.active = active; _m.countTone = countTone; _m.divider = divider; _m.fillColumn = fillColumn; _m.focused = focused; _m.labelNoWrap = labelNoWrap; _m.labelScale = labelScale; _m.size = size; _m.tab = tab; _m.tabStop = tabStop; _m.variant = variant; _m.onDispatch = onDispatch; self._vm = State(initialValue: _m); self.active = active; self.countTone = countTone; self.divider = divider; self.fillColumn = fillColumn; self.focused = focused; self.labelNoWrap = labelNoWrap; self.labelScale = labelScale; self.size = size; self.tab = tab; self.tabStop = tabStop; self.variant = variant; self.onDispatch = onDispatch }
-  private var _specParamKey: String { specChangeKey(active) + "\u{1}" + specChangeKey(countTone) + "\u{1}" + specChangeKey(divider) + "\u{1}" + specChangeKey(fillColumn) + "\u{1}" + specChangeKey(focused) + "\u{1}" + specChangeKey(labelNoWrap) + "\u{1}" + specChangeKey(labelScale) + "\u{1}" + specChangeKey(size) + "\u{1}" + specChangeKey(tab) + "\u{1}" + specChangeKey(tabStop) + "\u{1}" + specChangeKey(variant) }
+  init(active: Any = false, countTone: Any = "state", divider: Any = false, fillColumn: Any = true, focused: Any = false, grouped: Any = false, labelNoWrap: Any = false, labelScale: Any = "", size: Any = "md", tab: Any? = nil, tabStop: Any = true, variant: Any = "pill", onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil) { let _m = TabsItemViewModel(); _m.active = active; _m.countTone = countTone; _m.divider = divider; _m.fillColumn = fillColumn; _m.focused = focused; _m.grouped = grouped; _m.labelNoWrap = labelNoWrap; _m.labelScale = labelScale; _m.size = size; _m.tab = tab; _m.tabStop = tabStop; _m.variant = variant; _m.onDispatch = onDispatch; self._vm = State(initialValue: _m); self.active = active; self.countTone = countTone; self.divider = divider; self.fillColumn = fillColumn; self.focused = focused; self.grouped = grouped; self.labelNoWrap = labelNoWrap; self.labelScale = labelScale; self.size = size; self.tab = tab; self.tabStop = tabStop; self.variant = variant; self.onDispatch = onDispatch }
+  private var _specParamKey: String { specChangeKey(active) + "\u{1}" + specChangeKey(countTone) + "\u{1}" + specChangeKey(divider) + "\u{1}" + specChangeKey(fillColumn) + "\u{1}" + specChangeKey(focused) + "\u{1}" + specChangeKey(grouped) + "\u{1}" + specChangeKey(labelNoWrap) + "\u{1}" + specChangeKey(labelScale) + "\u{1}" + specChangeKey(size) + "\u{1}" + specChangeKey(tab) + "\u{1}" + specChangeKey(tabStop) + "\u{1}" + specChangeKey(variant) }
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
     VStack(alignment: .leading, spacing: 0) {
@@ -111,6 +115,7 @@ struct TabsItemView: View {
       .buttonStyle(.plain)
       .specFullBasis(specString(vm.itemWidth) == "100%")
     }
+    .specPercentHost()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .specFullBasis(specString(vm.itemWidth) == "100%")
     .onChange(of: _specParamKey) { _, _ in
@@ -120,6 +125,7 @@ struct TabsItemView: View {
       vm.divider = divider
       vm.fillColumn = fillColumn
       vm.focused = focused
+      vm.grouped = grouped
       vm.labelNoWrap = labelNoWrap
       vm.labelScale = labelScale
       vm.size = size
@@ -130,7 +136,6 @@ struct TabsItemView: View {
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
-    .onAppear { if !specSame(vm.tab, tab) { vm.tab = tab }; if !specSame(vm.active, active) { vm.active = active }; if !specSame(vm.variant, variant) { vm.variant = variant }; if !specSame(vm.tabStop, tabStop) { vm.tabStop = tabStop }; if !specSame(vm.focused, focused) { vm.focused = focused }; if !specSame(vm.countTone, countTone) { vm.countTone = countTone }; if !specSame(vm.size, size) { vm.size = size }; if !specSame(vm.fillColumn, fillColumn) { vm.fillColumn = fillColumn }; if !specSame(vm.divider, divider) { vm.divider = divider }; if !specSame(vm.labelScale, labelScale) { vm.labelScale = labelScale }; if !specSame(vm.labelNoWrap, labelNoWrap) { vm.labelNoWrap = labelNoWrap } }
-    .task(id: specPropsKey([tab, active, variant, tabStop, focused, countTone, size, fillColumn, divider, labelScale, labelNoWrap])) { if !specSame(vm.tab, tab) { vm.tab = tab }; if !specSame(vm.active, active) { vm.active = active }; if !specSame(vm.variant, variant) { vm.variant = variant }; if !specSame(vm.tabStop, tabStop) { vm.tabStop = tabStop }; if !specSame(vm.focused, focused) { vm.focused = focused }; if !specSame(vm.countTone, countTone) { vm.countTone = countTone }; if !specSame(vm.size, size) { vm.size = size }; if !specSame(vm.fillColumn, fillColumn) { vm.fillColumn = fillColumn }; if !specSame(vm.divider, divider) { vm.divider = divider }; if !specSame(vm.labelScale, labelScale) { vm.labelScale = labelScale }; if !specSame(vm.labelNoWrap, labelNoWrap) { vm.labelNoWrap = labelNoWrap } }
+    .onAppear { if !specSame(vm.tab, tab) { vm.tab = tab }; if !specSame(vm.active, active) { vm.active = active }; if !specSame(vm.variant, variant) { vm.variant = variant }; if !specSame(vm.tabStop, tabStop) { vm.tabStop = tabStop }; if !specSame(vm.focused, focused) { vm.focused = focused }; if !specSame(vm.countTone, countTone) { vm.countTone = countTone }; if !specSame(vm.size, size) { vm.size = size }; if !specSame(vm.fillColumn, fillColumn) { vm.fillColumn = fillColumn }; if !specSame(vm.divider, divider) { vm.divider = divider }; if !specSame(vm.labelScale, labelScale) { vm.labelScale = labelScale }; if !specSame(vm.labelNoWrap, labelNoWrap) { vm.labelNoWrap = labelNoWrap }; if !specSame(vm.grouped, grouped) { vm.grouped = grouped } }
   }
 }

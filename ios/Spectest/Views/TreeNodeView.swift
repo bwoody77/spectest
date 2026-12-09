@@ -141,6 +141,5 @@ struct TreeNodeView: View {
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.node, node) { vm.node = node }; if !specSame(vm.level, level) { vm.level = level }; if !specSame(vm.expandedIds, expandedIds) { vm.expandedIds = expandedIds }; if !specSame(vm.selectedIds, selectedIds) { vm.selectedIds = selectedIds }; if !specSame(vm.selectionMode, selectionMode) { vm.selectionMode = selectionMode }; if !specSame(vm.expandMode, expandMode) { vm.expandMode = expandMode } }
-    .task(id: specPropsKey([node, level, expandedIds, selectedIds, selectionMode, expandMode])) { if !specSame(vm.node, node) { vm.node = node }; if !specSame(vm.level, level) { vm.level = level }; if !specSame(vm.expandedIds, expandedIds) { vm.expandedIds = expandedIds }; if !specSame(vm.selectedIds, selectedIds) { vm.selectedIds = selectedIds }; if !specSame(vm.selectionMode, selectionMode) { vm.selectionMode = selectionMode }; if !specSame(vm.expandMode, expandMode) { vm.expandMode = expandMode } }
   }
 }

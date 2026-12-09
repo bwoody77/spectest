@@ -8,14 +8,42 @@ final class TimePickerViewModel {
   var format: Any = "24"
   var label: Any = ""
   var minuteStep: Any = 1
-  var value: Any = "12:00"
+  var value: Any = ""
   var hours: Any = 12
   var minutes: Any = 0
   var ampm: Any = "AM"
-  var displayHours: Any { (specEq(format, "12") ? (specEq(hours, 0) ? 12 : ((specGt(hours, 12)) as? Bool ?? false ? (specDouble(hours) - specDouble(12)) : hours)) : hours) }
+  var displayHours: Any { (specEq(format, "12") ? (specEq((specDouble(hours) .truncatingRemainder(dividingBy: specDouble(12))), 0) ? 12 : (specDouble(hours) .truncatingRemainder(dividingBy: specDouble(12)))) : hours) }
   var formattedH: Any { ((specLt(displayHours, 10)) as? Bool ?? false ? "0\(specString(displayHours))" : "\(specString(displayHours))") }
   var formattedM: Any { ((specLt(minutes, 10)) as? Bool ?? false ? "0\(specString(minutes))" : "\(specString(minutes))") }
   var timeString: Any { (specEq(format, "12") ? "\(specString(formattedH)):\(specString(formattedM)) \(specString(ampm))" : "\(specString(formattedH)):\(specString(formattedM))") }
+  func seedFromValue() {
+    var p: Any = _tpParse(value)
+    if (specGet(p, "ok")) as? Bool ?? false {
+      minutes = specGet(p, "m")
+      if specEq(format, "12") {
+        hours = (specDouble(specGet(p, "h")) .truncatingRemainder(dividingBy: specDouble(12)))
+        ampm = ((specGte(specGet(p, "h"), 12)) as? Bool ?? false ? "PM" : "AM")
+      } else {
+        hours = specGet(p, "h")
+      }
+    } else {
+      minutes = 0
+      hours = (specEq(format, "12") ? 0 : 12)
+      ampm = "AM"
+    }
+  }
+  func convertFormat() {
+    if specEq(format, "12") {
+      if (specGt(hours, 11)) as? Bool ?? false {
+        ampm = "PM"
+        hours = (specDouble(hours) - specDouble(12))
+      } else {
+        ampm = "AM"
+      }
+    } else {
+      hours = (specEq(ampm, "PM") ? specAdd((specDouble(hours) .truncatingRemainder(dividingBy: specDouble(12))), 12) : (specDouble(hours) .truncatingRemainder(dividingBy: specDouble(12))))
+    }
+  }
   func incHour() {
     hours = (specEq(format, "24") ? (specDouble(specAdd(hours, 1)) .truncatingRemainder(dividingBy: specDouble(24))) : (specDouble(specAdd(hours, 1)) .truncatingRemainder(dividingBy: specDouble(12))))
     dispatch("change", [timeString] as [Any])
@@ -36,6 +64,16 @@ final class TimePickerViewModel {
     ampm = (specEq(ampm, "AM") ? "PM" : "AM")
     dispatch("change", [timeString] as [Any])
   }
+  func _specWatch_value() async {
+    seedFromValue()
+  }
+  func _specWatch_format() async {
+    if (specGet(_tpParse(value), "ok")) as? Bool ?? false {
+      seedFromValue()
+    } else {
+      convertFormat()
+    }
+  }
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
@@ -47,10 +85,11 @@ struct TimePickerView: View {
   var format: Any = "24"
   var label: Any = ""
   var minuteStep: Any = 1
-  var value: Any = "12:00"
+  var value: Any = ""
   var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil
-  init(disabled: Any = false, format: Any = "24", label: Any = "", minuteStep: Any = 1, value: Any = "12:00", onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil) { let _m = TimePickerViewModel(); _m.disabled = disabled; _m.format = format; _m.label = label; _m.minuteStep = minuteStep; _m.value = value; _m.onDispatch = onDispatch; self._vm = State(initialValue: _m); self.disabled = disabled; self.format = format; self.label = label; self.minuteStep = minuteStep; self.value = value; self.onDispatch = onDispatch }
+  init(disabled: Any = false, format: Any = "24", label: Any = "", minuteStep: Any = 1, value: Any = "", onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil) { let _m = TimePickerViewModel(); _m.disabled = disabled; _m.format = format; _m.label = label; _m.minuteStep = minuteStep; _m.value = value; _m.onDispatch = onDispatch; self._vm = State(initialValue: _m); self.disabled = disabled; self.format = format; self.label = label; self.minuteStep = minuteStep; self.value = value; self.onDispatch = onDispatch }
   private var _specParamKey: String { specChangeKey(disabled) + "\u{1}" + specChangeKey(format) + "\u{1}" + specChangeKey(label) + "\u{1}" + specChangeKey(minuteStep) + "\u{1}" + specChangeKey(value) }
+  @State private var _specWatchRan_format = false
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
     VStack(alignment: .leading, spacing: 0) {
@@ -232,8 +271,11 @@ struct TimePickerView: View {
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
+    .onChange(of: specChangeKey(value)) { _, _ in vm.value = value; Task { @MainActor in await vm._specWatch_value() } }
+    .task { await vm._specWatch_value() }
+    .onChange(of: specChangeKey(format)) { _, _ in vm.format = format; Task { @MainActor in await vm._specWatch_format() } }
+    .task { if !_specWatchRan_format { _specWatchRan_format = true; if !specSame(format, "24") { await vm._specWatch_format() } } }
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.value, value) { vm.value = value }; if !specSame(vm.format, format) { vm.format = format }; if !specSame(vm.minuteStep, minuteStep) { vm.minuteStep = minuteStep }; if !specSame(vm.label, label) { vm.label = label }; if !specSame(vm.disabled, disabled) { vm.disabled = disabled } }
-    .task(id: specPropsKey([value, format, minuteStep, label, disabled])) { if !specSame(vm.value, value) { vm.value = value }; if !specSame(vm.format, format) { vm.format = format }; if !specSame(vm.minuteStep, minuteStep) { vm.minuteStep = minuteStep }; if !specSame(vm.label, label) { vm.label = label }; if !specSame(vm.disabled, disabled) { vm.disabled = disabled } }
   }
 }

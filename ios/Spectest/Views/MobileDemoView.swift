@@ -4,7 +4,6 @@ import SpecRuntime
 @Observable
 @MainActor
 final class MobileDemoViewModel {
-  var api: Any? = nil
   var activeTab: Any = "home"
   var sheetOpen: Any = false
   var actionSheetOpen: Any = false
@@ -49,10 +48,8 @@ final class MobileDemoViewModel {
 
 struct MobileDemoView: View {
   @State private var vm = MobileDemoViewModel()
-  var api: Any? = nil
   var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil
-  init(api: Any? = nil, onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil) { let _m = MobileDemoViewModel(); _m.api = api; _m.onDispatch = onDispatch; self._vm = State(initialValue: _m); self.api = api; self.onDispatch = onDispatch }
-  private var _specParamKey: String { specChangeKey(api) }
+  init(onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil) { let _m = MobileDemoViewModel(); _m.onDispatch = onDispatch; self._vm = State(initialValue: _m); self.onDispatch = onDispatch }
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
     VStack(alignment: .leading, spacing: 0) {
@@ -216,6 +213,7 @@ struct MobileDemoView: View {
           default: break
           }
         })
+          .environment(\.specMountFills, true)
         BottomSheetView(open: vm.sheetOpen, onDispatch: { specEvent, specPayload in
           _ = specPayload
           switch specString(specEvent) {
@@ -267,14 +265,8 @@ struct MobileDemoView: View {
       .specFullBasis()
     }
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
-    .onChange(of: _specParamKey) { _, _ in
-      vm.onDispatch = onDispatch
-      vm.api = api
-    }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
-    .onAppear { if !specSame(vm.api, api) { vm.api = api } }
-    .task(id: specPropsKey([api])) { if !specSame(vm.api, api) { vm.api = api } }
   }
 }

@@ -57,6 +57,5 @@ default: return Color(hex: "#64748b")
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.activityType, activityType) { vm.activityType = activityType } }
-    .task(id: specPropsKey([activityType])) { if !specSame(vm.activityType, activityType) { vm.activityType = activityType } }
   }
 }

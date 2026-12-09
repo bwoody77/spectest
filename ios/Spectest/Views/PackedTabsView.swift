@@ -42,6 +42,7 @@ final class PackedTabsViewModel {
 
 struct PackedTabsView: View {
   @State private var vm = PackedTabsViewModel()
+  @Environment(\.specMountFills) private var specMountFills
   var activeTab: Any = ""
   var countTone: Any = "state"
   var labelScale: Any = ""
@@ -68,12 +69,14 @@ struct PackedTabsView: View {
           })
         }
       }
+      .specPercentHost()
       .padding(.bottom, specBorderWidth(vm.stripBorderBot))
       .padding(.top, specBorderWidth(vm.stripBorder))
       .padding(.bottom, specBorderShorthandWidth(vm.stripBorder, unless: vm.stripBorderBot))
       .padding(.leading, specBorderWidth(vm.stripBorder))
       .padding(.trailing, specBorderWidth(vm.stripBorder))
       .specPadding(vm.stripPad)
+      .frame(maxWidth: specMountFills ? .infinity : nil, alignment: .center)
       .background(Color(hex: vm.stripBg as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: specPx(vm.stripRadius)))
       .specBorderSides(vm.stripBorder, top: nil, right: nil, bottom: vm.stripBorderBot, left: nil, radius: specPx(vm.stripRadius))
       .focusable()
@@ -94,6 +97,5 @@ struct PackedTabsView: View {
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.tabs, tabs) { vm.tabs = tabs }; if !specSame(vm.activeTab, activeTab) { vm.activeTab = activeTab }; if !specSame(vm.variant, variant) { vm.variant = variant }; if !specSame(vm.countTone, countTone) { vm.countTone = countTone }; if !specSame(vm.size, size) { vm.size = size }; if !specSame(vm.labelScale, labelScale) { vm.labelScale = labelScale } }
-    .task(id: specPropsKey([tabs, activeTab, variant, countTone, size, labelScale])) { if !specSame(vm.tabs, tabs) { vm.tabs = tabs }; if !specSame(vm.activeTab, activeTab) { vm.activeTab = activeTab }; if !specSame(vm.variant, variant) { vm.variant = variant }; if !specSame(vm.countTone, countTone) { vm.countTone = countTone }; if !specSame(vm.size, size) { vm.size = size }; if !specSame(vm.labelScale, labelScale) { vm.labelScale = labelScale } }
   }
 }

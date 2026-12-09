@@ -53,6 +53,5 @@ default: return "neutral"
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.priority, priority) { vm.priority = priority } }
-    .task(id: specPropsKey([priority])) { if !specSame(vm.priority, priority) { vm.priority = priority } }
   }
 }

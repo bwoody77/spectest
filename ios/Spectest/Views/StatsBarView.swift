@@ -88,8 +88,9 @@ struct StatsBarView: View {
           }
         }
         .frame(maxWidth: .infinity)
-        ProgressView(value: (vm.donePercent as? Double ?? 0) / 100.0)
+        ProgressView(value: specProgressValue(specDouble(vm.donePercent), 0, 100), total: 100)
           .tint(.accentColor)
+          .accessibilityLabel(specString("completion"))
       }
       .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
       .frame(maxWidth: .infinity, alignment: .leading)
@@ -123,8 +124,9 @@ struct StatsBarView: View {
           }
         }
         .frame(maxWidth: .infinity)
-        ProgressView(value: (vm.inProgressPercent as? Double ?? 0) / 100.0)
+        ProgressView(value: specProgressValue(specDouble(vm.inProgressPercent), 0, 100), total: 100)
           .tint(.accentColor)
+          .accessibilityLabel(specString("progress"))
       }
       .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
       .frame(maxWidth: .infinity, alignment: .leading)
@@ -158,8 +160,9 @@ struct StatsBarView: View {
           }
         }
         .frame(maxWidth: .infinity)
-        ProgressView(value: (vm.todoPercent as? Double ?? 0) / 100.0)
+        ProgressView(value: specProgressValue(specDouble(vm.todoPercent), 0, 100), total: 100)
           .tint(.accentColor)
+          .accessibilityLabel(specString("backlog"))
       }
       .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
       .frame(maxWidth: .infinity, alignment: .leading)
@@ -179,6 +182,5 @@ struct StatsBarView: View {
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.total, total) { vm.total = total }; if !specSame(vm.done, done) { vm.done = done }; if !specSame(vm.inProgress, inProgress) { vm.inProgress = inProgress }; if !specSame(vm.todo, todo) { vm.todo = todo } }
-    .task(id: specPropsKey([total, done, inProgress, todo])) { if !specSame(vm.total, total) { vm.total = total }; if !specSame(vm.done, done) { vm.done = done }; if !specSame(vm.inProgress, inProgress) { vm.inProgress = inProgress }; if !specSame(vm.todo, todo) { vm.todo = todo } }
   }
 }

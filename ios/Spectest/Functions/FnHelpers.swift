@@ -4,6 +4,7 @@
 
 import Foundation
 import SwiftUI
+import PhotosUI
 import os
 @_exported import SpecRuntime
 
@@ -26,6 +27,36 @@ import os
     let bare = specRouteBarePath(to)
     store.go(target: specString(to), path: bare, params: specRouteParams(bare, routes ?? store.routes),
              query: specRouteQuery(to), replace: replace)
+}
+
+// MARK: - link(url)
+
+/// The URL a `link(url)` tap opens (spec#400), or nil when there is none to
+/// open: nil, NSNull, an empty or blank string, or text that is not an
+/// absolute URL (no scheme). A relative path such as `/settings` is the web's
+/// same-site link; a phone has no site to resolve it against, so it is not opened.
+func specLinkURL(_ value: Any?) -> URL? {
+    let s = specString(value).trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !s.isEmpty, let url = URL(string: s), let scheme = url.scheme, !scheme.isEmpty else { return nil }
+    return url
+}
+
+/// How a link's URL is opened: the system's handler (Safari for https, Mail
+/// for mailto:). A test sets its own to see what a tap would open.
+@MainActor var specLinkOpener: (URL) -> Void = { url in
+    #if canImport(UIKit)
+    UIApplication.shared.open(url)
+    #elseif canImport(AppKit)
+    NSWorkspace.shared.open(url)
+    #endif
+}
+
+/// A tapped `link(url)` (spec#400): opens the URL as it is NOW, read when the
+/// tap happens, and does nothing for one specLinkURL refuses. Never throws:
+/// a URL no app can open is the system's to ignore.
+@MainActor func specOpenURL(_ value: Any?) {
+    guard let url = specLinkURL(value) else { return }
+    specLinkOpener(url)
 }
 
 /// The path a route compares: a navigate() target with its query and hash cut
@@ -1319,6 +1350,43 @@ func specKeyboardType(_ mode: Any?) -> UIKeyboardType {
     DispatchQueue.main.async { specClick(run) }
 }
 
+/// Which value a text field keeps when its binding moves under it (Vector
+/// #6630). The field writes what the user types to its binding a beat later
+/// (SpecTextField.deferWrite), and a page that hands the text back as a prop
+/// (the registry TextInput inside a component: `TextInput(value: text)` with
+/// `on change(v): emit("change", v)`) echoes EVERY one of those writes back,
+/// through its parent and its own prop re-sync, some of them after the next
+/// write. The field adopted any binding value that arrived with no write in
+/// flight, so an echo of "96" landing after "96.2" was written put "96" in the
+/// box and wrote it back: the crew app's engine report filed Ng 96.2 as 96.
+///
+/// So a value this field itself wrote a moment ago, other than its newest
+/// write, is a stale echo and is never shown. Anything else still lands: a
+/// value the page sets (a stepper's +/-, a reset) is not one the field just
+/// wrote, and an old write is forgotten after `window` seconds, so a page that
+/// later sets the box back to an earlier text is obeyed.
+struct SpecFieldEcho {
+    var window: Double = 1.5
+    /// What the field wrote, oldest first, with when.
+    private(set) var sent: [(text: String, at: Double)] = []
+
+    mutating func wrote(_ text: String, at now: Double) {
+        sent.removeAll { now - $0.at > window || $0.text == text }
+        sent.append((text, now))
+    }
+
+    /// True when `text`, arriving now on the binding, is an echo of an older
+    /// write of this field's, to be ignored.
+    mutating func isStale(_ text: String, at now: Double) -> Bool {
+        sent.removeAll { now - $0.at > window }
+        guard let i = sent.lastIndex(where: { $0.text == text }) else { return false }
+        return i < sent.count - 1
+    }
+
+    /// The page set the text itself: earlier writes no longer say anything.
+    mutating func reset() { sent.removeAll() }
+}
+
 struct SpecTextField: View {
     let placeholder: String
     @Binding var text: String
@@ -1336,6 +1404,7 @@ struct SpecTextField: View {
     /// already run its blur, so the focus edge that follows does not run it twice.
     @State private var focusId = UUID()
     @State private var blurRan = false
+    @State private var echo = SpecFieldEcho()
     @FocusState private var focused: Bool
 
     init(_ placeholder: String, text: Binding<String>, autofocus: Bool = false, selectTail: Bool = false, maxLength: Int? = nil, onBlur: (() -> Void)? = nil, onCommit: ((String) -> Void)? = nil) {
@@ -1422,8 +1491,17 @@ struct SpecTextField: View {
             // else — a stepper's +/- (Vector's W&B weight pad, #832) — and
             // ignoring it left the field showing 0 under a seat that read 10.
             // A value the page sets is never a change (commitBase).
-            .onChange(of: text) { v in if v != local && (!focused || pending == nil) { local = v; commitBase = v } }
+            //
+            // And a value this field wrote, older than its newest write, is
+            // that echo arriving late (#6630: "96" after "96.2"): never shown.
+            .onChange(of: text) { v in
+                if v == local || echo.isStale(v, at: ProcessInfo.processInfo.systemUptime) { return }
+                if !focused || pending == nil { echo.reset(); local = v; commitBase = v }
+            }
             .onChange(of: local) { v in
+                // The box took the binding's own value: nothing to write, and
+                // a write still waiting holds older text (#6630).
+                if v == text { pending?.cancel(); pending = nil; return }
                 // Only what the user types: the web leaves a longer value the
                 // page itself sets alone, and so does this.
                 let c = focused ? clipped(v) : v
@@ -1444,14 +1522,19 @@ struct SpecTextField: View {
         pending = Task {
             try? await Task.sleep(nanoseconds: 150_000_000)
             if Task.isCancelled { return }
-            await MainActor.run { if text != v { text = v }; pending = nil }
+            await MainActor.run { if text != v { send(v) }; pending = nil }
         }
     }
 
     private func flush() {
         pending?.cancel()
         pending = nil
-        if text != local { text = local }
+        if text != local { send(local) }
+    }
+
+    private func send(_ v: String) {
+        echo.wrote(v, at: ProcessInfo.processInfo.systemUptime)
+        text = v
     }
 }
 
@@ -1925,14 +2008,19 @@ func specIsPercentLength(_ v: Any?) -> Bool {
 }
 
 extension View {
-    /// An absolute box with a BOUND edge. A px value keeps the caller's own
-    /// modifiers (`px`: the offset or padding it always had); a percent one
-    /// is placed by SpecAbsPercentLayout against the overlay's proposal,
-    /// which is the layer's size, with no GeometryReader.
+    /// An absolute box with a BOUND edge or size. A px value keeps the
+    /// caller's own modifiers (`px`: the offset or padding it always had); a
+    /// percent one is placed by SpecAbsPercentLayout against the overlay's
+    /// proposal, which is the layer's size, with no GeometryReader. A percent
+    /// `width` / `height` is offered to the box as that share of the layer
+    /// (Vector #5767): the box's own frame (specAbsFrameWidth/Height) only
+    /// fills what it is offered, so the layer, not the nearest
+    /// `specPercentHost` or the screen, decides its size.
     @ViewBuilder
-    func specAbsEdges<P: View>(left: Any?, top: Any?, right: Any?, bottom: Any?, @ViewBuilder _ px: (Self) -> P) -> some View {
-        if specIsPercentLength(left) || specIsPercentLength(top) || specIsPercentLength(right) || specIsPercentLength(bottom) {
-            SpecAbsPercentLayout(left: left, top: top, right: right, bottom: bottom) { self }
+    func specAbsEdges<P: View>(left: Any?, top: Any?, right: Any?, bottom: Any?, width: Any? = nil, height: Any? = nil, @ViewBuilder _ px: (Self) -> P) -> some View {
+        if specIsPercentLength(left) || specIsPercentLength(top) || specIsPercentLength(right) || specIsPercentLength(bottom)
+            || specIsPercentLength(width) || specIsPercentLength(height) {
+            SpecAbsPercentLayout(left: left, top: top, right: right, bottom: bottom, width: width, height: height) { self }
         } else {
             px(self)
         }
@@ -1942,36 +2030,57 @@ extension View {
 /// Places its one subview at the edges it names, each read against the
 /// proposal (the positioned layer's size): one edge moves it (`right` /
 /// `bottom` back from the far corner, which the layer's alignment anchors),
-/// two on an axis inset it between them, as the px path's padding does.
+/// two on an axis inset it between them, as the px path's padding does. A
+/// `width` / `height` it is given is offered to the subview as that length of
+/// the proposal (Vector #5767), ahead of a span between two edges, as the web
+/// lets a box's own width win over `right`.
 struct SpecAbsPercentLayout: Layout {
     var left: Any?
     var top: Any?
     var right: Any?
     var bottom: Any?
+    var width: Any? = nil
+    var height: Any? = nil
 
-    private struct Resolved { var l, r, t, b: CGFloat?; var child: ProposedViewSize }
+    private struct Resolved { var l, r, t, b: CGFloat?; var sizedW, sizedH: Bool; var child: ProposedViewSize }
 
     private func resolve(_ p: ProposedViewSize) -> Resolved {
         let l = specLengthIn(left, of: p.width ?? 0), r = specLengthIn(right, of: p.width ?? 0)
         let t = specLengthIn(top, of: p.height ?? 0), b = specLengthIn(bottom, of: p.height ?? 0)
         var child = p
-        if let l, let r, let w = p.width { child.width = max(w - l - r, 0) }
-        if let t, let b, let h = p.height { child.height = max(h - t - b, 0) }
-        return Resolved(l: l, r: r, t: t, b: b, child: child)
+        let w = specLengthIn(width, of: p.width ?? 0), h = specLengthIn(height, of: p.height ?? 0)
+        if let w { child.width = max(w, 0) } else if let l, let r, let pw = p.width { child.width = max(pw - l - r, 0) }
+        if let h { child.height = max(h, 0) } else if let t, let b, let ph = p.height { child.height = max(ph - t - b, 0) }
+        return Resolved(l: l, r: r, t: t, b: b, sizedW: w != nil, sizedH: h != nil, child: child)
     }
 
+    /// A finite proposal on an axis: the layer's size there.
+    private func layerAxis(_ v: CGFloat?) -> CGFloat? {
+        guard let v, v.isFinite else { return nil }
+        return v
+    }
+
+    /// The LAYER's size on an axis the overlay proposes one (Vector #5767).
+    /// Reporting only the child's size let the overlay's ZStack shrink to it
+    /// and place this layout again with THAT size as the proposal, so every
+    /// percent was read a second time against the child: a '40%' bar in a
+    /// 250 pt track drew 40 wide, not 100. A layout the layer's size keeps
+    /// the stack the layer's size; the child is anchored inside it below.
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let e = resolve(proposal)
         let s = subviews.first?.sizeThatFits(e.child) ?? .zero
-        let w = (e.l != nil && e.r != nil) ? s.width + e.l! + e.r! : s.width
-        let h = (e.t != nil && e.b != nil) ? s.height + e.t! + e.b! : s.height
+        let w = layerAxis(proposal.width) ?? ((!e.sizedW && e.l != nil && e.r != nil) ? s.width + e.l! + e.r! : s.width)
+        let h = layerAxis(proposal.height) ?? ((!e.sizedH && e.t != nil && e.b != nil) ? s.height + e.t! + e.b! : s.height)
         return CGSize(width: max(w, 0), height: max(h, 0))
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         let e = resolve(proposal)
-        let x = e.l ?? e.r.map { -$0 } ?? 0
-        let y = e.t ?? e.b.map { -$0 } ?? 0
+        let s = subviews.first?.sizeThatFits(e.child) ?? .zero
+        // Filling the layer, `right` / `bottom` count back from its far edge;
+        // sized to the child, the layer's alignment anchored that edge.
+        let x: CGFloat = e.l ?? e.r.map { layerAxis(proposal.width) != nil ? bounds.width - $0 - s.width : -$0 } ?? 0
+        let y: CGFloat = e.t ?? e.b.map { layerAxis(proposal.height) != nil ? bounds.height - $0 - s.height : -$0 } ?? 0
         subviews.first?.place(at: CGPoint(x: bounds.minX + x, y: bounds.minY + y), anchor: .topLeading, proposal: e.child)
     }
 }
@@ -2174,6 +2283,923 @@ struct SpecPanZoom: View {
     }
 }
 
+// MARK: - AvatarPicker (Vector I-5687)
+//
+// The registry AvatarPicker's four @extern helpers, as Swift, and the picker
+// itself as a native view. The emitted body could not run here: its editor is
+// a `position: fixed` dialog (drawn inline under the chip on iOS), its zoom a
+// `slider`, its pan a `transform`, and its pan and pinch `on drag` / `on zoom`
+// handlers, none of which this target lowers. So a mount is lowered to
+// SpecAvatarPicker, as PanZoom is to SpecPanZoom: the same props, `change` /
+// `remove` through onDispatch, the same actions in the same order, and the
+// crop geometry of avatar-picker-math.ts (previewFit / cropOffset /
+// cropWindow), so what the circle shows is the square that is saved.
+//
+// The helpers answer as the JS ones do and never throw: '' / 0 / the input on
+// any failure, because the actions that await them have no try/catch.
+
+/// An image from a `data:` URL, a `file://` path or an API URL.
+func specAvatarLoadImage(_ src: String) async -> UIImage? {
+    if src.hasPrefix("data:") {
+        guard let comma = src.firstIndex(of: ",") else { return nil }
+        let head = src[..<comma]
+        let body = String(src[src.index(after: comma)...])
+        let data: Data?
+        if head.hasSuffix(";base64") {
+            data = Data(base64Encoded: body, options: .ignoreUnknownCharacters)
+        } else {
+            data = body.removingPercentEncoding?.data(using: .utf8)
+        }
+        guard let data else { return nil }
+        return specDrawableImage(UIImage(data: data))
+    }
+    return await specLoadUIImage(src)
+}
+
+/// The bitmap upright, at one pixel per point: a phone photo carries its
+/// rotation as EXIF, and the crop reads raw pixels, so it is drawn once the
+/// way it is shown. `maxEdge` caps the longest side (0: no cap).
+func specAvatarUpright(_ ui: UIImage, maxEdge: Double = 0) -> UIImage? {
+    let px = specNaturalSize(ui)
+    let w = Double(px.width), h = Double(px.height)
+    if !(w > 0 && h > 0) { return nil }
+    let k = maxEdge > 0 ? min(1, maxEdge / max(w, h)) : 1
+    let size = CGSize(width: max(1, (w * k).rounded()), height: max(1, (h * k).rounded()))
+    if k == 1 && ui.imageOrientation == .up && ui.scale == 1 && ui.cgImage != nil { return ui }
+    let fmt = UIGraphicsImageRendererFormat()
+    fmt.scale = 1
+    fmt.opaque = true
+    return UIGraphicsImageRenderer(size: size, format: fmt).image { _ in
+        ui.draw(in: CGRect(origin: .zero, size: size))
+    }
+}
+
+func specAvatarJpegDataUrl(_ ui: UIImage, _ quality: Double) -> String {
+    guard let data = ui.jpegData(compressionQuality: CGFloat(quality)) else { return "" }
+    return "data:image/jpeg;base64," + data.base64EncodedString()
+}
+
+/// avatar-picker-math.ts dataUrlBytes: the DECODED size of a base64 data URL.
+func specAvatarDataUrlBytes(_ s: String) -> Int {
+    guard s.hasPrefix("data:"), let r = s.range(of: ";base64,") else { return 0 }
+    let body = s[r.upperBound...]
+    if body.isEmpty { return 0 }
+    let pad = body.hasSuffix("==") ? 2 : (body.hasSuffix("=") ? 1 : 0)
+    return (body.count * 3) / 4 - pad
+}
+
+/// avatar-picker-math.ts cropWindow: the square of SOURCE pixels a zoom and an
+/// offset in [-1, 1] select.
+func specAvatarCropWindow(_ w: Double, _ h: Double, _ zoom: Double, _ offsetX: Double, _ offsetY: Double) -> (sx: Double, sy: Double, side: Double) {
+    let z = max(1, zoom.isFinite && zoom > 0 ? zoom : 1)
+    let ox = offsetX.isFinite ? min(max(offsetX, -1), 1) : 0
+    let oy = offsetY.isFinite ? min(max(offsetY, -1), 1) : 0
+    let side = min(w, h) / z
+    let half = side / 2
+    let cx = min(max(w / 2 + ox * (w - side) / 2, half), w - half)
+    let cy = min(max(h / 2 + oy * (h - side) / 2, half), h - half)
+    return (cx - half, cy - half, side)
+}
+
+/// avatar-picker-math.ts previewFit: the image laid out in a `side` circle at
+/// `zoom`, short side `side * zoom`; the overflow is the pan range.
+func specAvatarPreviewFit(_ aspect: Double, _ zoom: Double, _ side: Double) -> (w: Double, h: Double, panMaxX: Double, panMaxY: Double) {
+    let a = aspect.isFinite && aspect > 0 ? aspect : 1
+    let z = max(1, zoom.isFinite && zoom > 0 ? zoom : 1)
+    let short = side * z
+    let w = a >= 1 ? short * a : short
+    let h = a >= 1 ? short : short / a
+    return (w, h, max(0, (w - side) / 2), max(0, (h - side) / 2))
+}
+
+/// avatar-picker-math.ts cropOffset: a pan in points → the crop's [-1, 1]
+/// offset. Sign-flipped: dragging the picture right shows its LEFT side.
+func specAvatarCropOffset(_ pan: Double, _ panMax: Double) -> Double {
+    if !(panMax.isFinite && panMax > 0) || !pan.isFinite { return 0 }
+    let o = min(max(-pan / panMax, -1), 1)
+    return o == 0 ? 0 : o
+}
+
+// The photo library, one image (PHPicker). Resolves a JPEG data URL, or ''
+// when the user cancels or the image cannot be read.
+@MainActor
+private final class SpecAvatarPickDelegate: NSObject, PHPickerViewControllerDelegate {
+    private var retain: SpecAvatarPickDelegate?
+    private let done: (String) -> Void
+    init(done: @escaping (String) -> Void) { self.done = done; super.init(); retain = self }
+
+    func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
+        picker.dismiss(animated: true)
+        guard let item = results.first?.itemProvider, item.canLoadObject(ofClass: UIImage.self) else {
+            finish(""); return
+        }
+        item.loadObject(ofClass: UIImage.self) { obj, _ in
+            let ui = obj as? UIImage
+            Task { @MainActor in
+                // Upright and capped before it is held: a 48 MP photo is 190 MB
+                // of bitmap, and downscaleToDataUrl caps it again for the server.
+                guard let ui, let up = specAvatarUpright(ui, maxEdge: 4096) else { self.finish(""); return }
+                self.finish(specAvatarJpegDataUrl(up, 0.92))
+            }
+        }
+    }
+
+    private func finish(_ s: String) {
+        done(s)
+        retain = nil
+    }
+}
+
+@MainActor
+private func specAvatarTopViewController() -> UIViewController? {
+    let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+    let window = scenes.flatMap(\.windows).first(where: \.isKeyWindow) ?? scenes.first?.windows.first
+    var vc = window?.rootViewController
+    while let presented = vc?.presentedViewController { vc = presented }
+    return vc
+}
+
+#if DEBUG
+/// A headless run cannot tap a photo in PHPicker. SPEC_DEV_PICK_IMAGE names an
+/// image file to answer with instead ("1": a drawn 1200 x 800 test card with a
+/// marker in each corner, so a crop's region can be read off the result).
+private func specAvatarDevPick() -> String? {
+    guard let v = ProcessInfo.processInfo.environment["SPEC_DEV_PICK_IMAGE"], !v.isEmpty else { return nil }
+    if v != "1", let ui = UIImage(contentsOfFile: v), let up = specAvatarUpright(ui, maxEdge: 4096) {
+        return specAvatarJpegDataUrl(up, 0.92)
+    }
+    let size = CGSize(width: 1200, height: 800)
+    let fmt = UIGraphicsImageRendererFormat()
+    fmt.scale = 1
+    let ui = UIGraphicsImageRenderer(size: size, format: fmt).image { ctx in
+        UIColor(red: 0.62, green: 0.76, blue: 0.9, alpha: 1).setFill()
+        ctx.fill(CGRect(origin: .zero, size: size))
+        let marks: [(UIColor, CGRect)] = [
+            (.systemRed, CGRect(x: 0, y: 0, width: 200, height: 200)),
+            (.systemGreen, CGRect(x: 1000, y: 0, width: 200, height: 200)),
+            (.systemBlue, CGRect(x: 0, y: 600, width: 200, height: 200)),
+            (.systemYellow, CGRect(x: 1000, y: 600, width: 200, height: 200)),
+        ]
+        for (c, r) in marks { c.setFill(); ctx.fill(r) }
+        UIColor(red: 0.95, green: 0.79, blue: 0.65, alpha: 1).setFill()
+        ctx.cgContext.fillEllipse(in: CGRect(x: 500, y: 250, width: 200, height: 200))
+    }
+    return specAvatarJpegDataUrl(ui, 0.92)
+}
+#endif
+
+func pickImageFile() async -> Any? {
+    #if DEBUG
+    if let dev = specAvatarDevPick() { return dev }
+    #endif
+    return await withCheckedContinuation { (k: CheckedContinuation<Any?, Never>) in
+        Task { @MainActor in
+            guard let host = specAvatarTopViewController() else { k.resume(returning: ""); return }
+            var config = PHPickerConfiguration()
+            config.filter = .images
+            config.selectionLimit = 1
+            let picker = PHPickerViewController(configuration: config)
+            let delegate = SpecAvatarPickDelegate { s in k.resume(returning: s) }
+            picker.delegate = delegate
+            host.present(picker, animated: true)
+        }
+    }
+}
+
+/// naturalWidth / naturalHeight, or 0 when the image cannot be read.
+func imageAspect(_ src: Any? = nil) async -> Any? {
+    guard let ui = await specAvatarLoadImage(specString(_unwrapOptional(src) ?? "")) else { return 0.0 }
+    let n = specNaturalSize(ui)
+    return n.width > 0 && n.height > 0 ? Double(n.width / n.height) : 0.0
+}
+
+/// A `size` square JPEG of the crop zoom / offsetX / offsetY select, or ''.
+func cropAvatarToDataUrl(_ srcDataUrl: Any? = nil, _ zoom: Any? = nil, _ offsetX: Any? = nil, _ offsetY: Any? = nil, _ size: Any? = nil) async -> Any? {
+    let src = specString(_unwrapOptional(srcDataUrl) ?? "")
+    guard !src.isEmpty, let loaded = await specAvatarLoadImage(src), let ui = specAvatarUpright(loaded), let cg = ui.cgImage else { return "" }
+    let sz = specNum(size)
+    let out = max(16, (sz.isFinite && sz > 0 ? sz : 256).rounded(.down))
+    let z = specNum(zoom)
+    let ox = specNum(offsetX), oy = specNum(offsetY)
+    let win = specAvatarCropWindow(Double(cg.width), Double(cg.height), z.isFinite ? z : 1, ox.isFinite ? ox : 0, oy.isFinite ? oy : 0)
+    let fmt = UIGraphicsImageRendererFormat()
+    fmt.scale = 1
+    fmt.opaque = true
+    let k = out / win.side
+    let square = UIGraphicsImageRenderer(size: CGSize(width: out, height: out), format: fmt).image { _ in
+        UIImage(cgImage: cg).draw(in: CGRect(x: -win.sx * k, y: -win.sy * k, width: Double(cg.width) * k, height: Double(cg.height) * k))
+    }
+    return specAvatarJpegDataUrl(square, 0.9)
+}
+
+/// Re-encoded down to `maxDim` on its longest edge and under `maxBytes`, or
+/// the input when it already fits (avatar-picker.ts downscaleToDataUrl).
+func downscaleToDataUrl(_ srcDataUrl: Any? = nil, _ maxDim: Any? = nil, _ quality: Any? = nil, _ maxBytes: Any? = nil) async -> Any? {
+    let src = specString(_unwrapOptional(srcDataUrl) ?? "")
+    guard !src.isEmpty, let ui = await specAvatarLoadImage(src) else { return src }
+    let md = specNum(maxDim)
+    let cap = max(64, (md.isFinite && md > 0 ? md : 1024).rounded(.down))
+    let mb = specNum(maxBytes)
+    let budget = max(50_000, Int(mb.isFinite && mb > 0 ? mb : 1_200_000))
+    let qv = specNum(quality)
+    let q = qv > 0 && qv <= 1 ? qv : 0.85
+    let n = specNaturalSize(ui)
+    let longest = Double(max(n.width, n.height))
+    if !(longest > 0) { return src }
+    let bytes = specAvatarDataUrlBytes(src)
+    if longest <= cap && bytes <= budget && ui.imageOrientation == .up { return src }
+    var edge = min(cap, longest)
+    var best = src
+    for _ in 0..<4 {
+        guard let small = specAvatarUpright(ui, maxEdge: edge) else { break }
+        let made = specAvatarJpegDataUrl(small, q)
+        if made.isEmpty { break }
+        best = made
+        if specAvatarDataUrlBytes(made) <= budget || edge <= 320 { break }
+        edge = max(320, (edge * 0.75).rounded(.down))
+    }
+    // A rotated original is always re-drawn upright, even when it grew.
+    if ui.imageOrientation != .up { return best }
+    let b = specAvatarDataUrlBytes(best)
+    return b > 0 && b < specAvatarDataUrlBytes(src) ? best : src
+}
+
+// MARK: - Carousel (spec#218)
+
+/// Carousel, lowered (spec#218). The web body's movement lives in the web-only
+/// carousel-wire.ts; this view is that wire and the body together, matching
+/// both rule for rule:
+///
+/// - A paged horizontal ScrollView, each slide as wide as the carousel, so one
+///   swipe moves exactly one slide. Not a paged TabView: a TabView does not
+///   size to its content, and inside a ScrollView it collapses or fills the
+///   space. A horizontal ScrollView is as tall as its tallest slide.
+/// - Dots 12pt from the bottom, 6pt apart: the active one 20x8 in the accent,
+///   the rest 8x8 in 50% white. None with `showDots` false or under 2 slides.
+///   A tap moves to that slide; each dot's tap cell is 44pt tall and takes
+///   the gap beside it, since an 8x8 target never won the touch (I-7016).
+/// - `onSlideChange` runs once per new index, never on first appearance. A
+///   jump across several slides reports its target once, up front, and not
+///   the slides the scroll passes on the way (`pending`, the wire's rule).
+/// - Autoplay every `interval` ms (never under 250), wrapping last to first.
+///   It waits while a finger is on the carousel, restarts its wait after a
+///   swipe or a dot tap, never runs under 2 slides or with Reduce Motion on,
+///   and stops once the carousel is off screen (scrolled out on iOS 18,
+///   removed on iOS 17).
+struct SpecCarousel: View {
+    let items: [Any]
+    var autoPlay: Bool = false
+    var interval: Double = 5000
+    var showDots: Bool = true
+    var onSlideChange: ((Int) -> Void)? = nil
+    let slide: (Int, Any) -> AnyView
+
+    /// The slide the scroll view is on, as `scrollPosition` reads and writes it.
+    @State private var position: Int? = 0
+    /// The index last reported: the web's `currentIndex`.
+    @State private var current = 0
+    /// The target of a programmatic scroll still in flight, or nil.
+    @State private var pending: Int? = nil
+    @State private var pendingToken = 0
+    /// Bumped by a manual change, so autoplay waits a whole interval again.
+    @State private var epoch = 0
+    @State private var onScreen = true
+    @GestureState private var touching = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    static let minInterval: Double = 250
+    static let pendingMs: Double = 1000
+    /// The space between two dots, and the height of a dot's tap cell.
+    static let dotGap: CGFloat = 6
+    static let dotHitHeight: CGFloat = 44
+
+    private var count: Int { items.count }
+
+    private struct AutoKey: Equatable {
+        var count: Int, autoPlay: Bool, interval: Double, epoch: Int
+        var touching: Bool, reduceMotion: Bool, onScreen: Bool
+    }
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(alignment: .top, spacing: 0) {
+                ForEach(0..<count, id: \.self) { i in
+                    slide(i, items[i])
+                        .containerRelativeFrame(.horizontal, alignment: .topLeading)
+                        .id(i)
+                }
+            }
+            .scrollTargetLayout()
+        }
+        .scrollTargetBehavior(.paging)
+        .scrollPosition(id: $position)
+        .simultaneousGesture(
+            DragGesture(minimumDistance: 0).updating($touching) { _, held, _ in held = true }
+        )
+        .overlay(alignment: .bottom) {
+            if showDots && count > 1 { dots }
+        }
+        .modifier(SpecOnScreen(onScreen: $onScreen))
+        .onChange(of: position) { _, new in
+            guard let new else { return }
+            if let p = pending {
+                // On the way to a target already reported: say nothing until it lands.
+                if new == p { pending = nil }
+                return
+            }
+            if new != current { report(new); epoch &+= 1 }
+        }
+        .onChange(of: touching) { _, held in
+            // A hand on the track takes over from a programmatic scroll in flight;
+            // letting go waits a whole interval again.
+            if held { pending = nil } else { epoch &+= 1 }
+        }
+        .onChange(of: count) { _, n in
+            // Slides removed: keep the index in range, and report it if it moved.
+            guard n > 0, current > n - 1 else { return }
+            pending = nil
+            position = n - 1
+            report(n - 1)
+        }
+        .task(id: AutoKey(count: count, autoPlay: autoPlay, interval: interval, epoch: epoch,
+                          touching: touching, reduceMotion: reduceMotion, onScreen: onScreen)) {
+            guard autoPlay, count > 1, !reduceMotion, !touching, onScreen else { return }
+            let ms = max(Self.minInterval, interval.isFinite ? interval : 0)
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .milliseconds(Int(ms)))
+                if Task.isCancelled { return }
+                goTo((current + 1) % max(count, 1), manual: false)
+            }
+        }
+    }
+
+    private var dots: some View {
+        // Each dot taps through a 44pt-tall cell that takes the 6pt gap (3pt a
+        // side), not the 8x8 capsule (I-7016). SwiftUI weighs a touch by its
+        // area, so an 8x8 target loses to the ScrollView behind it even with the
+        // touch's center on the dot: a tap on a dot never ran. The cell keeps
+        // the look: dots 6pt apart, a dot's bottom edge 12pt above the
+        // carousel's (its center 16pt up, the cell's center too, so the cell
+        // hangs 6pt below the carousel: the -6 padding).
+        HStack(spacing: 0) {
+            ForEach(0..<count, id: \.self) { i in
+                let active = i == current
+                let width: CGFloat = active ? 20 : 8
+                Capsule()
+                    .fill(active ? specThemeColor("accent", .accentColor) : Color.white.opacity(0.5))
+                    .frame(width: width, height: 8)
+                    .frame(width: width + Self.dotGap, height: Self.dotHitHeight)
+                    .contentShape(Rectangle())
+                    .onTapGesture { goTo(i, manual: true) }
+                    .accessibilityElement()
+                    .accessibilityLabel(Text(verbatim: "Slide \(i + 1) of \(count)"))
+                    .accessibilityAddTraits(active ? [.isButton, .isSelected] : .isButton)
+                    .accessibilityAction { goTo(i, manual: true) }
+            }
+        }
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: current)
+        .padding(.bottom, 12 + 4 - Self.dotHitHeight / 2)
+    }
+
+    private func report(_ i: Int) {
+        guard i != current else { return }
+        current = i
+        // One main-queue turn later, in order, as the web wire reports from a
+        // microtask: the host's state write then never lands inside the update
+        // this view's own @State writes (current, position) have just started.
+        guard let onSlideChange else { return }
+        DispatchQueue.main.async { onSlideChange(i) }
+    }
+
+    /// Scroll to slide `index` (clamped) and report it. A dot tap is manual and
+    /// restarts autoplay's wait; autoplay's own step is not.
+    private func goTo(_ index: Int, manual: Bool) {
+        guard count > 0 else { return }
+        let i = min(max(index, 0), count - 1)
+        if position != i {
+            pending = i
+            pendingToken &+= 1
+            let token = pendingToken
+            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.3)) { position = i }
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(Int(Self.pendingMs)))
+                // Never landed (a hand took over, or the view moved on): read where it rests.
+                if pendingToken == token, pending != nil {
+                    pending = nil
+                    if let p = position, p != current { report(p); epoch &+= 1 }
+                }
+            }
+        }
+        report(i)
+        if manual { epoch &+= 1 }
+    }
+}
+
+/// Whether a view is on screen: scrolled into view on iOS 18, appeared on 17
+/// (where a view scrolled out of a plain stack never disappears).
+private struct SpecOnScreen: ViewModifier {
+    @Binding var onScreen: Bool
+    func body(content: Content) -> some View {
+        if #available(iOS 18.0, *) {
+            content
+                .onScrollVisibilityChange(threshold: 0.01) { onScreen = $0 }
+                .onAppear { onScreen = true }
+                .onDisappear { onScreen = false }
+        } else {
+            content
+                .onAppear { onScreen = true }
+                .onDisappear { onScreen = false }
+        }
+    }
+}
+
+/// A CSS radius ("50%", "12px", 8) on a box `side` points wide.
+func specAvatarRadius(_ v: Any?, side: Double) -> Double {
+    let t = specString(_unwrapOptional(v) ?? "").trimmingCharacters(in: .whitespaces)
+    if t.hasSuffix("%"), let d = Double(t.dropLast()) { return side * d / 100 }
+    let r = specLengthIn(v, of: CGFloat(side)).map { Double($0) } ?? side / 2
+    return min(max(r, 0), side / 2)
+}
+
+/// SpecAvatarPicker's words (spec#177). Spec's native builds have no locale
+/// yet, so the picker alone follows the phone's first language: any `es` reads
+/// the Latin American Spanish below, anything else the English keys as they
+/// are. The Spanish is avatar-picker.es-419.json's (the web picker's catalog;
+/// the native casing "Replace Photo" reuses "Replace photo"), plus four strings
+/// only the native editor shows. Kotlin's twin is AV_ES in AvatarPickerMath.kt;
+/// swift-avatar-picker.test.ts holds both to the catalog and to each other.
+enum SpecAvatarWords {
+    static let es: [String: String] = [
+        "Profile photo": "Foto de perfil",
+        "{subjectName}'s photo": "Foto de {subjectName}",
+        "Edit your photo": "Editar su foto",
+        "Edit {subjectName}'s photo": "Editar la foto de {subjectName}",
+        "Add a photo": "Agregar una foto",
+        "Add a photo of {subjectName}": "Agregar una foto de {subjectName}",
+        "Cancel": "Cancelar",
+        "Close": "Cerrar",
+        "Save": "Guardar",
+        "Saving…": "Guardando…",
+        "Drag to move it. Pinch or use the slider to zoom.": "Arrástrela para moverla. Pellizque o use el control deslizante para acercar o alejar.",
+        "Replace it to reframe.": "Reemplácela para reencuadrarla.",
+        "This photo was saved before reframing was available.": "Esta foto se guardó antes de que se pudiera reencuadrar.",
+        "Couldn't process that photo. Try uploading it again.": "No se pudo procesar esa foto. Intente subirla de nuevo.",
+        "Photo framing": "Encuadre de la foto",
+        "Zoom {n}%": "Zoom {n}%",
+        "Zoom": "Zoom",
+        "Replace Photo": "Reemplazar foto",
+        "Delete Photo": "Eliminar foto",
+        "Delete this photo?": "¿Eliminar esta foto?",
+        "Your initials will show instead.": "En su lugar se mostrarán sus iniciales.",
+        "The placeholder icon will show instead.": "Se mostrará el ícono de marcador de posición en su lugar.",
+        "Keep Photo": "Conservar foto",
+        "Delete": "Eliminar",
+    ]
+
+    /// A BCP 47 tag ("es", "es-MX", "es_419") names Spanish.
+    static func isSpanish(_ lang: String) -> Bool {
+        let l = lang.lowercased()
+        return l == "es" || l.hasPrefix("es-") || l.hasPrefix("es_")
+    }
+
+    /// `en` in the phone's language, with each `{name}` in it filled from `vars`.
+    static func text(_ en: String, _ vars: [String: String] = [:], lang: String? = nil) -> String {
+        let tag = lang ?? Locale.preferredLanguages.first ?? "en"
+        var s = isSpanish(tag) ? (es[en] ?? en) : en
+        for (k, v) in vars { s = s.replacingOccurrences(of: "{\(k)}", with: v) }
+        return s
+    }
+}
+
+/// The registry AvatarPicker, as ir-to-swift-ui mounts it. The chip draws in
+/// place; the editor is a sheet: Cancel and Save in its bar, the circle with
+/// drag and pinch, a zoom slider, Replace Photo and Delete Photo.
+struct SpecAvatarPicker: View {
+    var currentAvatarUrl: Any? = ""
+    var sourceUrl: Any? = ""
+    var initialZoom: Any? = 1
+    var initialOffsetX: Any? = 0
+    var initialOffsetY: Any? = 0
+    var initials: Any? = ""
+    var subjectName: Any? = ""
+    var fallbackColor: Any? = "#7585a0"
+    var buttonLabel: Any? = ""
+    var removable: Any? = true
+    var cropSize: Any? = 256
+    var size: Any? = 64
+    var sourceMaxDim: Any? = 1024
+    var readOnly: Any? = false
+    var radius: Any? = "50%"
+    var fallbackIcon: Any? = ""
+    var onDispatch: ((Any?, Any?) -> Void)? = nil
+
+    /// The circle in the sheet, in points. Offsets are normalized, so this
+    /// side and the web's 260 px frame the same square.
+    static let side: Double = 300
+
+    @State private var cropOpen = false
+    @State private var confirmDelete = false
+    @State private var framing = true
+    @State private var imageSrc = ""
+    @State private var image: UIImage? = nil
+    @State private var pickedSrc = ""
+    @State private var committedPick = ""
+    @State private var srcAspect: Double = 1
+    @State private var zoom: Double = 1
+    @State private var panTx: Double = 0
+    @State private var panTy: Double = 0
+    @State private var dragBase: CGPoint? = nil
+    @State private var pinchBase: (z: Double, tx: Double, ty: Double)? = nil
+    @State private var cropError = ""
+    @State private var busy = false
+    @State private var chipImage: UIImage? = nil
+    @State private var chipImageFor = ""
+
+    private var current: String { specString(_unwrapOptional(currentAvatarUrl) ?? "") }
+    private var source: String { specString(_unwrapOptional(sourceUrl) ?? "") }
+    private var isReadOnly: Bool { specTruthy(readOnly) }
+    private var hasAvatar: Bool { !current.isEmpty }
+    private var adjustSrc: String { pickedSrc.isEmpty ? source : pickedSrc }
+    private var chipSide: Double { let s = specNum(size); return s.isFinite && s > 0 ? s : 64 }
+    private var subject: String { specString(_unwrapOptional(subjectName) ?? "") }
+    private var iconName: String { specString(_unwrapOptional(fallbackIcon) ?? "") }
+    private var canDelete: Bool { specTruthy(removable) && hasAvatar }
+    private var fit: (w: Double, h: Double, panMaxX: Double, panMaxY: Double) {
+        specAvatarPreviewFit(srcAspect, zoom, Self.side)
+    }
+
+    private var chipLabel: String {
+        let who = ["subjectName": subject]
+        if isReadOnly { return SpecAvatarWords.text(subject.isEmpty ? "Profile photo" : "{subjectName}'s photo", who) }
+        if hasAvatar { return SpecAvatarWords.text(subject.isEmpty ? "Edit your photo" : "Edit {subjectName}'s photo", who) }
+        return SpecAvatarWords.text(subject.isEmpty ? "Add a photo" : "Add a photo of {subjectName}", who)
+    }
+
+    private func chipColor() -> Color {
+        let c = specString(_unwrapOptional(fallbackColor) ?? "")
+        return c.isEmpty ? Color(hex: "#7585a0") : Color(hex: c)
+    }
+
+    // ── The actions, in AvatarPicker's order ───────────────────────────────
+
+    private func applyInitialCrop() {
+        let iz = specNum(initialZoom)
+        zoom = iz.isFinite && iz > 1 ? iz : 1
+        let f = fit
+        let ix = specNum(initialOffsetX), iy = specNum(initialOffsetY)
+        panTx = specPzFinite(0 - (ix.isFinite ? ix : 0) * f.panMaxX)
+        panTy = specPzFinite(0 - (iy.isFinite ? iy : 0) * f.panMaxY)
+    }
+
+    private func resetCrop() {
+        cropError = ""
+        zoom = 1
+        panTx = 0
+        panTy = 0
+    }
+
+    private func show(_ src: String) async {
+        imageSrc = src
+        image = src.isEmpty ? nil : await specAvatarLoadImage(src)
+    }
+
+    @MainActor private func pickPhoto() async {
+        busy = true
+        let src = specString(await pickImageFile())
+        if src.isEmpty { busy = false; return }
+        let small = specString(await downscaleToDataUrl(src, sourceMaxDim, 0.85))
+        let a = specNum(await imageAspect(small))
+        busy = false
+        srcAspect = a > 0 ? a : 1
+        pickedSrc = small
+        await show(small)
+        resetCrop()
+        framing = true
+        confirmDelete = false
+        cropOpen = true
+    }
+
+    @MainActor private func onChipTap() async {
+        if isReadOnly { return }
+        if hasAvatar { await openEditor(); return }
+        await pickPhoto()
+    }
+
+    @MainActor private func openEditor() async {
+        cropError = ""
+        confirmDelete = false
+        if adjustSrc.isEmpty {
+            srcAspect = 1
+            await show(current)
+            framing = false
+            resetCrop()
+            cropOpen = true
+            return
+        }
+        busy = true
+        let src = adjustSrc
+        let a = specNum(await imageAspect(src))
+        busy = false
+        srcAspect = a > 0 ? a : 1
+        await show(src)
+        framing = true
+        applyInitialCrop()
+        cropOpen = true
+    }
+
+    private func cancelCrop() {
+        cropOpen = false
+        confirmDelete = false
+        pickedSrc = committedPick
+        resetCrop()
+    }
+
+    @MainActor private func applyCrop() async {
+        if !framing { return }
+        cropError = ""
+        busy = true
+        let f = fit
+        let ox = specAvatarCropOffset(panTx, f.panMaxX)
+        let oy = specAvatarCropOffset(panTy, f.panMaxY)
+        let dataUrl = specString(await cropAvatarToDataUrl(imageSrc, zoom, ox, oy, cropSize))
+        busy = false
+        if dataUrl.isEmpty {
+            cropError = SpecAvatarWords.text("Couldn't process that photo. Try uploading it again.")
+            return
+        }
+        cropOpen = false
+        committedPick = pickedSrc
+        let payload: [String: Any] = [
+            "dataUrl": dataUrl,
+            "source": pickedSrc,
+            "zoom": zoom,
+            "offsetX": ox,
+            "offsetY": oy,
+        ]
+        onDispatch?("change", [payload] as [Any])
+    }
+
+    private func removePhoto() {
+        confirmDelete = false
+        cropOpen = false
+        pickedSrc = ""
+        committedPick = ""
+        resetCrop()
+        onDispatch?("remove", [] as [Any])
+    }
+
+    private func setZoom(_ v: Double) {
+        zoom = min(max(v, 1), 3)
+        let f = fit
+        panTx = min(max(panTx, -f.panMaxX), f.panMaxX)
+        panTy = min(max(panTy, -f.panMaxY), f.panMaxY)
+    }
+
+    // ── Gestures ────────────────────────────────────────────────────────────
+
+    private var drag: some Gesture {
+        DragGesture(minimumDistance: 2)
+            .onChanged { g in
+                if !framing || pinchBase != nil { return }
+                let t = g.translation
+                let base = dragBase ?? CGPoint(x: panTx - Double(t.width), y: panTy - Double(t.height))
+                if dragBase == nil { dragBase = base }
+                let f = fit
+                panTx = min(max(Double(base.x) + Double(t.width), -f.panMaxX), f.panMaxX)
+                panTy = min(max(Double(base.y) + Double(t.height), -f.panMaxY), f.panMaxY)
+            }
+            .onEnded { _ in dragBase = nil }
+    }
+
+    /// Zooms about the fingers through pzZoomAt's geometry, as the web's
+    /// onPinch: the fit is the zoom-1 layout, the ceiling 3x.
+    private var pinch: some Gesture {
+        MagnifyGesture()
+            .onChanged { g in
+                if !framing { return }
+                let base = pinchBase ?? (zoom, panTx, panTy)
+                if pinchBase == nil { pinchBase = base }
+                let s = Self.side
+                let f1 = specAvatarPreviewFit(srcAspect, 1, s)
+                let v = specPzZoomAt(base.z, base.tx, base.ty, Double(g.magnification), Double(g.startLocation.x), Double(g.startLocation.y), s, s, f1.w, f1.h, 3)
+                zoom = v.s
+                panTx = v.tx
+                panTy = v.ty
+                dragBase = nil
+            }
+            .onEnded { _ in pinchBase = nil; dragBase = nil }
+    }
+
+    // ── Views ───────────────────────────────────────────────────────────────
+
+    private var chip: some View {
+        let side = chipSide
+        let r = specAvatarRadius(radius, side: side)
+        let url = current
+        return Button(action: { Task { @MainActor in await onChipTap() } }) {
+            ZStack {
+                chipColor()
+                if !iconName.isEmpty {
+                    Image(systemName: specIconName(iconName))
+                        .font(.system(size: 28))
+                        .foregroundStyle(Color.white)
+                } else {
+                    Text(verbatim: specString(_unwrapOptional(initials) ?? ""))
+                        .font(.system(size: max(11, side * 0.32), weight: .semibold))
+                        .foregroundStyle(Color.white)
+                }
+                if hasAvatar, let ui = chipImage, chipImageFor == url {
+                    Image(uiImage: ui).resizable().scaledToFill()
+                }
+            }
+            .frame(width: side, height: side)
+            .clipShape(RoundedRectangle(cornerRadius: r))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(isReadOnly || busy)
+        .accessibilityLabel(chipLabel)
+        .overlay(alignment: .bottomTrailing) {
+            if !isReadOnly {
+                ZStack {
+                    Circle().fill(ThemeManager.shared.color("interactive"))
+                    Image(systemName: hasAvatar ? "camera.fill" : "plus")
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(ThemeManager.shared.color("on-interactive"))
+                }
+                .frame(width: 20, height: 20)
+                .overlay(Circle().stroke(ThemeManager.shared.color("surface"), lineWidth: 2))
+                .offset(x: 3, y: 3)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+            }
+        }
+        .task(id: url) {
+            guard !url.isEmpty else { chipImage = nil; chipImageFor = ""; return }
+            let ui = await specAvatarLoadImage(url)
+            if Task.isCancelled { return }
+            chipImage = ui
+            chipImageFor = url
+        }
+    }
+
+    private var stage: some View {
+        let s = Self.side
+        let f = fit
+        let r = specAvatarRadius(radius, side: s)
+        return ZStack {
+            Color.black
+            if let ui = image {
+                Image(uiImage: ui)
+                    .resizable()
+                    .frame(width: specPzFinite(f.w), height: specPzFinite(f.h))
+                    .offset(x: specPzFinite(panTx), y: specPzFinite(panTy))
+            }
+        }
+        .frame(width: s, height: s)
+        .clipShape(RoundedRectangle(cornerRadius: r))
+        .contentShape(Rectangle())
+        .gesture(drag)
+        .simultaneousGesture(pinch)
+        .accessibilityElement()
+        .accessibilityLabel(SpecAvatarWords.text("Photo framing"))
+        .accessibilityValue(SpecAvatarWords.text("Zoom {n}%", ["n": String(Int((zoom * 100).rounded()))]))
+        .accessibilityIdentifier("avatar-crop-stage")
+    }
+
+    private var editor: some View {
+        NavigationStack {
+            VStack(spacing: 0) {
+                Text(SpecAvatarWords.text(framing ? "Drag to move it. Pinch or use the slider to zoom." : "Replace it to reframe."))
+                    .font(.footnote)
+                    .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 12)
+                stage
+                if !framing {
+                    Text(SpecAvatarWords.text("This photo was saved before reframing was available."))
+                        .font(.footnote)
+                        .foregroundStyle(ThemeManager.shared.color("text-secondary"))
+                        .multilineTextAlignment(.center)
+                        .padding(.vertical, 8)
+                        .padding(.horizontal, 10)
+                        .frame(maxWidth: .infinity)
+                        .background(ThemeManager.shared.color("surface-sunken"), in: RoundedRectangle(cornerRadius: 8))
+                        .padding(.horizontal, 16)
+                        .padding(.top, 10)
+                }
+                if !cropError.isEmpty {
+                    Text(cropError)
+                        .font(.footnote.weight(.medium))
+                        .foregroundStyle(ThemeManager.shared.color("destructive"))
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 16)
+                        .padding(.top, 10)
+                        .specLiveRegion([cropError], assertive: true)
+                }
+                HStack(spacing: 10) {
+                    Text(SpecAvatarWords.text("Zoom"))
+                        .font(.subheadline)
+                        .foregroundStyle(ThemeManager.shared.color("text-secondary"))
+                    Slider(value: Binding(get: { zoom }, set: { setZoom($0) }), in: 1...3)
+                        .disabled(!framing || busy)
+                        .accessibilityLabel(SpecAvatarWords.text("Zoom"))
+                }
+                .padding(.horizontal, 24)
+                .padding(.top, 16)
+                Spacer(minLength: 12)
+                if confirmDelete {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(SpecAvatarWords.text("Delete this photo?"))
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(ThemeManager.shared.color("text-primary"))
+                        Text(SpecAvatarWords.text(iconName.isEmpty ? "Your initials will show instead." : "The placeholder icon will show instead."))
+                            .font(.footnote)
+                            .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
+                        HStack(spacing: 8) {
+                            Button(action: { confirmDelete = false }) {
+                                Text(SpecAvatarWords.text("Keep Photo")).font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 44)
+                            }
+                            .buttonStyle(.bordered)
+                            Button(role: .destructive, action: { removePhoto() }) {
+                                Text(SpecAvatarWords.text("Delete")).font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 44)
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .tint(ThemeManager.shared.color("destructive"))
+                        }
+                        .padding(.top, 10)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(16)
+                } else {
+                    VStack(spacing: 0) {
+                        Divider()
+                        Button(action: { Task { @MainActor in await pickPhoto() } }) {
+                            Text(SpecAvatarWords.text("Replace Photo"))
+                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .foregroundStyle(busy ? ThemeManager.shared.color("text-tertiary") : ThemeManager.shared.color("interactive"))
+                        .disabled(busy)
+                        .padding(.horizontal, 16)
+                        if canDelete {
+                            Divider()
+                            Button(action: { confirmDelete = true }) {
+                                Text(SpecAvatarWords.text("Delete Photo"))
+                                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .foregroundStyle(busy ? ThemeManager.shared.color("text-tertiary") : ThemeManager.shared.color("destructive"))
+                            .disabled(busy)
+                            .padding(.horizontal, 16)
+                        }
+                        Divider()
+                    }
+                    .padding(.bottom, 12)
+                }
+            }
+            .padding(.top, 4)
+            .navigationTitle(SpecAvatarWords.text("Edit your photo"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(SpecAvatarWords.text(framing ? "Cancel" : "Close")) { cancelCrop() }
+                        .disabled(busy)
+                }
+                if framing {
+                    ToolbarItem(placement: .confirmationAction) {
+                        if busy {
+                            HStack(spacing: 6) { ProgressView(); Text(SpecAvatarWords.text("Saving…")) }
+                                .accessibilityElement(children: .combine)
+                        } else {
+                            Button(SpecAvatarWords.text("Save")) { Task { @MainActor in await applyCrop() } }
+                                .fontWeight(.semibold)
+                        }
+                    }
+                }
+            }
+        }
+        .interactiveDismissDisabled(busy)
+    }
+
+    var body: some View {
+        chip
+            .sheet(isPresented: Binding(get: { cropOpen }, set: { open in if !open && cropOpen { cancelCrop() } })) {
+                editor
+            }
+            // The host may load the original after the chip was tapped
+            // (PhotoAvatar fetches it): an editor open without framing for
+            // want of it reframes when it lands, as AvatarPicker's watch.
+            .onChange(of: source) { _, s in
+                if !cropOpen || framing || confirmDelete || s.isEmpty { return }
+                Task { @MainActor in await openEditor() }
+            }
+    }
+}
+
 /// SpecTextField's multi-line twin (the `textarea` primitive).
 struct SpecTextEditor: View {
     @Binding var text: String
@@ -2197,6 +3223,7 @@ struct SpecTextEditor: View {
     @State private var pending: Task<Void, Never>? = nil
     @State private var commitBase: String = ""
     @State private var focusId = UUID()
+    @State private var echo = SpecFieldEcho()
     @FocusState private var focused: Bool
 
     /// The registry textarea's height in lines (Vector bwoody77/vector#4929):
@@ -2317,8 +3344,13 @@ struct SpecTextEditor: View {
             // But one that arrives with NO write in flight came from somewhere
             // else — a stepper's +/- (Vector's W&B weight pad, #832) — and
             // ignoring it left the field showing 0 under a seat that read 10.
-            .onChange(of: text) { v in if v != local && (!focused || pending == nil) { local = v; commitBase = v } }
+            // A late echo of an older write is never shown (SpecFieldEcho, #6630).
+            .onChange(of: text) { v in
+                if v == local || echo.isStale(v, at: ProcessInfo.processInfo.systemUptime) { return }
+                if !focused || pending == nil { echo.reset(); local = v; commitBase = v }
+            }
             .onChange(of: local) { v in
+                if v == text { pending?.cancel(); pending = nil; return }
                 // Only what the user types: a longer value the page itself
                 // sets is left alone, as the web's is.
                 let c = focused ? clipped(v) : v
@@ -2341,14 +3373,19 @@ struct SpecTextEditor: View {
         pending = Task {
             try? await Task.sleep(nanoseconds: 150_000_000)
             if Task.isCancelled { return }
-            await MainActor.run { if text != v { text = v }; pending = nil }
+            await MainActor.run { if text != v { send(v) }; pending = nil }
         }
     }
 
     private func flush() {
         pending?.cancel()
         pending = nil
-        if text != local { text = local }
+        if text != local { send(local) }
+    }
+
+    private func send(_ v: String) {
+        echo.wrote(v, at: ProcessInfo.processInfo.systemUptime)
+        text = v
     }
 }
 #endif
@@ -2549,6 +3586,80 @@ struct SpecStatusPill: View {
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
             .background(color.opacity(0.12), in: Capsule())
+    }
+}
+
+/// The registry `Accordion(items, multiple)` on iOS (I-6770): one native
+/// DisclosureGroup per `{ id, title, content }` item, every section closed at
+/// first, like accordion.spec. The open ids are view-local, as the web
+/// component's `@state openIds` is: opening a section in single mode closes
+/// the other, `multiple` keeps both, and every open or close calls `onChange`
+/// once with the new open ids (the items' own id values, in opening order).
+/// The chevron is the native one, not the web's +/−, and an open section shows
+/// all of its text: there is no 500px cut-off. It used to lower to ONE
+/// DisclosureGroup from `title` / `expanded` props the component does not
+/// have, so `Accordion(items: faq)` drew one empty header and no sections.
+struct SpecAccordion: View {
+    let items: Any?
+    var multiple: Any? = false
+    var onChange: (([Any]) -> Void)? = nil
+    @State private var openKeys: [String] = []
+
+    /// accordion.spec's `toggle(id)`: closing removes the id; opening replaces
+    /// the list in single mode and appends in multiple mode.
+    static func toggled(_ open: [String], _ key: String, multiple: Bool) -> [String] {
+        if open.contains(key) { return open.filter { $0 != key } }
+        return multiple ? open + [key] : [key]
+    }
+
+    private struct Row { let key: String; let title: String; let content: String }
+
+    private var rows: [Row] {
+        (items as? [Any] ?? []).map { item in
+            let d = item as? [String: Any] ?? [:]
+            return Row(key: specString(d["id"]), title: specString(d["title"]), content: specString(d["content"]))
+        }
+    }
+
+    /// The open ids as the handler gets them: each item's own `id` value (a
+    /// number stays a number), matched by its string form.
+    static func idValues(_ keys: [String], items: Any?) -> [Any] {
+        var byKey: [String: Any] = [:]
+        for item in items as? [Any] ?? [] {
+            guard let id = (item as? [String: Any])?["id"] else { continue }
+            if byKey[specString(id)] == nil { byKey[specString(id)] = id }
+        }
+        return keys.map { byKey[$0] ?? $0 }
+    }
+
+    private func toggle(_ key: String) {
+        let next = Self.toggled(openKeys, key, multiple: specTruthy(multiple))
+        openKeys = next
+        onChange?(Self.idValues(next, items: items))
+    }
+
+    var body: some View {
+        let rows = self.rows
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(Array(rows.enumerated()), id: \.offset) { i, row in
+                DisclosureGroup(isExpanded: Binding(
+                    get: { openKeys.contains(row.key) },
+                    set: { open in if open != openKeys.contains(row.key) { toggle(row.key) } }
+                )) {
+                    Text(row.content)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.top, 8)
+                } label: {
+                    Text(row.title).foregroundStyle(.primary)
+                }
+                .padding(12)
+                if i < rows.count - 1 { Divider() }
+            }
+        }
+        .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.secondary.opacity(0.3), lineWidth: 1))
+        .clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
 
@@ -2997,6 +4108,31 @@ extension View {
     }
 }
 
+extension View {
+    /// The width frame of an absolute box with a BOUND width (Vector #5767).
+    /// A percent fills what it is offered, which specAbsEdges makes that share
+    /// of the layer; anything else is specFrameWidth, as before.
+    @ViewBuilder
+    func specAbsFrameWidth(_ val: Any?, alignment: Alignment = .center) -> some View {
+        if specPercentFraction(_unwrapOptional(val)) != nil {
+            self.frame(maxWidth: .infinity, alignment: alignment)
+        } else {
+            self.specFrameWidth(val, alignment: alignment)
+        }
+    }
+
+    /// The height twin. A bound percent height used to go through specPx,
+    /// which reads it as 0, and drew no frame at all.
+    @ViewBuilder
+    func specAbsFrameHeight(_ val: Any?, alignment: Alignment = .center) -> some View {
+        if specPercentFraction(_unwrapOptional(val)) != nil {
+            self.frame(maxHeight: .infinity, alignment: alignment)
+        } else {
+            self.specFrameHeight(specPx(_unwrapOptional(val) ?? ""), alignment: alignment)
+        }
+    }
+}
+
 /// A BOUND `padding:`, the CSS shorthand read when the view draws: one length
 /// is every edge, two are vertical horizontal, three top horizontal bottom,
 /// four top right bottom left. A static shorthand is expanded by the emitter
@@ -3178,6 +4314,103 @@ func specMaxPx(_ val: Any?) -> CGFloat {
     let px = specPx(_unwrapOptional(val) ?? "")
     return px > 0 ? px : .infinity
 }
+
+// MARK: - A text's min-width / max-width (I-7823)
+//
+// `.frame(maxWidth: 260)` caps a view, but a flexible frame also takes the
+// whole offer up to its max, so a short line drew 260pt wide and pushed its
+// row's neighbours. The web's max-width only caps: a flex item in a row, or
+// in a column that does not stretch, stays as wide as its words. In a
+// stretching column it fills up to the cap, which `fill` asks for.
+
+/// The width a min-/max-width value stands for, or nil for none: "auto",
+/// "none", "", 0 and anything unreadable, and a max of "100%" (the parent
+/// already offers no more). A percent is of `base`, else the screen.
+func specWidthBound(_ val: Any?, base: CGFloat?, isMax: Bool) -> CGFloat? {
+    guard let raw = _unwrapOptional(val) else { return nil }
+    if let s = raw as? String {
+        let t = s.trimmingCharacters(in: .whitespaces)
+        if isMax && t == "100%" { return nil }
+        if let f = specPercentFraction(t) {
+            let w = max((base ?? specScreenWidth()) * f, 0)
+            return w > 0 ? w : nil
+        }
+        let px = specPx(t)
+        return px > 0 ? px : nil
+    }
+    let px = specPx(raw)
+    return px > 0 ? px : nil
+}
+
+/// Offers its one subview the proposal clamped to [minW, maxW] and is the
+/// subview's own width, clamped the same way (at least the offer with
+/// `fill`), with the subview placed at `alignment`'s horizontal edge.
+struct SpecWidthBoundsLayout: Layout {
+    let minW: CGFloat?
+    let maxW: CGFloat?
+    let fill: Bool
+    let alignment: HorizontalAlignment
+
+    private func offer(_ w: CGFloat?) -> CGFloat? {
+        // An ideal-size pass (nil) is the words' own width, capped.
+        guard var o = w else { return maxW }
+        if let m = maxW { o = min(o, m) }
+        if let m = minW { o = max(o, m) }
+        return o
+    }
+
+    private func width(_ child: CGFloat, _ o: CGFloat?) -> CGFloat {
+        var w = child
+        if fill, let o, o.isFinite { w = max(w, o) }
+        if let m = maxW { w = min(w, m) }
+        if let m = minW { w = max(w, m) }
+        return w
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let sv = subviews.first else { return .zero }
+        let o = offer(proposal.width)
+        let s = sv.sizeThatFits(ProposedViewSize(width: o, height: proposal.height))
+        return CGSize(width: width(s.width, o), height: s.height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard let sv = subviews.first else { return }
+        let o = offer(bounds.width)
+        let p = ProposedViewSize(width: o, height: bounds.height)
+        let s = sv.sizeThatFits(p)
+        let x: CGFloat
+        if alignment == .center { x = bounds.midX - s.width / 2 }
+        else if alignment == .trailing { x = bounds.maxX - s.width }
+        else { x = bounds.minX }
+        sv.place(at: CGPoint(x: x, y: bounds.minY), anchor: .topLeading, proposal: p)
+    }
+}
+
+struct SpecWidthBoundsModifier: ViewModifier {
+    let minV: Any?
+    let maxV: Any?
+    let fill: Bool
+    let alignment: Alignment
+    @Environment(\.specPercentBase) private var base
+
+    func body(content: Content) -> some View {
+        SpecWidthBoundsLayout(
+            minW: specWidthBound(minV, base: base.width, isMax: false),
+            maxW: specWidthBound(maxV, base: base.width, isMax: true),
+            fill: fill,
+            alignment: alignment.horizontal
+        ) { content }
+    }
+}
+
+extension View {
+    /// A text's `min-width:` / `max-width:`, static ("52px", "45%") or bound.
+    func specWidthBounds(min: Any? = nil, max: Any? = nil, fill: Bool = false, alignment: Alignment = .leading) -> some View {
+        modifier(SpecWidthBoundsModifier(minV: min, maxV: max, fill: fill, alignment: alignment))
+    }
+}
+// END specWidthBounds
 
 /// A component's `ariaLabel:` on its native control. Empty keeps the
 /// control's own name (a field's placeholder) rather than blanking it.
@@ -3583,6 +4816,13 @@ func specSelectLabel(_ options: Any?, _ value: Any?, _ placeholder: Any?) -> (te
 // stays when its label holds the query, ignoring case, or when it is marked
 // `pinned` (a trailing action row such as "Add a new issue type…", which a
 // search that matches nothing needs most). Order is kept.
+/// Whether the option whose value is `value` says `disabled: true` (Vector
+/// #5928): SpecSearchSelect's pick refuses it, as the web's selectAt does.
+/// "" (the clear row) and a value no option has are never disabled.
+func specSelectOptionDisabled(_ options: Any?, _ value: String) -> Bool {
+    return specArr(options).contains { specString(specGet($0, "value") ?? "") == value && specTruthy(specGet($0, "disabled")) }
+}
+
 func specSelectFilter(_ options: Any?, _ query: String) -> [Any] {
     let all = specArr(options)
     let q = query.lowercased()
@@ -3601,6 +4841,9 @@ struct SpecSearchSelect<FieldLabel: View>: View {
     @Binding var selection: String
     var showClear: Bool = false
     var clearLabel: Any? = "Clear selection"
+    // The caller's words for a search that matches nothing (Autocomplete's
+    // `emptyText`, Vector I-7025). Empty keeps the system no-results screen.
+    var emptyText: Any? = ""
     @ViewBuilder var label: () -> FieldLabel
     @State private var open = false
     @State private var query = ""
@@ -3625,11 +4868,16 @@ struct SpecSearchSelect<FieldLabel: View>: View {
                     }
                     ForEach(Array(filtered.enumerated()), id: \.offset) { _, opt in
                         let value = specString(specGet(opt, "value") ?? "")
-                        let sub = specString(specGet(opt, "sub") ?? "")
+                        // Select's second line is `sub`; Autocomplete's
+                        // (which opens this sheet) is `detail` (Vector I-7134).
+                        let sub = specString(specGet(opt, "sub") ?? specGet(opt, "detail") ?? "")
+                        // A disabled option (Vector #5928) is drawn greyed
+                        // and cannot be tapped, as the web row refuses it.
+                        let off = specTruthy(specGet(opt, "disabled"))
                         Button { pick(value) } label: {
                             HStack {
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(verbatim: specOptionLabel(opt)).foregroundStyle(Color.primary)
+                                    Text(verbatim: specOptionLabel(opt)).foregroundStyle(off ? Color.secondary : Color.primary)
                                     if !sub.isEmpty { Text(verbatim: sub).font(.footnote).foregroundStyle(Color.secondary) }
                                 }
                                 Spacer(minLength: 8)
@@ -3639,16 +4887,29 @@ struct SpecSearchSelect<FieldLabel: View>: View {
                             }
                             .contentShape(Rectangle())
                         }
+                        .disabled(off)
                         .accessibilityAddTraits(value == selection ? .isSelected : [])
                     }
                 }
                 .listStyle(.plain)
+                // Ending the search closes the sheet, as Cancel does (spec#292).
+                // On iOS 26 a focused search field takes over the navigation
+                // bar, so Cancel is not on screen; the only control left is
+                // the system's end-search button (a "Close" ✕), and alone it
+                // dropped the keyboard and left the sheet open: two taps to
+                // get out. A pick needs no search to end (it closes itself),
+                // so the search ending with the sheet still up is that button.
+                .background { SpecSearchEndWatcher { open = false } }
                 // A search that leaves nothing (Vector #2130) says so, in
                 // the phone's language, instead of a blank sheet. Only for a
                 // search: options that never loaded are the caller's to say.
                 .overlay {
                     if !query.isEmpty && filtered.isEmpty {
-                        ContentUnavailableView.search(text: query)
+                        if specString(emptyText ?? "").isEmpty {
+                            ContentUnavailableView.search(text: query)
+                        } else {
+                            ContentUnavailableView(specString(emptyText ?? ""), systemImage: "magnifyingglass")
+                        }
                     }
                 }
                 // iOS-only placements, guarded so the helpers still build for
@@ -3672,8 +4933,25 @@ struct SpecSearchSelect<FieldLabel: View>: View {
     }
 
     private func pick(_ value: String) {
+        if specSelectOptionDisabled(options, value) { return }
         selection = value
         open = false
+    }
+}
+
+/// Calls `onEnd` when the search of the `.searchable` view around it ends
+/// (`isSearching` true → false). Only a view inside the searchable one sees
+/// `isSearching`, so SpecSearchSelect puts this in its List's background.
+struct SpecSearchEndWatcher: View {
+    @Environment(\.isSearching) private var isSearching
+    var onEnd: () -> Void
+
+    var body: some View {
+        Color.clear
+            .accessibilityHidden(true)
+            .onChange(of: isSearching) { was, now in
+                if was && !now { onEnd() }
+            }
     }
 }
 
@@ -4604,9 +5882,10 @@ extension Optional: _SpecOptional {
     }
 }
 
-/// Stable hashable key for a tuple of Any-typed View params, so SwiftUI's
-/// `.task(id:)` can re-fire when any prop changes. Uses String(describing:)
-/// because Any isn't Hashable on its own.
+/// Stable hashable key for a tuple of Any-typed View params. The emitter no
+/// longer calls it (its `.task(id:)` prop re-sync wrote stale props over newer
+/// VM state, spec#296); kept so a view generated before that still builds
+/// against these helpers.
 func specPropsKey(_ values: [Any?]) -> String {
     // A map prop by its CONTENT, not specString's "[object Object]" (JS's
     // text, #1788): the key must change when the map does, or `.task(id:)`
@@ -5312,9 +6591,27 @@ private func specOptionLabel(_ opt: Any) -> String {
     return l.isEmpty ? specString(specGet(opt, "value") ?? "") : l
 }
 
+extension View {
+    /// A registry `testId` as the accessibility identifier (Vector I-7025).
+    /// Put it on the one control, never on a stack, where SwiftUI hands it to
+    /// every child. Empty sets none.
+    @ViewBuilder func specTestId(_ id: String) -> some View {
+        if id.isEmpty { self } else { self.accessibilityIdentifier(id) }
+    }
+}
+
 struct AutocompleteView: View {
+    // One var per registry Autocomplete prop, in alphabetical order (the
+    // emitted call names its arguments in that order). A prop missing here
+    // fails the call site as "unable to type-check this expression in
+    // reasonable time", not as a missing argument (Vector I-7013: emptyText).
+    // emptyText is the sheet's no-match line; clearable (nil reads as true,
+    // the registry default) offers Clear; testId names the one control
+    // (Vector I-7025).
     var ariaLabel: Any? = nil
+    var clearable: Any? = nil
     var disabled: Any? = nil
+    var emptyText: Any? = nil
     var error: Any? = nil
     var errorMessage: Any? = nil
     var freeText: Any? = nil
@@ -5322,22 +6619,60 @@ struct AutocompleteView: View {
     var openOnFocus: Any? = nil
     var options: Any? = nil
     var placeholder: Any? = nil
+    var testId: Any? = nil
     var value: Any? = nil
     var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil
     @State private var typed = ""
+    // The text the host last wrote into `typed` (onAppear, or a later
+    // `value`), so the onChange(of: typed) that write triggers sends no
+    // `change`: the web field sends one only for the person's input.
+    @State private var fromHost: String? = nil
     private var current: String { specString(value ?? "") }
     private var currentLabel: String {
         specArr(options).first { specString(specGet($0, "value") ?? "") == current }.map(specOptionLabel) ?? current
     }
+    // Clear is offered as the web's pill is: clearable (unset = true), the
+    // field enabled, and something held (strict: a value one option has).
+    private var canClear: Bool { (clearable == nil || specTruthy(clearable)) && !specTruthy(disabled) }
+    private var hasSelection: Bool {
+        specArr(options).contains { specString(specGet($0, "value") ?? "") == current }
+    }
+    private var testIdent: String { specString(testId ?? "") }
+    private func follow(_ v: String) {
+        guard v != typed else { return }
+        fromHost = v
+        typed = v
+    }
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             if specTruthy(freeText) {
-                TextField(specString(placeholder ?? ""), text: $typed)
-                    .textFieldStyle(.roundedBorder)
-                    .disabled(specTruthy(disabled))
-                    .onAppear { typed = current }
-                    .onChange(of: typed) { _, v in onDispatch?("change", [v]) }
-                    .onSubmit { onDispatch?("commit", [typed]) }
+                HStack(spacing: 6) {
+                    TextField(specString(placeholder ?? ""), text: $typed)
+                        .textFieldStyle(.roundedBorder)
+                        .disabled(specTruthy(disabled))
+                        .onAppear { follow(current) }
+                        // A value the host sets or clears after the field
+                        // appeared (a reset, a prefill) is shown, as the web
+                        // field shows `value` (Vector I-7149). The guard skips
+                        // the host echoing the person's own typing back.
+                        .onChange(of: current) { _, v in if v != typed { follow(v) } }
+                        .onChange(of: typed) { _, v in
+                            if v == fromHost { fromHost = nil; return }
+                            fromHost = nil
+                            onDispatch?("change", [v])
+                        }
+                        .onSubmit { onDispatch?("commit", [typed]) }
+                        .specTestId(testIdent)
+                    // Emptying the field sends `change` "" (onChange above)
+                    // and no commit, as the web's clearSelection.
+                    if canClear && !typed.isEmpty {
+                        Button { typed = "" } label: {
+                            Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Clear")
+                    }
+                }
             } else {
                 // A searchable sheet, not a Menu (Vector #3919). The Menu with
                 // a Button per option never opened inside the Mx report
@@ -5351,9 +6686,14 @@ struct AutocompleteView: View {
                     title: specString(ariaLabel ?? placeholder ?? ""),
                     options: options,
                     selection: Binding(get: { current }, set: { v in
+                        // Clear picks "": a change and no commit, as the
+                        // web's clearSelection. A real pick commits too.
+                        if v.isEmpty { onDispatch?("change", [v]); return }
                         onDispatch?("change", [v])
                         onDispatch?("commit", [v])
-                    })
+                    }),
+                    showClear: canClear && hasSelection,
+                    emptyText: emptyText
                 ) {
                     HStack {
                         Text(verbatim: currentLabel.isEmpty ? specString(placeholder ?? "") : currentLabel)
@@ -5370,6 +6710,7 @@ struct AutocompleteView: View {
                 }
                 .disabled(specTruthy(disabled))
                 .accessibilityLabel(specString(ariaLabel ?? ""))
+                .specTestId(testIdent)
             }
             if specTruthy(error), !specString(errorMessage ?? "").isEmpty {
                 Text(specString(errorMessage ?? "")).font(.footnote).foregroundStyle(.red)
@@ -6354,6 +7695,55 @@ func specColumnAlign(_ v: Any?) -> HorizontalAlignment {
     case "center": return .center
     case "end", "flex-end": return .trailing
     default: return .leading
+    }
+}
+
+// ── Bound direction and wrap (spec#214) ─────────────────────────────────
+// `layout: (dir)` is a row only for "horizontal", as the web's
+// `_lv === "horizontal" ? "row" : "column"`; anything else is a column.
+func specIsRowDirection(_ v: Any?) -> Bool {
+    specString(_unwrapOptional(v)) == "horizontal"
+}
+
+/// The align a bound-direction stack's children read for their stretch: a
+/// row never stretches its children's width, so it answers "center" there.
+func specBoundStackAlign(_ dir: Any?, _ align: Any?) -> String {
+    specIsRowDirection(dir) ? "center" : specString(_unwrapOptional(align))
+}
+
+/// A block whose direction or wrap is BOUND (spec#214). One AnyLayout over
+/// HStackLayout, VStackLayout and SpecFlowLayout, so a change of value moves
+/// the same children instead of building them again: a field keeps its text
+/// and focus, as the web's one element does.
+///
+/// KNOWN GAP: a wrapping COLUMN draws as a plain column (SpecFlowLayout wraps
+/// rows only), and a wrapping row is leading-aligned with its items centered
+/// in each line, whatever `align:` / `justify:` say.
+struct SpecBoundStack<Content: View>: View {
+    let horizontal: Bool
+    let wrap: Bool
+    let rowAlign: VerticalAlignment
+    let columnAlign: HorizontalAlignment
+    let spacing: CGFloat
+    let content: Content
+
+    init(horizontal: Bool, wrap: Bool, rowAlign: VerticalAlignment, columnAlign: HorizontalAlignment,
+         spacing: CGFloat, @ViewBuilder content: () -> Content) {
+        self.horizontal = horizontal
+        self.wrap = wrap
+        self.rowAlign = rowAlign
+        self.columnAlign = columnAlign
+        self.spacing = spacing
+        self.content = content()
+    }
+
+    var body: some View {
+        let layout: AnyLayout = !horizontal
+            ? AnyLayout(VStackLayout(alignment: columnAlign, spacing: spacing))
+            : wrap
+                ? AnyLayout(SpecFlowLayout(spacing: spacing))
+                : AnyLayout(HStackLayout(alignment: rowAlign, spacing: spacing))
+        layout { content }
     }
 }
 

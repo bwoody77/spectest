@@ -30,6 +30,5 @@ struct WizardStepperView: View {
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.currentStep, currentStep) { vm.currentStep = currentStep } }
-    .task(id: specPropsKey([currentStep])) { if !specSame(vm.currentStep, currentStep) { vm.currentStep = currentStep } }
   }
 }

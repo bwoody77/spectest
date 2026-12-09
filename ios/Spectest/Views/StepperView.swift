@@ -45,7 +45,6 @@ struct StepperView: View {
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.steps, steps) { vm.steps = steps }; if !specSame(vm.activeStep, activeStep) { vm.activeStep = activeStep }; if !specSame(vm.orientation, orientation) { vm.orientation = orientation }; if !specSame(vm.allowBack, allowBack) { vm.allowBack = allowBack } }
-    .task(id: specPropsKey([steps, activeStep, orientation, allowBack])) { if !specSame(vm.steps, steps) { vm.steps = steps }; if !specSame(vm.activeStep, activeStep) { vm.activeStep = activeStep }; if !specSame(vm.orientation, orientation) { vm.orientation = orientation }; if !specSame(vm.allowBack, allowBack) { vm.allowBack = allowBack } }
   }
 
   private var _specArm0: AnyView {
@@ -118,7 +117,7 @@ default: return ThemeManager.shared.color("text-tertiary")
             .specFlexGrow(1)
             }
           }
-          .frame(maxWidth: .infinity, alignment: .center)
+          .frame(maxWidth: .infinity, alignment: .leading)
           .specFlexGrow(1)
         }
       }

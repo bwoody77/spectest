@@ -307,8 +307,7 @@ struct FormDemoView: View {
                   .font(.footnote)
                   .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
-                SpecTextEditor(text: Binding(get: { vm.message as? String ?? "" }, set: { newValue in vm.message = newValue; let v: Any = newValue; vm.setMessage(v) }))
-                  .frame(minHeight: 88)
+                SpecTextEditor(text: Binding(get: { vm.message as? String ?? "" }, set: { newValue in vm.message = newValue; let v: Any = newValue; vm.setMessage(v) }), placeholder: specString("Tell us how we can help..."), lines: specTextareaLines(4), onBlur: { vm._touchField("message") })
                   .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(.separator)))
                   .specAccessibilityLabel("Message")
                 if ((vm._fld_message_touched) as? Bool ?? false && !specIsNil(vm._fld_message_error)) {

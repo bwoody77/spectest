@@ -12,6 +12,7 @@ final class InfoBoxViewModel {
 
 struct InfoBoxView: View {
   @State private var vm = InfoBoxViewModel()
+  @Environment(\.specMountFills) private var specMountFills
   var title: Any = "Info Box"
   var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil
   var specChildren: AnyView = AnyView(EmptyView())
@@ -29,6 +30,7 @@ struct InfoBoxView: View {
       }
       .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
       .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
+      .frame(maxWidth: specMountFills ? .infinity : nil, alignment: .leading)
       .background(ThemeManager.shared.color("surface-raised"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
@@ -42,6 +44,5 @@ struct InfoBoxView: View {
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.title, title) { vm.title = title } }
-    .task(id: specPropsKey([title])) { if !specSame(vm.title, title) { vm.title = title } }
   }
 }

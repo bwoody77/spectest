@@ -15,6 +15,7 @@ final class TableViewModel {
 
 struct TableView: View {
   @State private var vm = TableViewModel()
+  @Environment(\.specMountFills) private var specMountFills
   var columns: Any? = nil
   var rows: Any? = nil
   var striped: Any = false
@@ -67,7 +68,7 @@ struct TableView: View {
           .background(({ () -> Color in switch specString(vm.striped) {
 case specString(true): return ({ () -> Color in switch specString((specDouble(rowIndex) .truncatingRemainder(dividingBy: specDouble(2)))) {
 case specString(0): return Color.clear
-default: return ThemeManager.shared.color("surface-raised")
+default: return ThemeManager.shared.color("surface-hover")
 } })()
 default: return Color.clear
 } })())
@@ -77,6 +78,7 @@ default: return Color.clear
       }
       }
       .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
+      .frame(maxWidth: specMountFills ? .infinity : nil, alignment: .leading)
       .clipShape(RoundedRectangle(cornerRadius: ThemeManager.shared.radius("md")))
       .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: ThemeManager.shared.radius("md"))
     }
@@ -91,6 +93,5 @@ default: return Color.clear
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.columns, columns) { vm.columns = columns }; if !specSame(vm.rows, rows) { vm.rows = rows }; if !specSame(vm.striped, striped) { vm.striped = striped } }
-    .task(id: specPropsKey([columns, rows, striped])) { if !specSame(vm.columns, columns) { vm.columns = columns }; if !specSame(vm.rows, rows) { vm.rows = rows }; if !specSame(vm.striped, striped) { vm.striped = striped } }
   }
 }
