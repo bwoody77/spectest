@@ -19,6 +19,7 @@ default: return "active"
   var activityItemsLoading: Bool { activityItemsSource.loading }
   var activityItemsError: String? { activityItemsSource.error }
   var activityItemsErrorBody: Any? { activityItemsSource.errorBody }
+  var activityItemsErrorStatus: Any? { activityItemsSource.errorStatus }
   func setTypeFilter(_ v: Any) {
     typeFilter = v
   }

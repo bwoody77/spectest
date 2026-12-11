@@ -16,6 +16,7 @@ final class TeamDirectoryViewModel {
   var usersLoading: Bool { usersSource.loading }
   var usersError: String? { usersSource.error }
   var usersErrorBody: Any? { usersSource.errorBody }
+  var usersErrorStatus: Any? { usersSource.errorStatus }
   func setSearch(_ v: Any) {
     search = v
   }

@@ -60,7 +60,7 @@ struct TabsMoreButtonView: View {
         .padding(.trailing, specPx(vm.padX))
         .padding(.top, specPx(vm.padY))
         .padding(.bottom, specPx(vm.padY))
-        .background(Color(hex: vm.bg as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: specPx(vm.openRadius)))
+        .background(specFill(vm.bg), in: RoundedRectangle(cornerRadius: specPx(vm.openRadius)))
         .specBorderSides("1px solid transparent", top: nil, right: nil, bottom: vm.itemBorderBot, left: nil, radius: specPx(vm.openRadius))
         .hoverEffect(.highlight)
         .contentShape(Rectangle())

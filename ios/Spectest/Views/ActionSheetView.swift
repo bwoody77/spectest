@@ -117,6 +117,7 @@ default: return ThemeManager.shared.color("accent")
           }
           .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .specFormFieldScroll()
         .background(ThemeManager.shared.color("background").ignoresSafeArea())
       }
     }

@@ -114,7 +114,7 @@ struct ToastCardView: View {
       .padding(.top, CGFloat(12))
       .padding(.bottom, CGFloat(12))
       .frame(maxWidth: specMountFills ? .infinity : nil, alignment: .center)
-      .background(Color(hex: vm.toneBg as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: CGFloat(10)))
+      .background(specFill(vm.toneBg), in: RoundedRectangle(cornerRadius: CGFloat(10)))
       .clipShape(RoundedRectangle(cornerRadius: CGFloat(10)))
       .specBorderAll(vm.toneBorder, radius: CGFloat(10))
       .specBoxShadow("0 12px 24px rgba(14,22,38,0.16), 0 4px 8px rgba(14,22,38,0.08)", radius: CGFloat(10))

@@ -18,6 +18,7 @@ final class NotificationsPanelViewModel {
   var notificationsLoading: Bool { notificationsSource.loading }
   var notificationsError: String? { notificationsSource.error }
   var notificationsErrorBody: Any? { notificationsSource.errorBody }
+  var notificationsErrorStatus: Any? { notificationsSource.errorStatus }
   func setSeverityFilter(_ v: Any) {
     severityFilter = v
   }

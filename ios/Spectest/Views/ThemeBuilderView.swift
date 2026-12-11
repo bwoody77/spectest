@@ -114,6 +114,7 @@ struct ThemeBuilderView: View {
         }
       }
       }
+      .specFormFieldScroll()
       .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
       .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
       .frame(maxWidth: .infinity, alignment: .leading)
@@ -143,6 +144,7 @@ struct ThemeBuilderView: View {
         }
       }
       }
+      .specFormFieldScroll()
       .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
       .frame(maxHeight: .infinity, alignment: .leading)
       .specFlexGrow(1)
@@ -179,7 +181,7 @@ struct ThemeBuilderView: View {
             .frame(maxWidth: .infinity)
             .specFrameHeight(CGFloat(80), alignment: .center)
             .frame(maxWidth: .infinity, alignment: .center)
-            .background(Color(hex: vm.primaryHex as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
+            .background(specFill(vm.primaryHex), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
             .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
             .specBoxShadow(ThemeManager.shared.rawToken("elevation-raised"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
             HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
@@ -368,7 +370,7 @@ struct ThemeBuilderView: View {
               .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
               .frame(width: CGFloat(32))
               .specFrameHeight(CGFloat(32))
-              .background(Color(hex: vm.bgHex as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
+              .background(specFill(vm.bgHex), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
               .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
               .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
               VStack(alignment: .leading, spacing: 0) {
@@ -398,7 +400,7 @@ struct ThemeBuilderView: View {
               .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
               .frame(width: CGFloat(32))
               .specFrameHeight(CGFloat(32))
-              .background(Color(hex: vm.surfaceHex as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
+              .background(specFill(vm.surfaceHex), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
               .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
               .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
               VStack(alignment: .leading, spacing: 0) {
@@ -428,7 +430,7 @@ struct ThemeBuilderView: View {
               .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
               .frame(width: CGFloat(32))
               .specFrameHeight(CGFloat(32))
-              .background(Color(hex: vm.surfaceRaisedHex as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
+              .background(specFill(vm.surfaceRaisedHex), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
               .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
               .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
               VStack(alignment: .leading, spacing: 0) {
@@ -458,7 +460,7 @@ struct ThemeBuilderView: View {
               .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
               .frame(width: CGFloat(32))
               .specFrameHeight(CGFloat(32))
-              .background(Color(hex: vm.borderHex as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
+              .background(specFill(vm.borderHex), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
               .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
               .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
               VStack(alignment: .leading, spacing: 0) {
@@ -510,7 +512,7 @@ struct ThemeBuilderView: View {
               .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
               .frame(width: CGFloat(32))
               .specFrameHeight(CGFloat(32))
-              .background(Color(hex: vm.textPrimaryHex as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
+              .background(specFill(vm.textPrimaryHex), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
               .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
               .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
               VStack(alignment: .leading, spacing: 0) {
@@ -540,7 +542,7 @@ struct ThemeBuilderView: View {
               .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
               .frame(width: CGFloat(32))
               .specFrameHeight(CGFloat(32))
-              .background(Color(hex: vm.textSecondaryHex as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
+              .background(specFill(vm.textSecondaryHex), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
               .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
               .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
               VStack(alignment: .leading, spacing: 0) {
@@ -572,7 +574,7 @@ struct ThemeBuilderView: View {
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color(hex: vm.bgHex as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
+            .background(specFill(vm.bgHex), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
             .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
             .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
           }
@@ -691,6 +693,7 @@ struct ThemeBuilderView: View {
             }
           }
           }
+          .specFormFieldScroll()
 
         }
 

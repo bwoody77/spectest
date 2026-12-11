@@ -92,6 +92,7 @@ struct ListView: View {
           }
         }
         }
+        .specFormFieldScroll()
 
         if specEq(vm.hasItems, false) {
         HStack(alignment: .center, spacing: 0) {

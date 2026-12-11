@@ -18,6 +18,7 @@ final class EditableGridDemoViewModel {
   var productsLoading: Bool { productsSource.loading }
   var productsError: String? { productsSource.error }
   var productsErrorBody: Any? { productsSource.errorBody }
+  var productsErrorStatus: Any? { productsSource.errorStatus }
   func markDirty() {
     hasChanges = true
   }
@@ -119,7 +120,7 @@ struct EditableGridDemoView: View {
       .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-section-accent")))
       .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       .frame(maxWidth: .infinity, alignment: .leading)
-      .background(ThemeManager.shared.color("gradient-header-accent"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
+      .background(specFill(ThemeManager.shared.rawToken("gradient-header-accent")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-section-accent"), left: nil, radius: specPx(ThemeManager.shared.rawToken("radius-md")))
       if (vm.showSaved) as? Bool ?? false {

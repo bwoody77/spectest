@@ -76,45 +76,7 @@ struct DragDemoView: View {
         _specArm0
       }
       if specEq(vm.activeDemo, "kanban") {
-      VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
-        HStack(alignment: .center, spacing: 0) {
-          Text(verbatim: specString("Project Board"))
-            .font(.title2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
-            .foregroundStyle(ThemeManager.shared.color("text-primary"))
-          Spacer(minLength: 0)
-          HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
-            Text(verbatim: specString("Drag cards between columns. The In Progress column has a WIP limit of 3."))
-              .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
-              .foregroundStyle(ThemeManager.shared.color("text-secondary"))
-            if specNeq(vm.lastMove, "") {
-            VStack(alignment: .leading, spacing: 0) {
-              Text(verbatim: specString(vm.lastMove))
-                .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
-                .foregroundStyle(Color(hex: "#166534"))
-            }
-            .padding(specBorderWidth("1px solid #bbf7d0"))
-            .padding(.vertical, CGFloat(4))
-            .padding(.horizontal, CGFloat(12))
-            .background(Color(hex: "#f0fdf4"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
-            .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
-            .specBorderAll("1px solid #bbf7d0", radius: specPx(ThemeManager.shared.rawToken("radius-md")))
-            }
-          }
-
-        }
-        .frame(maxWidth: .infinity)
-
-        ScrollView(.vertical, showsIndicators: true) {
-        VStack(alignment: .leading, spacing: 0) {
-          KanbanBoardView(columns: vm.kanbanColumns, columnWidth: "220px", showCount: true)
-        }
-        }
-
-      }
-
+        _specArm1
       }
     }
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
@@ -187,6 +149,51 @@ struct DragDemoView: View {
           }
           .frame(width: CGFloat(220), alignment: .leading)
         }
+
+      }
+
+    })
+  }
+
+  private var _specArm1: AnyView {
+    AnyView(Group {
+      VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
+        HStack(alignment: .center, spacing: 0) {
+          Text(verbatim: specString("Project Board"))
+            .font(.title2)
+            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+            .foregroundStyle(ThemeManager.shared.color("text-primary"))
+          Spacer(minLength: 0)
+          HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
+            Text(verbatim: specString("Drag cards between columns. The In Progress column has a WIP limit of 3."))
+              .font(.footnote)
+              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .foregroundStyle(ThemeManager.shared.color("text-secondary"))
+            if specNeq(vm.lastMove, "") {
+            VStack(alignment: .leading, spacing: 0) {
+              Text(verbatim: specString(vm.lastMove))
+                .font(.footnote)
+                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .foregroundStyle(Color(hex: "#166534"))
+            }
+            .padding(specBorderWidth("1px solid #bbf7d0"))
+            .padding(.vertical, CGFloat(4))
+            .padding(.horizontal, CGFloat(12))
+            .background(Color(hex: "#f0fdf4"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
+            .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
+            .specBorderAll("1px solid #bbf7d0", radius: specPx(ThemeManager.shared.rawToken("radius-md")))
+            }
+          }
+
+        }
+        .frame(maxWidth: .infinity)
+
+        ScrollView(.vertical, showsIndicators: true) {
+        VStack(alignment: .leading, spacing: 0) {
+          KanbanBoardView(columns: vm.kanbanColumns, columnWidth: "220px", showCount: true)
+        }
+        }
+        .specFormFieldScroll()
 
       }
 

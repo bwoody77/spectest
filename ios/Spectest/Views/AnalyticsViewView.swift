@@ -23,11 +23,13 @@ final class AnalyticsViewViewModel {
   var statsLoading: Bool { statsSource.loading }
   var statsError: String? { statsSource.error }
   var statsErrorBody: Any? { statsSource.errorBody }
+  var statsErrorStatus: Any? { statsSource.errorStatus }
   let tasksSource = DataSource(endpoint: "http://localhost:4500/api/tasks", method: "GET", cacheTtl: 60)
   var tasks: Any? { tasksSource.data }
   var tasksLoading: Bool { tasksSource.loading }
   var tasksError: String? { tasksSource.error }
   var tasksErrorBody: Any? { tasksSource.errorBody }
+  var tasksErrorStatus: Any? { tasksSource.errorStatus }
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
@@ -99,7 +101,7 @@ struct AnalyticsViewView: View {
         }
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         .frame(maxWidth: .infinity, alignment: .center)
-        .background(ThemeManager.shared.color("gradient-stat-primary"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
+        .background(specFill(ThemeManager.shared.rawToken("gradient-stat-primary")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
         .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
         .hoverEffect(.highlight)
         VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
@@ -124,7 +126,7 @@ struct AnalyticsViewView: View {
         }
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         .frame(maxWidth: .infinity, alignment: .center)
-        .background(ThemeManager.shared.color("gradient-stat-success"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
+        .background(specFill(ThemeManager.shared.rawToken("gradient-stat-success")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
         .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
         .hoverEffect(.highlight)
         VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
@@ -149,7 +151,7 @@ struct AnalyticsViewView: View {
         }
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         .frame(maxWidth: .infinity, alignment: .center)
-        .background(ThemeManager.shared.color("gradient-stat-warning"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
+        .background(specFill(ThemeManager.shared.rawToken("gradient-stat-warning")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
         .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
         .hoverEffect(.highlight)
         VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
@@ -174,7 +176,7 @@ struct AnalyticsViewView: View {
         }
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         .frame(maxWidth: .infinity, alignment: .center)
-        .background(ThemeManager.shared.color("gradient-stat-neutral"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
+        .background(specFill(ThemeManager.shared.rawToken("gradient-stat-neutral")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
         .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
         .hoverEffect(.highlight)
       }
@@ -366,7 +368,7 @@ struct AnalyticsViewView: View {
             }
             .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
             .frame(maxWidth: .infinity, alignment: .center)
-            .background(ThemeManager.shared.color("gradient-stat-primary-subtle"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
+            .background(specFill(ThemeManager.shared.rawToken("gradient-stat-primary-subtle")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
             .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
             .hoverEffect(.highlight)
             VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
@@ -391,7 +393,7 @@ struct AnalyticsViewView: View {
             }
             .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
             .frame(maxWidth: .infinity, alignment: .center)
-            .background(ThemeManager.shared.color("gradient-stat-success-subtle"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
+            .background(specFill(ThemeManager.shared.rawToken("gradient-stat-success-subtle")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
             .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
             .hoverEffect(.highlight)
             VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
@@ -416,7 +418,7 @@ struct AnalyticsViewView: View {
             }
             .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
             .frame(maxWidth: .infinity, alignment: .center)
-            .background(ThemeManager.shared.color("gradient-stat-warning-subtle"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
+            .background(specFill(ThemeManager.shared.rawToken("gradient-stat-warning-subtle")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
             .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
             .hoverEffect(.highlight)
           }

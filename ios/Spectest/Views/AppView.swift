@@ -114,6 +114,7 @@ default: return "Overview"
   var statsLoading: Bool { statsSource.loading }
   var statsError: String? { statsSource.error }
   var statsErrorBody: Any? { statsSource.errorBody }
+  var statsErrorStatus: Any? { statsSource.errorStatus }
   func openThemeBuilder() {
     themeBuilderOpen = true
     themeDrawerOpen = false
@@ -158,9 +159,6 @@ default: return "Overview"
   func toggleSidebar() {
     sidebarCollapsed = (!((sidebarCollapsed) as? Bool ?? false))
     mobileNavOpen = (!((mobileNavOpen) as? Bool ?? false))
-  }
-  func closeMobileNav() {
-    mobileNavOpen = false
   }
   func openCommandPalette() {
     commandPaletteOpen = true
@@ -299,8 +297,6 @@ struct AppView: View {
                 let specArgs = specArr(specPayload)
                 let c: Any = specArgs.count > 0 ? specArgs[0] : NSNull()
                 vm.sidebarCollapsed = c
-              case "mobileClose":
-                vm.closeMobileNav()
               default: break
               }
             })
@@ -531,6 +527,7 @@ struct AppView: View {
               }
             }
             }
+            .specFormFieldScroll()
             .specFrameWidth(vm.fullWidth, alignment: .leading)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(ThemeManager.shared.color("surface"))
@@ -561,7 +558,7 @@ struct AppView: View {
       }
       .specFrameHeight(specPx(vm.fullHeight), alignment: .top)
       .frame(maxWidth: .infinity, alignment: .leading)
-      .background(ThemeManager.shared.color("gradient-app-background"))
+      .background(specFill(ThemeManager.shared.rawToken("gradient-app-background")))
       .clipped()
       .environment(\.colorScheme, (specString(vm.appColorScheme) == "dark") ? .dark : .light)
     }
@@ -607,7 +604,7 @@ struct AppView: View {
                     }
                     .specFrameHeight(CGFloat(4))
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color(hex: specGet(theme, "accent") as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: CGFloat(2)))
+                    .background(specFill(specGet(theme, "accent")), in: RoundedRectangle(cornerRadius: CGFloat(2)))
                     .clipShape(RoundedRectangle(cornerRadius: CGFloat(2)))
                     Text(verbatim: specString("Aa"))
                       .font(.title3)
@@ -622,19 +619,19 @@ struct AppView: View {
                       }
                       .frame(width: CGFloat(10))
                       .specFrameHeight(CGFloat(10))
-                      .background(Color(hex: specGet(theme, "fg") as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: CGFloat(0)))
+                      .background(specFill(specGet(theme, "fg")), in: RoundedRectangle(cornerRadius: CGFloat(0)))
                       .clipShape(RoundedRectangle(cornerRadius: CGFloat(0)))
                       VStack(alignment: .leading, spacing: 0) {
                       }
                       .frame(width: CGFloat(10))
                       .specFrameHeight(CGFloat(10))
-                      .background(Color(hex: specGet(theme, "accent") as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: CGFloat(0)))
+                      .background(specFill(specGet(theme, "accent")), in: RoundedRectangle(cornerRadius: CGFloat(0)))
                       .clipShape(RoundedRectangle(cornerRadius: CGFloat(0)))
                       VStack(alignment: .leading, spacing: 0) {
                       }
                       .frame(width: CGFloat(10))
                       .specFrameHeight(CGFloat(10))
-                      .background(Color(hex: specGet(theme, "bdr") as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: CGFloat(0)))
+                      .background(specFill(specGet(theme, "bdr")), in: RoundedRectangle(cornerRadius: CGFloat(0)))
                       .clipShape(RoundedRectangle(cornerRadius: CGFloat(0)))
                     }
 
@@ -642,7 +639,7 @@ struct AppView: View {
                   .padding(specBorderWidth((specEq(vm.themePreset, specGet(theme, "value")) ? specAdd("2px solid ", specGet(theme, "accent")) : specAdd("2px solid ", specGet(theme, "bdr")))))
                   .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
                   .frame(maxWidth: .infinity, alignment: .leading)
-                  .background(Color(hex: specGet(theme, "bg") as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
+                  .background(specFill(specGet(theme, "bg")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
                   .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
                   .specBorderAll((specEq(vm.themePreset, specGet(theme, "value")) ? specAdd("2px solid ", specGet(theme, "accent")) : specAdd("2px solid ", specGet(theme, "bdr"))), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
                     .contentShape(Rectangle())
@@ -653,6 +650,7 @@ struct AppView: View {
 
             }
             }
+            .specFormFieldScroll()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
             .frame(maxHeight: .infinity, alignment: .leading)
             .specFlexGrow(1)

@@ -110,6 +110,7 @@ struct MobileDemoView: View {
               }
             }
             }
+            .specFormFieldScroll()
 
           }
 
@@ -199,6 +200,7 @@ struct MobileDemoView: View {
           .onAppear { Task { @MainActor in await vm.showSnackbar() } }
         }
         }
+        .specFormFieldScroll()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
         .padding(.bottom, CGFloat(80))
         .frame(maxHeight: .infinity, alignment: .leading)

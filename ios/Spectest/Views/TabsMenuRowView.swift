@@ -62,7 +62,7 @@ struct TabsMenuRowView: View {
           .padding(.leading, CGFloat(6))
           .padding(.trailing, CGFloat(6))
           .specFrameHeight(CGFloat(18), alignment: .center)
-          .background(Color(hex: vm.countBg as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: CGFloat(9)))
+          .background(specFill(vm.countBg), in: RoundedRectangle(cornerRadius: CGFloat(9)))
           .clipShape(RoundedRectangle(cornerRadius: CGFloat(9)))
           }
         }

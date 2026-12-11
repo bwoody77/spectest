@@ -17,6 +17,7 @@ final class TreeDemoViewModel {
   var categoriesLoading: Bool { categoriesSource.loading }
   var categoriesError: String? { categoriesSource.error }
   var categoriesErrorBody: Any? { categoriesSource.errorBody }
+  var categoriesErrorStatus: Any? { categoriesSource.errorStatus }
   func selectNode(_ node: Any) {
     selectedNode = node
   }
@@ -50,7 +51,7 @@ struct TreeDemoView: View {
       .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-section-accent")))
       .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       .frame(maxWidth: .infinity, alignment: .center)
-      .background(ThemeManager.shared.color("gradient-header-accent"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
+      .background(specFill(ThemeManager.shared.rawToken("gradient-header-accent")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-section-accent"), left: nil, radius: specPx(ThemeManager.shared.rawToken("radius-md")))
       if (vm.categoriesLoading) as? Bool ?? false {
@@ -214,6 +215,7 @@ struct TreeDemoView: View {
           })
         }
         }
+        .specFormFieldScroll()
         .padding(.trailing, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
         .background(ThemeManager.shared.color("surface-raised"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))

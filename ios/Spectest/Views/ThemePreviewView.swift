@@ -263,11 +263,11 @@ struct ThemePreviewView: View {
               Text(specString(specAdd("Mode: ", vm.treeExpandMode)))
                 .lineLimit(1)
                 .fixedSize(horizontal: true, vertical: false)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(specString("outline") == "primary" ? AnyShapeStyle(.white) : AnyShapeStyle(ThemeManager.shared.color("interactive")))
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(ThemeManager.shared.color("interactive"))
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
-                .background(specString("outline") == "primary" ? AnyShapeStyle(ThemeManager.shared.color("interactive")) : AnyShapeStyle(Color(.tertiarySystemFill)), in: RoundedRectangle(cornerRadius: 8))
+                .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("interactive").opacity(0.35), lineWidth: 1))
             }
             if specNeq(vm.treeSelectedName, "") {
             HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
@@ -565,51 +565,56 @@ struct ThemePreviewView: View {
                   Text(specString("0 (off)"))
                     .lineLimit(1)
                     .fixedSize(horizontal: true, vertical: false)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 8)
-                    .background(ThemeManager.shared.color("interactive"), in: RoundedRectangle(cornerRadius: 8))
+                    .font((specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "primary" || specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "destructive") ? Font.subheadline.weight(.semibold) : Font.subheadline.weight(.medium))
+                    .foregroundStyle(((specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "primary" || specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "destructive") ? Color.white : ThemeManager.shared.color(specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "destructive-outline" ? "destructive" : "interactive")))
+                    .padding(.horizontal, specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "link" ? 0 : 16)
+                    .padding(.vertical, specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "link" ? 0 : 8)
+                    .background(specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "primary" ? ThemeManager.shared.color("interactive") : specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "destructive" ? ThemeManager.shared.color("destructive") : (specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "ghost" || specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "link" || specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "destructive-outline" || specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "outline") ? Color.clear : Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                    .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "destructive-outline" ? ThemeManager.shared.color("destructive") : specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "outline" ? ThemeManager.shared.color("interactive").opacity(0.35) : Color.clear, lineWidth: 1))
                 }
                 Button(action: { specClick { Task { @MainActor in await vm.setBreadcrumbMax(2) } } }) {
                   Text(specString("2"))
                     .lineLimit(1)
                     .fixedSize(horizontal: true, vertical: false)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 8)
-                    .background(ThemeManager.shared.color("interactive"), in: RoundedRectangle(cornerRadius: 8))
+                    .font((specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "primary" || specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "destructive") ? Font.subheadline.weight(.semibold) : Font.subheadline.weight(.medium))
+                    .foregroundStyle(((specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "primary" || specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "destructive") ? Color.white : ThemeManager.shared.color(specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "destructive-outline" ? "destructive" : "interactive")))
+                    .padding(.horizontal, specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "link" ? 0 : 16)
+                    .padding(.vertical, specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "link" ? 0 : 8)
+                    .background(specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "primary" ? ThemeManager.shared.color("interactive") : specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "destructive" ? ThemeManager.shared.color("destructive") : (specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "ghost" || specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "link" || specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "destructive-outline" || specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "outline") ? Color.clear : Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                    .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "destructive-outline" ? ThemeManager.shared.color("destructive") : specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "outline" ? ThemeManager.shared.color("interactive").opacity(0.35) : Color.clear, lineWidth: 1))
                 }
                 Button(action: { specClick { Task { @MainActor in await vm.setBreadcrumbMax(3) } } }) {
                   Text(specString("3"))
                     .lineLimit(1)
                     .fixedSize(horizontal: true, vertical: false)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 8)
-                    .background(ThemeManager.shared.color("interactive"), in: RoundedRectangle(cornerRadius: 8))
+                    .font((specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "primary" || specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "destructive") ? Font.subheadline.weight(.semibold) : Font.subheadline.weight(.medium))
+                    .foregroundStyle(((specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "primary" || specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "destructive") ? Color.white : ThemeManager.shared.color(specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "destructive-outline" ? "destructive" : "interactive")))
+                    .padding(.horizontal, specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "link" ? 0 : 16)
+                    .padding(.vertical, specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "link" ? 0 : 8)
+                    .background(specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "primary" ? ThemeManager.shared.color("interactive") : specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "destructive" ? ThemeManager.shared.color("destructive") : (specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "ghost" || specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "link" || specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "destructive-outline" || specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "outline") ? Color.clear : Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                    .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "destructive-outline" ? ThemeManager.shared.color("destructive") : specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "outline" ? ThemeManager.shared.color("interactive").opacity(0.35) : Color.clear, lineWidth: 1))
                 }
                 Button(action: { specClick { Task { @MainActor in await vm.setBreadcrumbMax(4) } } }) {
                   Text(specString("4"))
                     .lineLimit(1)
                     .fixedSize(horizontal: true, vertical: false)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 8)
-                    .background(ThemeManager.shared.color("interactive"), in: RoundedRectangle(cornerRadius: 8))
+                    .font((specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "primary" || specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "destructive") ? Font.subheadline.weight(.semibold) : Font.subheadline.weight(.medium))
+                    .foregroundStyle(((specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "primary" || specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "destructive") ? Color.white : ThemeManager.shared.color(specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "destructive-outline" ? "destructive" : "interactive")))
+                    .padding(.horizontal, specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "link" ? 0 : 16)
+                    .padding(.vertical, specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "link" ? 0 : 8)
+                    .background(specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "primary" ? ThemeManager.shared.color("interactive") : specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "destructive" ? ThemeManager.shared.color("destructive") : (specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "ghost" || specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "link" || specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "destructive-outline" || specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "outline") ? Color.clear : Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                    .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "destructive-outline" ? ThemeManager.shared.color("destructive") : specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "outline" ? ThemeManager.shared.color("interactive").opacity(0.35) : Color.clear, lineWidth: 1))
                 }
                 Button(action: { specClick { Task { @MainActor in await vm.setBreadcrumbMax(5) } } }) {
                   Text(specString("5"))
                     .lineLimit(1)
                     .fixedSize(horizontal: true, vertical: false)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 8)
-                    .background(ThemeManager.shared.color("interactive"), in: RoundedRectangle(cornerRadius: 8))
+                    .font((specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "primary" || specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "destructive") ? Font.subheadline.weight(.semibold) : Font.subheadline.weight(.medium))
+                    .foregroundStyle(((specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "primary" || specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "destructive") ? Color.white : ThemeManager.shared.color(specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "destructive-outline" ? "destructive" : "interactive")))
+                    .padding(.horizontal, specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "link" ? 0 : 16)
+                    .padding(.vertical, specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "link" ? 0 : 8)
+                    .background(specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "primary" ? ThemeManager.shared.color("interactive") : specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "destructive" ? ThemeManager.shared.color("destructive") : (specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "ghost" || specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "link" || specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "destructive-outline" || specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "outline") ? Color.clear : Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                    .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "destructive-outline" ? ThemeManager.shared.color("destructive") : specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "outline" ? ThemeManager.shared.color("interactive").opacity(0.35) : Color.clear, lineWidth: 1))
                 }
               }
 
@@ -1162,7 +1167,7 @@ struct ThemePreviewView: View {
                 }
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
                 .frame(maxWidth: .infinity, alignment: .center)
-                .background(ThemeManager.shared.color("gradient-stat-primary"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
+                .background(specFill(ThemeManager.shared.rawToken("gradient-stat-primary")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
                 .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
                 .hoverEffect(.highlight)
                 VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
@@ -1187,7 +1192,7 @@ struct ThemePreviewView: View {
                 }
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
                 .frame(maxWidth: .infinity, alignment: .center)
-                .background(ThemeManager.shared.color("gradient-stat-success"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
+                .background(specFill(ThemeManager.shared.rawToken("gradient-stat-success")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
                 .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
                 .hoverEffect(.highlight)
                 VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
@@ -1212,7 +1217,7 @@ struct ThemePreviewView: View {
                 }
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
                 .frame(maxWidth: .infinity, alignment: .center)
-                .background(ThemeManager.shared.color("gradient-stat-warning"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
+                .background(specFill(ThemeManager.shared.rawToken("gradient-stat-warning")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
                 .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
                 .hoverEffect(.highlight)
               }
@@ -1393,7 +1398,7 @@ struct ThemePreviewView: View {
 
                 }
                 .accessibilityElement(children: .contain)
-                .specAccessibilityLabel("Navigation")
+                .specAccessibilityLabel(specSheetName(ariaLabel: nil, title: specString("Navigation")))
                 .presentationDetents([.medium, .large])
               }
             }

@@ -30,7 +30,7 @@ struct WizardDoneView: View {
           .foregroundStyle(ThemeManager.shared.color("success-mid"))
       }
       .padding(specPx(ThemeManager.shared.rawToken("spacing-6")))
-      .background(ThemeManager.shared.color("gradient-stat-success-subtle"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
+      .background(specFill(ThemeManager.shared.rawToken("gradient-stat-success-subtle")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
       .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
       .specBoxShadow(ThemeManager.shared.rawToken("elevation-raised"), radius: specPx(ThemeManager.shared.rawToken("radius-lg")))
       HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {

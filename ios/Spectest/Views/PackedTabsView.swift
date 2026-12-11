@@ -77,7 +77,7 @@ struct PackedTabsView: View {
       .padding(.trailing, specBorderWidth(vm.stripBorder))
       .specPadding(vm.stripPad)
       .frame(maxWidth: specMountFills ? .infinity : nil, alignment: .center)
-      .background(Color(hex: vm.stripBg as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: specPx(vm.stripRadius)))
+      .background(specFill(vm.stripBg), in: RoundedRectangle(cornerRadius: specPx(vm.stripRadius)))
       .specBorderSides(vm.stripBorder, top: nil, right: nil, bottom: vm.stripBorderBot, left: nil, radius: specPx(vm.stripRadius))
       .focusable()
       .onKeyPress(.rightArrow) { Task { @MainActor in await vm.moveFocus(1) }; return .handled }

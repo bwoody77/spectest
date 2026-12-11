@@ -875,9 +875,9 @@ func specFontWeight(_ value: Any?) -> Font.Weight {
 
 // MARK: - Badge & Alert helpers
 
+// "success" draws as neutral (spec#440, Vector rule 74: a fine state is gray).
 func specBadgeForeground(_ variant: String) -> Color {
     switch variant {
-    case "success": return .green
     case "warning": return .orange
     case "error": return .red
     case "info": return .blue
@@ -887,7 +887,6 @@ func specBadgeForeground(_ variant: String) -> Color {
 
 func specBadgeBackground(_ variant: String) -> Color {
     switch variant {
-    case "success": return .green.opacity(0.12)
     case "warning": return .orange.opacity(0.12)
     case "error": return .red.opacity(0.12)
     case "info": return .blue.opacity(0.12)
@@ -1515,6 +1514,8 @@ struct SpecTextField: View {
             // debounce, are written: a sheet swiped away a beat after typing
             // keeps what was typed (Vector #2755).
             .onDisappear { if pending != nil { flush() }; SpecFocusedField.blurred(focusId) }
+            // The box around it (`data-field:`) focuses it for focusFormField (spec#427).
+            .specFormFieldControl { focused = true }
     }
 
     private func deferWrite(_ v: String) {
@@ -3365,6 +3366,8 @@ struct SpecTextEditor: View {
                 }
             }
             .onDisappear { if pending != nil { flush() }; SpecFocusedField.blurred(focusId) }
+            // The box around it (`data-field:`) focuses it for focusFormField (spec#427).
+            .specFormFieldControl { focused = true }
             .onChange(of: autofocus) { f in if f && !locked { focused = true } }
     }
 
@@ -4345,13 +4348,25 @@ func specWidthBound(_ val: Any?, base: CGFloat?, isMax: Bool) -> CGFloat? {
 /// Offers its one subview the proposal clamped to [minW, maxW] and is the
 /// subview's own width, clamped the same way (at least the offer with
 /// `fill`), with the subview placed at `alignment`'s horizontal edge.
+/// With `fixedW` (a px `width:` beside a percent or bound bound, spec#390)
+/// it is that width clamped, max first and then min, as the web's box is,
+/// whatever it is offered, and offers the subview the same.
 struct SpecWidthBoundsLayout: Layout {
     let minW: CGFloat?
     let maxW: CGFloat?
     let fill: Bool
     let alignment: HorizontalAlignment
+    var fixedW: CGFloat? = nil
+
+    private func clamped(_ v: CGFloat) -> CGFloat {
+        var o = v
+        if let m = maxW { o = min(o, m) }
+        if let m = minW { o = max(o, m) }
+        return o
+    }
 
     private func offer(_ w: CGFloat?) -> CGFloat? {
+        if let f = fixedW { return clamped(f) }
         // An ideal-size pass (nil) is the words' own width, capped.
         guard var o = w else { return maxW }
         if let m = maxW { o = min(o, m) }
@@ -4360,6 +4375,7 @@ struct SpecWidthBoundsLayout: Layout {
     }
 
     private func width(_ child: CGFloat, _ o: CGFloat?) -> CGFloat {
+        if let f = fixedW { return clamped(f) }
         var w = child
         if fill, let o, o.isFinite { w = max(w, o) }
         if let m = maxW { w = min(w, m) }
@@ -4388,6 +4404,7 @@ struct SpecWidthBoundsLayout: Layout {
 }
 
 struct SpecWidthBoundsModifier: ViewModifier {
+    let widthV: Any?
     let minV: Any?
     let maxV: Any?
     let fill: Bool
@@ -4397,17 +4414,21 @@ struct SpecWidthBoundsModifier: ViewModifier {
     func body(content: Content) -> some View {
         SpecWidthBoundsLayout(
             minW: specWidthBound(minV, base: base.width, isMax: false),
-            maxW: specWidthBound(maxV, base: base.width, isMax: true),
+            // A max of "100%" caps a fixed width (the parent does not), so
+            // it counts only where there is one.
+            maxW: specWidthBound(maxV, base: base.width, isMax: widthV == nil),
             fill: fill,
-            alignment: alignment.horizontal
+            alignment: alignment.horizontal,
+            fixedW: specWidthBound(widthV, base: base.width, isMax: false)
         ) { content }
     }
 }
 
 extension View {
-    /// A text's `min-width:` / `max-width:`, static ("52px", "45%") or bound.
-    func specWidthBounds(min: Any? = nil, max: Any? = nil, fill: Bool = false, alignment: Alignment = .leading) -> some View {
-        modifier(SpecWidthBoundsModifier(minV: min, maxV: max, fill: fill, alignment: alignment))
+    /// A text's `min-width:` / `max-width:`, static ("52px", "45%") or bound,
+    /// and the px `width:` they clamp when one is not a literal px (spec#390).
+    func specWidthBounds(width: Any? = nil, min: Any? = nil, max: Any? = nil, fill: Bool = false, alignment: Alignment = .leading) -> some View {
+        modifier(SpecWidthBoundsModifier(widthV: width, minV: min, maxV: max, fill: fill, alignment: alignment))
     }
 }
 // END specWidthBounds
@@ -4785,16 +4806,15 @@ func specUniqueId(_ prefix: String) -> String {
     return "\(prefix)-\(specUniqueIdSeq)"
 }
 
-// Today as "YYYY-MM-DD" in UTC — matching JS's
-// `new Date().toISOString().slice(0,10)`, which is UTC and not the device's
-// calendar. A local-calendar answer here would be a nicer default and a
-// cross-target divergence, and the fns that want a tenant's calendar already
-// take an offset and do the arithmetic themselves.
+// Today as "YYYY-MM-DD" on the device's local calendar, as the web's today()
+// builds it from getFullYear / getMonth / getDate (spec#163: the UTC date it
+// used to be is already tomorrow on a US evening). The fns that want a
+// tenant's calendar take an offset and do the arithmetic themselves.
 func specToday() -> String {
     let f = DateFormatter()
     f.calendar = Calendar(identifier: .gregorian)
     f.locale = Locale(identifier: "en_US_POSIX")
-    f.timeZone = TimeZone(secondsFromGMT: 0)
+    f.timeZone = TimeZone.current
     f.dateFormat = "yyyy-MM-dd"
     return f.string(from: Date())
 }
@@ -7114,6 +7134,14 @@ private struct SpecEditableGridCell: View {
 }
 #endif
 
+/// The forms package's `@extern { focusFormField, pulseFormField }` from
+/// "@spec/components/forms-focus.js" on iOS (spec#427): the emitter lowers a
+/// call to either to these (SWIFT_RUNTIME_EXTERNS in ir-to-swift-ui.ts), and
+/// SpecFormFields (runtime-swift FormFieldFocus.swift) finds the `data-field`
+/// box by name, as forms-focus.js does on the web and FormFieldFocus.kt on Android.
+@MainActor func specFocusFormField(_ name: Any?) { SpecFormFields.shared.focus(specString(name)) }
+@MainActor func specPulseFormField(_ name: Any?) { SpecFormFields.shared.pulse(specString(name)) }
+
 struct FormErrorSummaryView: View {
     var firstField: Any? = nil
     var items: Any? = nil
@@ -7128,6 +7156,18 @@ struct FormErrorSummaryView: View {
                 ForEach(Array(specArr(items).enumerated()), id: \.offset) { _, item in
                     let text = specString(specGet(item, "message") ?? specGet(item, "label") ?? item)
                     Text("• " + text).font(.footnote)
+                }
+                // The jump link (spec#427): to the first failing field, as the
+                // registry body's `on click: focusFormField(firstField)`. Hidden
+                // with no field to go to, as there.
+                if !specString(firstField).isEmpty {
+                    Button(action: { specFocusFormField(firstField) }) {
+                        Text(specString(jumpLabel ?? "Go to first problem"))
+                            .font(.subheadline.weight(.semibold))
+                            .underline()
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, 2)
                 }
             }
             .foregroundStyle(.red)
@@ -7248,7 +7288,14 @@ struct SpinnerView: View {
 /// in a ScrollView that would hand it no height to fill.
 /// The ScrollView sits in a plain VStack, never as the sheet's root view: a
 /// root ScrollView makes no room for the keyboard (Vector #838).
+///
+/// NAMED BY `ariaLabel` (rule 59, spec#395), as the web sheet is: the label
+/// sits on the sheet's content, through runtime-swift's specSheetName, with no
+/// generic fallback. The web BottomSheet always took `ariaLabel`, and this view
+/// did not declare it, so a call that passed one emitted an argument it had no
+/// parameter for.
 struct BottomSheetView: View {
+    var ariaLabel: Any? = nil
     var fitContent: Any? = nil
     var initialSnap: Any? = nil
     var maxWidth: Any? = nil
@@ -7278,11 +7325,14 @@ struct BottomSheetView: View {
                                 }
                         }
                         .scrollBounceBehavior(.basedOnSize)
+                        .specFormFieldScroll()
                     }
                 } else {
                     specChildren
                 }
             }
+            .accessibilityElement(children: .contain)
+            .specAccessibilityLabel(specSheetName(ariaLabel: specString(_unwrapOptional(ariaLabel) ?? "")))
             .presentationDetents(detents)
             .presentationDragIndicator(specTruthy(showHandle ?? true) ? .visible : .hidden)
         }

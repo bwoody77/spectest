@@ -90,7 +90,7 @@ struct TabsItemView: View {
           .padding(.leading, CGFloat(6))
           .padding(.trailing, CGFloat(6))
           .specFrameHeight(CGFloat(18), alignment: .center)
-          .background(Color(hex: vm.countBg as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: CGFloat(9)))
+          .background(specFill(vm.countBg), in: RoundedRectangle(cornerRadius: CGFloat(9)))
           .clipShape(RoundedRectangle(cornerRadius: CGFloat(9)))
           }
         }
@@ -105,7 +105,7 @@ struct TabsItemView: View {
         .padding(.top, specPx(vm.padY))
         .padding(.bottom, specPx(vm.padY))
         .specFrameWidth(vm.itemWidth, alignment: .center)
-        .background(Color(hex: vm.itemBg as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: specPx(vm.itemRadius)))
+        .background(specFill(vm.itemBg), in: RoundedRectangle(cornerRadius: specPx(vm.itemRadius)))
         .specBorderSides(vm.itemBorder, top: nil, right: vm.itemBorderRight, bottom: vm.itemBorderBot, left: nil, radius: specPx(vm.itemRadius))
         .specBoxShadow(vm.itemShadow, radius: specPx(vm.itemRadius))
         .accessibilityAddTraits(specAriaChecked(vm.active) ? .isSelected : [])

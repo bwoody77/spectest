@@ -30,7 +30,7 @@ struct UserAvatarView: View {
       }
       .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
       .frame(maxWidth: specMountFills ? .infinity : nil, alignment: .center)
-      .background(Color(hex: vm.bgColor as? String ?? "transparent"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-full"))))
+      .background(specFill(vm.bgColor), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-full"))))
       .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-full"))))
       .specBoxShadow(ThemeManager.shared.rawToken("elevation-raised"), radius: specPx(ThemeManager.shared.rawToken("radius-full")))
       .hoverEffect(.highlight)

@@ -122,6 +122,7 @@ struct SidebarView: View {
           }
         }
         }
+        .specFormFieldScroll()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
         .frame(maxHeight: .infinity, alignment: .leading)
         .specFlexGrow(1)

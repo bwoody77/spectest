@@ -16,6 +16,7 @@ final class TaskTableViewModel {
   var tasksLoading: Bool { tasksSource.loading }
   var tasksError: String? { tasksSource.error }
   var tasksErrorBody: Any? { tasksSource.errorBody }
+  var tasksErrorStatus: Any? { tasksSource.errorStatus }
   func setFilter(_ f: Any) {
     filter = f
   }

@@ -58,7 +58,7 @@ struct StatsBarView: View {
       }
       .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
       .frame(maxWidth: .infinity, alignment: .leading)
-      .background(ThemeManager.shared.color("gradient-stat-primary-subtle"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
+      .background(specFill(ThemeManager.shared.rawToken("gradient-stat-primary-subtle")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .hoverEffect(.highlight)
       VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
@@ -94,7 +94,7 @@ struct StatsBarView: View {
       }
       .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
       .frame(maxWidth: .infinity, alignment: .leading)
-      .background(ThemeManager.shared.color("gradient-stat-success-subtle"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
+      .background(specFill(ThemeManager.shared.rawToken("gradient-stat-success-subtle")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .hoverEffect(.highlight)
       VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
@@ -130,7 +130,7 @@ struct StatsBarView: View {
       }
       .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
       .frame(maxWidth: .infinity, alignment: .leading)
-      .background(ThemeManager.shared.color("gradient-stat-warning-subtle"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
+      .background(specFill(ThemeManager.shared.rawToken("gradient-stat-warning-subtle")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .hoverEffect(.highlight)
       VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
@@ -166,7 +166,7 @@ struct StatsBarView: View {
       }
       .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
       .frame(maxWidth: .infinity, alignment: .leading)
-      .background(ThemeManager.shared.color("gradient-stat-neutral-subtle"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
+      .background(specFill(ThemeManager.shared.rawToken("gradient-stat-neutral-subtle")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .hoverEffect(.highlight)
     }

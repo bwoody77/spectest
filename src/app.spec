@@ -272,7 +272,6 @@ surface App {
       sidebarCollapsed = !sidebarCollapsed
       mobileNavOpen = !mobileNavOpen
     }
-    closeMobileNav() { mobileNavOpen = false }
     openCommandPalette() { commandPaletteOpen = true }
     closeCommandPalette() { commandPaletteOpen = false }
     navigateTo(v) {
@@ -584,7 +583,6 @@ surface App {
         mobileNavOpen = false
       }
       on collapse(c): { sidebarCollapsed = c }
-      on mobileClose: closeMobileNav()
     }
 
     // Main content area

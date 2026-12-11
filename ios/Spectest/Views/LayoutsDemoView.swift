@@ -70,6 +70,7 @@ struct LayoutsDemoView: View {
         }
       }
       }
+      .specFormFieldScroll()
 
       VStack(alignment: .leading, spacing: 0) {
         if (vm.showAuth) as? Bool ?? false {
@@ -196,6 +197,7 @@ struct LayoutsDemoView: View {
           Spacer(minLength: 0)
         }
         }
+        .specFormFieldScroll()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         .frame(maxWidth: .infinity, alignment: .center)
         .frame(maxHeight: .infinity, alignment: .center)
@@ -294,6 +296,7 @@ struct LayoutsDemoView: View {
               .hoverEffect(.highlight)
             }
             }
+            .specFormFieldScroll()
             .padding(.trailing, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
             .frame(width: CGFloat(200), alignment: .leading)
@@ -332,6 +335,7 @@ struct LayoutsDemoView: View {
 
             }
             }
+            .specFormFieldScroll()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(ThemeManager.shared.color("surface"))
@@ -508,6 +512,7 @@ struct LayoutsDemoView: View {
           .specFullBasis()
         }
         }
+        .specFormFieldScroll()
         .frame(maxHeight: .infinity, alignment: .top)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(ThemeManager.shared.color("background"))
@@ -684,6 +689,7 @@ struct LayoutsDemoView: View {
           .specFlexGrow(1)
         }
         }
+        .specFormFieldScroll()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         .frame(maxHeight: .infinity, alignment: .top)
     })
@@ -715,6 +721,7 @@ struct LayoutsDemoView: View {
             }
           }
           }
+          .specFormFieldScroll()
           .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
           .frame(width: CGFloat(240), alignment: .leading)
           .frame(maxHeight: .infinity, alignment: .top)
@@ -758,6 +765,7 @@ struct LayoutsDemoView: View {
             .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
           }
           }
+          .specFormFieldScroll()
           .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           .frame(maxHeight: .infinity, alignment: .top)
           .frame(maxWidth: .infinity, alignment: .leading)

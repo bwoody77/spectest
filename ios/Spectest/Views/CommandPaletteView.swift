@@ -172,6 +172,7 @@ struct CommandPaletteView: View {
                 }
               }
               }
+              .specFormFieldScroll()
               }
 
             }
@@ -186,6 +187,7 @@ struct CommandPaletteView: View {
           }
           .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .specFormFieldScroll()
         .background(ThemeManager.shared.color("background").ignoresSafeArea())
       }
     }
