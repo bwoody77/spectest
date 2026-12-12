@@ -539,7 +539,7 @@ struct AppView: View {
             .specFullBasis(specString(vm.fullWidth) == "100%")
           }
           .specPercentHost()
-          .frame(maxHeight: .infinity, alignment: .leading)
+          .frame(maxHeight: .infinity, alignment: .topLeading)
           .clipped()
           .specFlexGrow(1)
           CommandPaletteView(commands: vm.navItems, open: vm.commandPaletteOpen, placeholder: "Search views, actions...", onDispatch: { specEvent, specPayload in
@@ -555,7 +555,7 @@ struct AppView: View {
             }
           })
         }
-        .frame(maxHeight: .infinity, alignment: .leading)
+        .frame(maxHeight: .infinity, alignment: .topLeading)
         .background(ThemeManager.shared.color("surface"))
         .clipped()
         .specFlexGrow(1)
@@ -656,7 +656,7 @@ struct AppView: View {
             }
             .specFormFieldScroll()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
-            .frame(maxHeight: .infinity, alignment: .leading)
+            .frame(maxHeight: .infinity, alignment: .topLeading)
             .specFlexGrow(1)
           }
           .padding(.leading, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -703,7 +703,7 @@ struct AppView: View {
             VStack(alignment: .leading, spacing: 0) {
               ThemeBuilderView()
             }
-            .frame(maxHeight: .infinity, alignment: .leading)
+            .frame(maxHeight: .infinity, alignment: .topLeading)
             .clipped()
             .specFlexGrow(1)
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {

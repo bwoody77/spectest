@@ -351,7 +351,7 @@ struct LayoutsDemoView: View {
             .background(ThemeManager.shared.color("surface"))
             .specFlexGrow(1)
           }
-          .frame(maxHeight: .infinity, alignment: .leading)
+          .frame(maxHeight: .infinity, alignment: .topLeading)
           .clipped()
           .specFlexGrow(1)
         }
@@ -702,7 +702,7 @@ struct LayoutsDemoView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .specFlexGrow(1)
           }
-          .frame(maxHeight: .infinity, alignment: .leading)
+          .frame(maxHeight: .infinity, alignment: .topLeading)
           .specFlexGrow(1)
         }
         }

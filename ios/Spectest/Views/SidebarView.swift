@@ -135,7 +135,7 @@ struct SidebarView: View {
         }
         .specFormFieldScroll()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
-        .frame(maxHeight: .infinity, alignment: .leading)
+        .frame(maxHeight: .infinity, alignment: .topLeading)
         .specFlexGrow(1)
       }
       .padding(.trailing, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))

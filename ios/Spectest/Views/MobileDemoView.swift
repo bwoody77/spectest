@@ -203,7 +203,7 @@ struct MobileDemoView: View {
         .specFormFieldScroll()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
         .padding(.bottom, CGFloat(80))
-        .frame(maxHeight: .infinity, alignment: .leading)
+        .frame(maxHeight: .infinity, alignment: .topLeading)
         .specFlexGrow(1)
         BottomTabBarView(activeTab: vm.activeTab, tabs: [["id": "home" as Any, "label": "Home" as Any, "icon": "home" as Any] as [String: Any], ["id": "search" as Any, "label": "Search" as Any, "icon": "search" as Any] as [String: Any], ["id": "settings" as Any, "label": "Settings" as Any, "icon": "settings" as Any] as [String: Any], ["id": "user" as Any, "label": "Profile" as Any, "icon": "user" as Any] as [String: Any]] as [Any], onDispatch: { specEvent, specPayload in
           _ = specPayload

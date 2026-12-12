@@ -146,7 +146,7 @@ struct ThemeBuilderView: View {
       }
       .specFormFieldScroll()
       .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
-      .frame(maxHeight: .infinity, alignment: .leading)
+      .frame(maxHeight: .infinity, alignment: .topLeading)
       .specFlexGrow(1)
     }
     .foregroundStyle(ThemeManager.shared.color("text-primary"))

@@ -189,7 +189,7 @@ default: return "2px solid transparent"
               }
               .frame(width: CGFloat(2), alignment: .leading)
               .frame(minHeight: CGFloat(24), alignment: .top)
-              .frame(maxHeight: .infinity, alignment: .leading)
+              .frame(maxHeight: .infinity, alignment: .topLeading)
               .background(((_stepDone(step, i, vm.activeStep)) as? Bool ?? false ? Color(hex: "#22c55e") : ThemeManager.shared.color("border")))
               .specFlexGrow(1)
               }
