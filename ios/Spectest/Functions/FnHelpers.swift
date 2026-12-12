@@ -1162,6 +1162,8 @@ struct SpecSnackbar: View {
     var dismissible: Bool = true
     /// On a screen wider than the bar's 560 pt: in its middle, else at its leading side.
     var centered: Bool = false
+    /// Points to leave free under the bar's usual place: an app's own tab bar.
+    var above: Any? = 0
     let duration: Any?
     let onAction: @MainActor () -> Void
     let onClose: @MainActor () -> Void
@@ -1176,6 +1178,7 @@ struct SpecSnackbar: View {
             .onChange(of: actionLabel) { _, _ in publish() }
             .onChange(of: dismissible) { _, _ in publish() }
             .onChange(of: centered) { _, _ in publish() }
+            .onChange(of: lift) { _, _ in publish() }
             .onDisappear { SpecSnackbarPresenter.hide(token) }
             .specAutoDismiss(after: duration) { close() }
         #else
@@ -1204,8 +1207,9 @@ struct SpecSnackbar: View {
     #if canImport(UIKit)
     private func publish() {
         if closed { return }
-        SpecSnackbarPresenter.show(token, bar, centered: centered)
+        SpecSnackbarPresenter.show(token, bar, centered: centered, lift: lift)
     }
+    private var lift: CGFloat { CGFloat(specDouble(above)) }
     #endif
 }
 
@@ -1218,7 +1222,7 @@ enum SpecSnackbarPresenter {
     private static var host: UIHostingController<SpecSnackbarBar>?
     private static var owner: UUID?
 
-    static func show(_ id: UUID, _ bar: SpecSnackbarBar, centered: Bool) {
+    static func show(_ id: UUID, _ bar: SpecSnackbarBar, centered: Bool, lift: CGFloat) {
         guard let scene = UIApplication.shared.connectedScenes
             .compactMap({ $0 as? UIWindowScene })
             .first(where: { $0.activationState == .foregroundActive })
@@ -1240,7 +1244,7 @@ enum SpecSnackbarPresenter {
             host = h
             w.rootViewController = h
         }
-        place(w, in: scene, centered: centered)
+        place(w, in: scene, centered: centered, lift: lift)
         w.isHidden = false
         if fresh {
             let reduce = UIAccessibility.isReduceMotionEnabled
@@ -1261,7 +1265,7 @@ enum SpecSnackbarPresenter {
 
     /// 16 pt in from each side and 16 pt above whatever the bottom edge
     /// holds: a visible tab bar's top, else the safe area's bottom.
-    private static func place(_ w: UIWindow, in scene: UIWindowScene, centered: Bool) {
+    private static func place(_ w: UIWindow, in scene: UIWindowScene, centered: Bool, lift: CGFloat) {
         guard let h = host else { return }
         let appWindow = scene.windows.first(where: { $0.isKeyWindow && $0 !== w })
             ?? scene.windows.first(where: { $0 !== w && !$0.isHidden && $0.windowLevel == .normal })
@@ -1273,7 +1277,7 @@ enum SpecSnackbarPresenter {
         let width = min(screen.width - 32, 560)
         let size = h.sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude))
         let height = max(ceil(size.height), 44)
-        w.frame = CGRect(x: centered ? screen.midX - width / 2 : screen.minX + 16, y: floor - 16 - height, width: width, height: height)
+        w.frame = CGRect(x: centered ? screen.midX - width / 2 : screen.minX + 16, y: floor - 16 - lift - height, width: width, height: height)
     }
 
     private static func visibleTabBar(in v: UIView) -> UITabBar? {
