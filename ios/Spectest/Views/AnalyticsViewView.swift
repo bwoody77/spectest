@@ -50,9 +50,10 @@ struct AnalyticsViewView: View {
         Image(systemName: specIconName(specString("bar-chart")))
           .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-md"))))
           .foregroundStyle(ThemeManager.shared.color("interactive"))
+          .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-md")))
         Text(verbatim: specString("Analytics"))
           .font(.largeTitle)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
       }
 
       if (vm.statsLoading) as? Bool ?? false {
@@ -83,6 +84,7 @@ struct AnalyticsViewView: View {
           Image(systemName: specIconName(specString("list")))
             .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-xl"))))
             .foregroundStyle(ThemeManager.shared.color("interactive"))
+            .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-xl")))
           VStack(alignment: .center, spacing: 2) {
             Text(specString("Total Tasks")).font(.body).textCase(.uppercase).tracking(0.8).foregroundStyle(ThemeManager.shared.color("text-secondary")).lineLimit(1).minimumScaleFactor(0.7)
             Text(specString("\(specString(vm.total))")).font(.title3.weight(.bold)).foregroundStyle(ThemeManager.shared.color("text-primary")).lineLimit(1).minimumScaleFactor(0.6)
@@ -108,6 +110,7 @@ struct AnalyticsViewView: View {
           Image(systemName: specIconName(specString("check")))
             .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-xl"))))
             .foregroundStyle(ThemeManager.shared.color("success"))
+            .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-xl")))
           VStack(alignment: .center, spacing: 2) {
             Text(specString("Completed")).font(.body).textCase(.uppercase).tracking(0.8).foregroundStyle(ThemeManager.shared.color("text-secondary")).lineLimit(1).minimumScaleFactor(0.7)
             Text(specString("\(specString(vm.done))")).font(.title3.weight(.bold)).foregroundStyle(ThemeManager.shared.color("text-primary")).lineLimit(1).minimumScaleFactor(0.6)
@@ -133,6 +136,7 @@ struct AnalyticsViewView: View {
           Image(systemName: specIconName(specString("loader")))
             .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-xl"))))
             .foregroundStyle(ThemeManager.shared.color("warning"))
+            .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-xl")))
           VStack(alignment: .center, spacing: 2) {
             Text(specString("In Progress")).font(.body).textCase(.uppercase).tracking(0.8).foregroundStyle(ThemeManager.shared.color("text-secondary")).lineLimit(1).minimumScaleFactor(0.7)
             Text(specString("\(specString(vm.inProgress))")).font(.title3.weight(.bold)).foregroundStyle(ThemeManager.shared.color("text-primary")).lineLimit(1).minimumScaleFactor(0.6)
@@ -158,6 +162,7 @@ struct AnalyticsViewView: View {
           Image(systemName: specIconName(specString("circle")))
             .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-xl"))))
             .foregroundStyle(ThemeManager.shared.color("text-muted"))
+            .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-xl")))
           VStack(alignment: .center, spacing: 2) {
             Text(specString("Todo")).font(.body).textCase(.uppercase).tracking(0.8).foregroundStyle(ThemeManager.shared.color("text-secondary")).lineLimit(1).minimumScaleFactor(0.7)
             Text(specString("\(specString(vm.todo))")).font(.title3.weight(.bold)).foregroundStyle(ThemeManager.shared.color("text-primary")).lineLimit(1).minimumScaleFactor(0.6)
@@ -186,13 +191,13 @@ struct AnalyticsViewView: View {
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
             Text(verbatim: specString("Status Breakdown"))
               .font(.title)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                   Text(verbatim: specString("Completed"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("success-text"))
                     .textCase(.uppercase)
                   Spacer(minLength: 0)
@@ -211,7 +216,7 @@ struct AnalyticsViewView: View {
                 HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                   Text(verbatim: specString("In Progress"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("warning-text"))
                     .textCase(.uppercase)
                   Spacer(minLength: 0)
@@ -230,7 +235,7 @@ struct AnalyticsViewView: View {
                 HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                   Text(verbatim: specString("Todo"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-strong"))
                     .textCase(.uppercase)
                   Spacer(minLength: 0)
@@ -255,13 +260,14 @@ struct AnalyticsViewView: View {
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
             Text(verbatim: specString("Priority Breakdown"))
               .font(.title)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
               HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
                 HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                   Image(systemName: specIconName(specString("alert-triangle")))
                     .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-sm"))))
                     .foregroundStyle(ThemeManager.shared.color("destructive"))
+                    .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-sm")))
                   Text(verbatim: specString("High Priority"))
                     .font(.body.weight(.medium))
                 }
@@ -287,6 +293,7 @@ struct AnalyticsViewView: View {
                   Image(systemName: specIconName(specString("info")))
                     .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-sm"))))
                     .foregroundStyle(ThemeManager.shared.color("warning"))
+                    .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-sm")))
                   Text(verbatim: specString("Medium Priority"))
                     .font(.body.weight(.medium))
                 }
@@ -312,6 +319,7 @@ struct AnalyticsViewView: View {
                   Image(systemName: specIconName(specString("check")))
                     .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-sm"))))
                     .foregroundStyle(ThemeManager.shared.color("success"))
+                    .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-sm")))
                   Text(verbatim: specString("Low Priority"))
                     .font(.body.weight(.medium))
                 }
@@ -344,12 +352,13 @@ struct AnalyticsViewView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
           Text(verbatim: specString("Workload Distribution"))
             .font(.title)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
           LazyVGrid(columns: [GridItem(.adaptive(minimum: 200))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
             VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Image(systemName: specIconName(specString("user")))
                 .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-lg"))))
                 .foregroundStyle(ThemeManager.shared.color("interactive"))
+                .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-lg")))
               VStack(alignment: .center, spacing: 2) {
                 Text(specString("Alice's tasks")).font(.body).textCase(.uppercase).tracking(0.8).foregroundStyle(ThemeManager.shared.color("text-secondary")).lineLimit(1).minimumScaleFactor(0.7)
                 Text(specString("\(specString(vm.aliceCount))")).font(.title3.weight(.bold)).foregroundStyle(ThemeManager.shared.color("text-primary")).lineLimit(1).minimumScaleFactor(0.6)
@@ -375,6 +384,7 @@ struct AnalyticsViewView: View {
               Image(systemName: specIconName(specString("user")))
                 .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-lg"))))
                 .foregroundStyle(ThemeManager.shared.color("success"))
+                .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-lg")))
               VStack(alignment: .center, spacing: 2) {
                 Text(specString("Bob's tasks")).font(.body).textCase(.uppercase).tracking(0.8).foregroundStyle(ThemeManager.shared.color("text-secondary")).lineLimit(1).minimumScaleFactor(0.7)
                 Text(specString("\(specString(vm.bobCount))")).font(.title3.weight(.bold)).foregroundStyle(ThemeManager.shared.color("text-primary")).lineLimit(1).minimumScaleFactor(0.6)
@@ -400,6 +410,7 @@ struct AnalyticsViewView: View {
               Image(systemName: specIconName(specString("user")))
                 .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-lg"))))
                 .foregroundStyle(ThemeManager.shared.color("warning"))
+                .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-lg")))
               VStack(alignment: .center, spacing: 2) {
                 Text(specString("Carol's tasks")).font(.body).textCase(.uppercase).tracking(0.8).foregroundStyle(ThemeManager.shared.color("text-secondary")).lineLimit(1).minimumScaleFactor(0.7)
                 Text(specString("\(specString(vm.carolCount))")).font(.title3.weight(.bold)).foregroundStyle(ThemeManager.shared.color("text-primary")).lineLimit(1).minimumScaleFactor(0.6)

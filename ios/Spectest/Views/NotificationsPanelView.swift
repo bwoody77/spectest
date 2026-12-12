@@ -41,9 +41,10 @@ struct NotificationsPanelView: View {
         Image(systemName: specIconName(specString("bell")))
           .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-md"))))
           .foregroundStyle(ThemeManager.shared.color("interactive"))
+          .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-md")))
         Text(verbatim: specString("Notifications"))
           .font(.largeTitle)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
         if (vm.hasUnread) as? Bool ?? false {
         VStack(alignment: .leading, spacing: 0) {
           if (vm.hasUnread) as? Bool ?? false {
@@ -81,7 +82,7 @@ struct NotificationsPanelView: View {
         HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
           Text(verbatim: specString("Filter:"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             .textCase(.uppercase)
           Picker("", selection: Binding(get: { specString(vm.severityFilter) }, set: { vm.severityFilter = $0 })) {
@@ -161,6 +162,7 @@ case specString("error"): return ThemeManager.shared.color("destructive")
 case specString("warning"): return ThemeManager.shared.color("warning")
 default: return ThemeManager.shared.color("interactive")
 } })())
+                .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-md")))
             }
           }
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
@@ -171,7 +173,7 @@ default: return ThemeManager.shared.color("interactive")
               SeverityBadgeView(severity: specGet(notif, "severity"))
               Text(verbatim: specString(specGet(notif, "createdAt")))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-mono-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-mono-sm-fontWeight")))
                 .monospacedDigit()
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }

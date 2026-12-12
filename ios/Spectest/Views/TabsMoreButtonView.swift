@@ -22,6 +22,14 @@ final class TabsMoreButtonViewModel {
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
+  @ObservationIgnored var _specPropKey = ""
+  @ObservationIgnored var _specPropSynced: String?
+  func _specTakeProps(_ k: String, _ write: @escaping @MainActor () -> Void) {
+    _specPropKey = k
+    guard let was = _specPropSynced else { _specPropSynced = k; return }
+    if was == k { return }
+    Task { @MainActor in if self._specPropKey == k, self._specPropSynced != k { self._specPropSynced = k; write() } }
+  }
 }
 
 struct TabsMoreButtonView: View {
@@ -38,18 +46,20 @@ struct TabsMoreButtonView: View {
   private var _specParamKey: String { specChangeKey(label) + "\u{1}" + specChangeKey(labelScale) + "\u{1}" + specChangeKey(name) + "\u{1}" + specChangeKey(open) + "\u{1}" + specChangeKey(size) + "\u{1}" + specChangeKey(variant) }
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
+    let _ = vm._specTakeProps(_specParamKey) { vm.label = label; vm.labelScale = labelScale; vm.name = name; vm.open = open; vm.size = size; vm.variant = variant }
     VStack(alignment: .leading, spacing: 0) {
       Button(action: { specClick { Task { @MainActor in await vm.dispatch("toggle") } } }) {
         HStack(alignment: .center, spacing: CGFloat(6)) {
           Text(verbatim: specString(vm.label))
             .font(.system(size: specPx(vm.labelFontSize)))
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-strong-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-strong-fontWeight")))
             .lineLimit(1)
             .fixedSize(horizontal: true, vertical: false)
             .foregroundStyle(Color(hex: vm.fg as? String ?? "transparent"))
           Image(systemName: specIconName(specString("chevron-down")))
             .font(.system(size: specPx(14)))
             .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
+            .frame(minHeight: specPx(14))
         }
         .padding(.bottom, specBorderWidth(vm.itemBorderBot))
         .padding(.top, specBorderWidth("1px solid transparent"))
@@ -77,6 +87,7 @@ struct TabsMoreButtonView: View {
       vm.open = open
       vm.size = size
       vm.variant = variant
+      vm._specPropSynced = _specParamKey
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

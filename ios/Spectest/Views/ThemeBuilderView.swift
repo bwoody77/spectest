@@ -99,7 +99,7 @@ struct ThemeBuilderView: View {
           VStack(alignment: .leading, spacing: 0) {
             Text(verbatim: specString(specGet(sec, "label")))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
               .foregroundStyle((specEq(vm.activeSection, specGet(sec, "id")) ? ThemeManager.shared.color("on-interactive") : ThemeManager.shared.color("text-secondary")))
           }
           .padding(.leading, specPx(ThemeManager.shared.rawToken("spacing-3")))
@@ -118,7 +118,7 @@ struct ThemeBuilderView: View {
       .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
       .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
       .frame(maxWidth: .infinity, alignment: .leading)
-      .specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0))
+      .background { Color.clear.specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0)) }
       ScrollView(.vertical, showsIndicators: true) {
       VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
         if specEq(vm.activeSection, "primary") {
@@ -161,11 +161,11 @@ struct ThemeBuilderView: View {
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
             Text(verbatim: specString("Primary / Accent Color"))
               .font(.body)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-md-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-md-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             Text(verbatim: specString("Generates the full interactive color family — buttons, links, focus rings, badges."))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
 
@@ -174,7 +174,7 @@ struct ThemeBuilderView: View {
               Spacer(minLength: 0)
               Text(verbatim: specString("Aa"))
                 .font(.title)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("on-interactive"))
               Spacer(minLength: 0)
             }
@@ -187,7 +187,7 @@ struct ThemeBuilderView: View {
             HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Text(verbatim: specString("Color"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               VStack(alignment: .leading, spacing: 0) {
                 SpecTextField("", text: Binding(get: { vm.primaryHex as? String ?? "" }, set: { newValue in vm.primaryHex = newValue; vm.applyPrimary() }))
@@ -198,7 +198,7 @@ struct ThemeBuilderView: View {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString(vm.primaryHex))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-mono-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-mono-sm-fontWeight")))
                   .monospacedDigit()
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
@@ -213,7 +213,7 @@ struct ThemeBuilderView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Text(verbatim: specString("Generated from this color"))
                 .font(.caption2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-xs-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-xs-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
               HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
@@ -227,7 +227,7 @@ struct ThemeBuilderView: View {
                   .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
                   Text(verbatim: specString("Base"))
                     .font(.caption2)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 }
 
@@ -242,7 +242,7 @@ struct ThemeBuilderView: View {
                   .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
                   Text(verbatim: specString("Hover"))
                     .font(.caption2)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 }
 
@@ -257,7 +257,7 @@ struct ThemeBuilderView: View {
                   .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
                   Text(verbatim: specString("Active"))
                     .font(.caption2)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 }
 
@@ -272,7 +272,7 @@ struct ThemeBuilderView: View {
                   .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
                   Text(verbatim: specString("Ring"))
                     .font(.caption2)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 }
 
@@ -287,7 +287,7 @@ struct ThemeBuilderView: View {
                   .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
                   Text(verbatim: specString("Tint"))
                     .font(.caption2)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 }
 
@@ -314,11 +314,11 @@ struct ThemeBuilderView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
               Text(verbatim: specString("Surface Colors"))
                 .font(.body)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-md-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-md-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               Text(verbatim: specString("Background layers, cards, and border colors."))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -332,6 +332,7 @@ struct ThemeBuilderView: View {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
                 .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
             }
           }
           .frame(maxWidth: .infinity)
@@ -339,7 +340,7 @@ struct ThemeBuilderView: View {
           HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
             Text(verbatim: specString("Tint depth"))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             VStack(alignment: .leading, spacing: 0) {
               VStack(alignment: .leading, spacing: 8) {
@@ -356,7 +357,7 @@ struct ThemeBuilderView: View {
             VStack(alignment: .leading, spacing: 0) {
               Text(verbatim: specString(vm.surfaceTint))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-mono-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-mono-sm-fontWeight")))
                 .monospacedDigit()
                 .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
             }
@@ -376,11 +377,11 @@ struct ThemeBuilderView: View {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString("Page Background"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 Text(verbatim: specString("Outermost app background"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
               .frame(maxWidth: .infinity, alignment: .leading)
@@ -406,11 +407,11 @@ struct ThemeBuilderView: View {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString("Surface"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 Text(verbatim: specString("Main content area fill"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
               .frame(maxWidth: .infinity, alignment: .leading)
@@ -436,11 +437,11 @@ struct ThemeBuilderView: View {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString("Card / Panel"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 Text(verbatim: specString("Raised cards, modals, popovers"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
               .frame(maxWidth: .infinity, alignment: .leading)
@@ -466,11 +467,11 @@ struct ThemeBuilderView: View {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString("Border"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 Text(verbatim: specString("Lines, dividers, input borders"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
               .frame(maxWidth: .infinity, alignment: .leading)
@@ -497,11 +498,11 @@ struct ThemeBuilderView: View {
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
             Text(verbatim: specString("Text Colors"))
               .font(.body)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-md-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-md-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             Text(verbatim: specString("Primary and secondary text — other levels are auto-derived."))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
 
@@ -518,11 +519,11 @@ struct ThemeBuilderView: View {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString("Primary Text"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 Text(verbatim: specString("Headings, body, labels"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
               .frame(maxWidth: .infinity, alignment: .leading)
@@ -548,11 +549,11 @@ struct ThemeBuilderView: View {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString("Secondary Text"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 Text(verbatim: specString("Captions, hints, metadata"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
               .frame(maxWidth: .infinity, alignment: .leading)
@@ -564,11 +565,11 @@ struct ThemeBuilderView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
               Text(verbatim: specString("Heading text sample"))
                 .font(.title3)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-xs-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-xs-fontWeight")))
                 .foregroundStyle(Color(hex: vm.textPrimaryHex as? String ?? "transparent"))
               Text(verbatim: specString("Secondary or descriptive text appears like this."))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(Color(hex: vm.textSecondaryHex as? String ?? "transparent"))
             }
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -595,11 +596,11 @@ struct ThemeBuilderView: View {
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
             Text(verbatim: specString("Border Radius"))
               .font(.body)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-md-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-md-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             Text(verbatim: specString("Applies to buttons, inputs, cards, badges, and modals."))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
 
@@ -616,11 +617,11 @@ struct ThemeBuilderView: View {
                 VStack(alignment: .center, spacing: CGFloat(2)) {
                   Text(verbatim: specString(specGet(p, "label")))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-primary"))
                   Text(verbatim: specString(specGet(p, "desc")))
                     .font(.caption2)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 }
 
@@ -648,11 +649,11 @@ struct ThemeBuilderView: View {
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
             Text(verbatim: specString("Font Family"))
               .font(.body)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-md-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-md-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             Text(verbatim: specString("Applies to body and heading text across the app."))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
 
@@ -670,12 +671,12 @@ struct ThemeBuilderView: View {
                 HStack(alignment: .center, spacing: 0) {
                   Text(verbatim: specString(specGet(f, "label")))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-primary"))
                   Spacer(minLength: 0)
                   Text(verbatim: specString(specGet(f, "sample")))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -706,11 +707,11 @@ struct ThemeBuilderView: View {
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
             Text(verbatim: specString("Elevation & Shadow"))
               .font(.body)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-md-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-md-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             Text(verbatim: specString("Controls depth for cards, modals, and interactive elements."))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
 
@@ -734,11 +735,11 @@ default: return ThemeManager.shared.rawToken("elevation-raised")
                 VStack(alignment: .center, spacing: CGFloat(2)) {
                   Text(verbatim: specString(specGet(p, "label")))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-primary"))
                   Text(verbatim: specString(specGet(p, "desc")))
                     .font(.caption2)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 }
 
@@ -766,11 +767,11 @@ default: return ThemeManager.shared.rawToken("elevation-raised")
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
             Text(verbatim: specString("Animation Speed"))
               .font(.body)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-md-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-md-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             Text(verbatim: specString("Scales all transition durations across interactive elements."))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
 
@@ -787,12 +788,12 @@ default: return ThemeManager.shared.rawToken("elevation-raised")
                 HStack(alignment: .center, spacing: 0) {
                   Text(verbatim: specString(specGet(p, "label")))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-primary"))
                   Spacer(minLength: 0)
                   Text(verbatim: specString(specGet(p, "desc")))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -813,7 +814,7 @@ default: return ThemeManager.shared.rawToken("elevation-raised")
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
             Text(verbatim: specString("Live preview — hover and click to feel the speed"))
               .font(.caption2)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-xs-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-xs-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
             HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Button(action: {  }) {
@@ -835,6 +836,7 @@ default: return ThemeManager.shared.rawToken("elevation-raised")
                   .padding(.horizontal, 16)
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                  .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
               }
               Button(action: {  }) {
                 Text(specString("Ghost"))

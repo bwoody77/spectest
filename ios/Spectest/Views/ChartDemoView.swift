@@ -35,11 +35,11 @@ struct ChartDemoView: View {
     VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
       Text(verbatim: specString("Chart Component"))
         .font(.largeTitle)
-        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
         .foregroundStyle(ThemeManager.shared.color("text-primary"))
       Text(verbatim: specString("Built-in SVG charts — no external library required. Supports line, bar, area, pie, and donut types."))
         .font(.body)
-        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
         .foregroundStyle(ThemeManager.shared.color("text-secondary"))
       HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
         Button(action: { specClick { vm.setChart("line") } }) {
@@ -137,7 +137,7 @@ struct ChartDemoView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               Text(verbatim: specString("Active Users (Last 30 Days)"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               SpecChartView(
                 type: specString("area"), data: [["day": "1" as Any, "users": 1200 as Any] as [String: Any], ["day": "2" as Any, "users": 1350 as Any] as [String: Any], ["day": "3" as Any, "users": 1180 as Any] as [String: Any], ["day": "4" as Any, "users": 1420 as Any] as [String: Any], ["day": "5" as Any, "users": 1680 as Any] as [String: Any], ["day": "6" as Any, "users": 1950 as Any] as [String: Any], ["day": "7" as Any, "users": 2100 as Any] as [String: Any], ["day": "8" as Any, "users": 1870 as Any] as [String: Any], ["day": "9" as Any, "users": 1640 as Any] as [String: Any], ["day": "10" as Any, "users": 1820 as Any] as [String: Any], ["day": "11" as Any, "users": 2050 as Any] as [String: Any], ["day": "12" as Any, "users": 2280 as Any] as [String: Any], ["day": "13" as Any, "users": 2150 as Any] as [String: Any], ["day": "14" as Any, "users": 2400 as Any] as [String: Any], ["day": "15" as Any, "users": 2650 as Any] as [String: Any], ["day": "16" as Any, "users": 2480 as Any] as [String: Any], ["day": "17" as Any, "users": 2710 as Any] as [String: Any], ["day": "18" as Any, "users": 2890 as Any] as [String: Any], ["day": "19" as Any, "users": 2730 as Any] as [String: Any], ["day": "20" as Any, "users": 3010 as Any] as [String: Any], ["day": "21" as Any, "users": 3250 as Any] as [String: Any], ["day": "22" as Any, "users": 3080 as Any] as [String: Any], ["day": "23" as Any, "users": 3320 as Any] as [String: Any], ["day": "24" as Any, "users": 3150 as Any] as [String: Any], ["day": "25" as Any, "users": 3480 as Any] as [String: Any], ["day": "26" as Any, "users": 3620 as Any] as [String: Any], ["day": "27" as Any, "users": 3390 as Any] as [String: Any], ["day": "28" as Any, "users": 3750 as Any] as [String: Any], ["day": "29" as Any, "users": 3920 as Any] as [String: Any], ["day": "30" as Any, "users": 4100 as Any] as [String: Any]] as [Any],
@@ -155,7 +155,7 @@ struct ChartDemoView: View {
               )
               Text(verbatim: specString("Single-series area chart with filled region. Good for trends over time."))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
@@ -180,7 +180,7 @@ struct ChartDemoView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               Text(verbatim: specString("Task Status Distribution"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               SpecChartView(
                 type: specString("donut"), data: [["status": "Done" as Any, "count": 142 as Any] as [String: Any], ["status": "In Progress" as Any, "count": 38 as Any] as [String: Any], ["status": "Review" as Any, "count": 24 as Any] as [String: Any], ["status": "Blocked" as Any, "count": 11 as Any] as [String: Any], ["status": "Todo" as Any, "count": 67 as Any] as [String: Any]] as [Any],
@@ -198,7 +198,7 @@ struct ChartDemoView: View {
               )
               Text(verbatim: specString("Donut chart — total shown in center ring. Good for part-to-whole relationships."))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
@@ -222,14 +222,14 @@ struct ChartDemoView: View {
               HStack(alignment: .center, spacing: 0) {
                 Text(verbatim: specString("Monthly Revenue"))
                   .font(.title2)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 Spacer(minLength: 0)
                 Button(action: { specClick { vm.toggleGrid() } }) {
                 VStack(alignment: .leading, spacing: 0) {
                   Text(verbatim: specString("Grid"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                     .foregroundStyle(((vm.showGrid) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-secondary")))
                 }
                 .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -260,7 +260,7 @@ struct ChartDemoView: View {
               )
               Text(verbatim: specString("Monthly revenue vs target. Multi-series line chart with legend."))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
@@ -276,14 +276,14 @@ struct ChartDemoView: View {
               HStack(alignment: .center, spacing: 0) {
                 Text(verbatim: specString("Sales by Region"))
                   .font(.title2)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 Spacer(minLength: 0)
                 Button(action: { specClick { vm.toggleValues() } }) {
                 VStack(alignment: .leading, spacing: 0) {
                   Text(verbatim: specString("Values"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                     .foregroundStyle(((vm.showValues) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-secondary")))
                 }
                 .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -314,7 +314,7 @@ struct ChartDemoView: View {
               )
               Text(verbatim: specString("Grouped bar chart — quarterly sales per region. Toggle Values for labels."))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
@@ -330,14 +330,14 @@ struct ChartDemoView: View {
               HStack(alignment: .center, spacing: 0) {
                 Text(verbatim: specString("Revenue by Category"))
                   .font(.title2)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 Spacer(minLength: 0)
                 Button(action: { specClick { vm.toggleValues() } }) {
                 VStack(alignment: .leading, spacing: 0) {
                   Text(verbatim: specString("Values"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                     .foregroundStyle(((vm.showValues) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-secondary")))
                 }
                 .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -368,7 +368,7 @@ struct ChartDemoView: View {
               )
               Text(verbatim: specString("Pie chart with legend. Toggle Values to show amounts inside segments."))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))

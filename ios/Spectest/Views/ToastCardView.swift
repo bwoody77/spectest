@@ -38,6 +38,14 @@ default: return "info"
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
+  @ObservationIgnored var _specPropKey = ""
+  @ObservationIgnored var _specPropSynced: String?
+  func _specTakeProps(_ k: String, _ write: @escaping @MainActor () -> Void) {
+    _specPropKey = k
+    guard let was = _specPropSynced else { _specPropSynced = k; return }
+    if was == k { return }
+    Task { @MainActor in if self._specPropKey == k, self._specPropSynced != k { self._specPropSynced = k; write() } }
+  }
 }
 
 struct ToastCardView: View {
@@ -53,6 +61,7 @@ struct ToastCardView: View {
   private var _specParamKey: String { specChangeKey(actionIcon) + "\u{1}" + specChangeKey(actionLabel) + "\u{1}" + specChangeKey(detail) + "\u{1}" + specChangeKey(message) + "\u{1}" + specChangeKey(severity) }
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
+    let _ = vm._specTakeProps(_specParamKey) { vm.actionIcon = actionIcon; vm.actionLabel = actionLabel; vm.detail = detail; vm.message = message; vm.severity = severity }
     VStack(alignment: .leading, spacing: 0) {
       HStack(alignment: .center, spacing: CGFloat(12)) {
         Group {
@@ -60,17 +69,18 @@ struct ToastCardView: View {
             Image(systemName: specIconName(specString(vm.toneIcon)))
               .font(.system(size: specPx(16)))
               .foregroundStyle(Color(hex: vm.toneFg as? String ?? "transparent"))
+              .frame(minHeight: specPx(16))
           }
         }
         VStack(alignment: .leading, spacing: CGFloat(2)) {
           Text(verbatim: specString(vm.message))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-strong-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-strong-fontWeight")))
             .foregroundStyle(Color(hex: vm.toneFg as? String ?? "transparent"))
           if (vm.hasDetail) as? Bool ?? false {
           Text(verbatim: specString(vm.detail))
             .font(.caption2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-xs-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-xs-fontWeight")))
             .foregroundStyle(Color(hex: vm.toneFg as? String ?? "transparent"))
           }
         }
@@ -94,6 +104,7 @@ struct ToastCardView: View {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
                 .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
             }
           }
         }
@@ -127,6 +138,7 @@ struct ToastCardView: View {
       vm.detail = detail
       vm.message = message
       vm.severity = severity
+      vm._specPropSynced = _specParamKey
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

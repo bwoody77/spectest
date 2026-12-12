@@ -42,9 +42,10 @@ struct ActivityFeedView: View {
         Image(systemName: specIconName(specString("clock")))
           .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-md"))))
           .foregroundStyle(ThemeManager.shared.color("interactive"))
+          .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-md")))
         Text(verbatim: specString("Activity Feed"))
           .font(.largeTitle)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
       }
 
       VStack(alignment: .leading) {
@@ -161,10 +162,10 @@ struct ActivityFeedView: View {
 
               Text(verbatim: specString(specGet(item, "detail")))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               Text(verbatim: specString(specGet(item, "timestamp")))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-mono-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-mono-sm-fontWeight")))
                 .monospacedDigit()
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }

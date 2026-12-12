@@ -66,6 +66,14 @@ final class CommandPaletteViewModel {
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
+  @ObservationIgnored var _specPropKey = ""
+  @ObservationIgnored var _specPropSynced: String?
+  func _specTakeProps(_ k: String, _ write: @escaping @MainActor () -> Void) {
+    _specPropKey = k
+    guard let was = _specPropSynced else { _specPropSynced = k; return }
+    if was == k { return }
+    Task { @MainActor in if self._specPropKey == k, self._specPropSynced != k { self._specPropSynced = k; write() } }
+  }
 }
 
 struct CommandPaletteView: View {
@@ -80,6 +88,7 @@ struct CommandPaletteView: View {
   @State private var _specWatchRan_open = false
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
+    let _ = vm._specTakeProps(_specParamKey) { vm.commands = commands; vm.maxResults = maxResults; vm.open = open; vm.placeholder = placeholder }
     VStack(alignment: .leading, spacing: 0) {
       Color.clear.frame(width: 0, height: 0).sheet(isPresented: Binding(get: { (vm.open) as? Bool ?? false }, set: { shown in if !shown { vm.open = false; specSheetDismiss { vm.dismiss() } } })) {
         ScrollView(.vertical, showsIndicators: true) {
@@ -92,7 +101,7 @@ struct CommandPaletteView: View {
               .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
               .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
               .frame(maxWidth: .infinity, alignment: .leading)
-              .specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0))
+              .background { Color.clear.specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0)) }
               ScrollViewReader { _sp0 in
               SpecHugScroll(maxHeight: CGFloat(360)) {
               VStack(alignment: .leading, spacing: 0) {
@@ -106,7 +115,7 @@ struct CommandPaletteView: View {
           return specString("")
         })())
                         .font(.footnote)
-                        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-strong-fontWeight")))
+                        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-strong-fontWeight")))
                         .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                     }
                     .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
@@ -117,13 +126,13 @@ struct CommandPaletteView: View {
                       VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                         Text(verbatim: specString(specGet(specGet(row, "cmd"), "label")))
                           .font(.body)
-                          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                           .foregroundStyle(ThemeManager.shared.color("text-primary"))
                         if (!specIsNil(specGet(specGet(row, "cmd"), "description")) && specNeq(specGet(specGet(row, "cmd"), "description"), "")) {
                         VStack(alignment: .leading, spacing: 0) {
                           Text(verbatim: specString(specGet(specGet(row, "cmd"), "description")))
                             .font(.caption2)
-                            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                             .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                         }
 
@@ -135,7 +144,7 @@ struct CommandPaletteView: View {
                       VStack(alignment: .leading, spacing: 0) {
                         Text(verbatim: specString(specGet(specGet(row, "cmd"), "shortcut")))
                           .font(.caption2)
-                          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                           .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                       }
                       .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -163,7 +172,7 @@ struct CommandPaletteView: View {
                   Spacer(minLength: 0)
                   Text(verbatim: specString("No matching commands"))
                     .font(.body)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                   Spacer(minLength: 0)
                 }
@@ -198,6 +207,7 @@ struct CommandPaletteView: View {
       vm.maxResults = maxResults
       vm.open = open
       vm.placeholder = placeholder
+      vm._specPropSynced = _specParamKey
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

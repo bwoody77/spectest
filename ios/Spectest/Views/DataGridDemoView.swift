@@ -60,15 +60,16 @@ struct DataGridDemoView: View {
           Image(systemName: specIconName(specString("layout")))
             .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-lg"))))
             .foregroundStyle(ThemeManager.shared.color("interactive"))
+            .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-lg")))
           Text(verbatim: specString("Product Catalog"))
             .font(.largeTitle)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
         }
 
         Text(verbatim: specString(vm.productCount))
           .font(.footnote)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-secondary"))
       }
       .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-section-accent")))
@@ -149,7 +150,7 @@ struct DataGridDemoView: View {
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
             Text(verbatim: specString(vm.selectedName))
               .font(.largeTitle)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             if (vm.stockWarning) as? Bool ?? false {
             VStack(alignment: .leading, spacing: 0) {
@@ -174,7 +175,7 @@ struct DataGridDemoView: View {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                   Text(verbatim: specString("Category"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                     .textCase(.uppercase)
                   Text(verbatim: specString(vm.selectedCategory))
@@ -188,12 +189,12 @@ struct DataGridDemoView: View {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                   Text(verbatim: specString("Price"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                     .textCase(.uppercase)
                   Text(verbatim: specString(vm.selectedPrice))
                     .font(.title)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("interactive"))
                 }
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
@@ -203,7 +204,7 @@ struct DataGridDemoView: View {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                   Text(verbatim: specString("Stock"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                     .textCase(.uppercase)
                   VStack(alignment: .center, spacing: 2) {
@@ -229,7 +230,7 @@ struct DataGridDemoView: View {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                   Text(verbatim: specString("Rating"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                     .textCase(.uppercase)
                   Text(verbatim: specString(vm.selectedRating))
@@ -245,11 +246,11 @@ struct DataGridDemoView: View {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                 Text(verbatim: specString("SKU"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                 Text(verbatim: specString(vm.selectedSku))
                   .font(.body)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-mono-md-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-mono-md-fontWeight")))
                   .monospacedDigit()
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
               }
@@ -285,6 +286,7 @@ struct DataGridDemoView: View {
                   .padding(.horizontal, 16)
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                  .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
               }
             }
 

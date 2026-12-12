@@ -43,9 +43,10 @@ struct TreeDemoView: View {
         Image(systemName: specIconName(specString("list")))
           .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-lg"))))
           .foregroundStyle(ThemeManager.shared.color("interactive"))
+          .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-lg")))
         Text(verbatim: specString("Category Browser"))
           .font(.largeTitle)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-primary"))
       }
       .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-section-accent")))
@@ -119,18 +120,18 @@ struct TreeDemoView: View {
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
             Text(verbatim: specString(vm.selectedLabel))
               .font(.largeTitle)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
               HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(verbatim: specString("ID:"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   .textCase(.uppercase)
                 Text(verbatim: specString(vm.selectedId))
                   .font(.body)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-mono-md-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-mono-md-fontWeight")))
                   .monospacedDigit()
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
               }
@@ -138,7 +139,7 @@ struct TreeDemoView: View {
               HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(verbatim: specString("Name:"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   .textCase(.uppercase)
                 Text(verbatim: specString(vm.selectedLabel))
@@ -172,6 +173,7 @@ struct TreeDemoView: View {
                   .padding(.horizontal, 16)
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                  .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
               }
               Button(action: {  }) {
                 Text(specString("Delete"))

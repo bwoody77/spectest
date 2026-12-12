@@ -30,10 +30,10 @@ struct WizardStep2View: View {
     VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
       Text(verbatim: specString("Step 2: Options"))
         .font(.title)
-        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
       Text(verbatim: specString("Configure priority, deadline, and assignment options."))
         .font(.footnote)
-        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
         .foregroundStyle(ThemeManager.shared.color("text-secondary"))
       VStack(alignment: .leading) {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {

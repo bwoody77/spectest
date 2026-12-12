@@ -15,6 +15,14 @@ final class TabsMenuRowViewModel {
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
+  @ObservationIgnored var _specPropKey = ""
+  @ObservationIgnored var _specPropSynced: String?
+  func _specTakeProps(_ k: String, _ write: @escaping @MainActor () -> Void) {
+    _specPropKey = k
+    guard let was = _specPropSynced else { _specPropSynced = k; return }
+    if was == k { return }
+    Task { @MainActor in if self._specPropKey == k, self._specPropSynced != k { self._specPropSynced = k; write() } }
+  }
 }
 
 struct TabsMenuRowView: View {
@@ -28,6 +36,7 @@ struct TabsMenuRowView: View {
   private var _specParamKey: String { specChangeKey(countTone) + "\u{1}" + specChangeKey(focused) + "\u{1}" + specChangeKey(ring) + "\u{1}" + specChangeKey(tab) }
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
+    let _ = vm._specTakeProps(_specParamKey) { vm.countTone = countTone; vm.focused = focused; vm.ring = ring; vm.tab = tab }
     VStack(alignment: .leading, spacing: 0) {
       Button(action: { specClick { Task { @MainActor in await vm.dispatch("pick", [specGet(vm.tab, "id")] as [Any]) } } }) {
         HStack(alignment: .center, spacing: CGFloat(12)) {
@@ -39,6 +48,7 @@ struct TabsMenuRowView: View {
                   Image(systemName: specIconName(specString(specGet(vm.tab, "icon"))))
                     .font(.system(size: specPx(14)))
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
+                    .frame(minHeight: specPx(14))
                 }
               }
             }
@@ -47,7 +57,7 @@ struct TabsMenuRowView: View {
           }
           Text(verbatim: specString(specGet(vm.tab, "label")))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .lineLimit(1)
             .fixedSize(horizontal: true, vertical: false)
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
@@ -56,7 +66,7 @@ struct TabsMenuRowView: View {
           HStack(alignment: .center, spacing: 0) {
             Text(verbatim: specString(vm.countText))
               .font(.caption2)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-xs-strong-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-xs-strong-fontWeight")))
               .foregroundStyle(Color(hex: vm.countFg as? String ?? "transparent"))
           }
           .padding(.leading, CGFloat(6))
@@ -87,6 +97,7 @@ struct TabsMenuRowView: View {
       vm.focused = focused
       vm.ring = ring
       vm.tab = tab
+      vm._specPropSynced = _specParamKey
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

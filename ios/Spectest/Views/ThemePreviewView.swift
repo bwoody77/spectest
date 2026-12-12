@@ -207,31 +207,31 @@ struct ThemePreviewView: View {
       Group {
       Text(verbatim: specString("Component Showcase"))
         .font(.largeTitle)
-        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
         .foregroundStyle(ThemeManager.shared.color("text-primary"))
       Text(verbatim: specString("Switch themes above to compare how each one styles these components."))
         .font(.body)
-        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
         .foregroundStyle(ThemeManager.shared.color("text-secondary"))
       Text(verbatim: specString("Component Comparison"))
         .font(.title)
-        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
         .foregroundStyle(ThemeManager.shared.color("text-primary"))
       Text(verbatim: specString("Spec-compiled components. List and EditableGrid still show side-by-side TS comparison."))
         .font(.body)
-        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
         .foregroundStyle(ThemeManager.shared.color("text-secondary"))
       VStack(alignment: .leading) {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
           Text(verbatim: specString("List"))
             .font(.title2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Text(verbatim: specString("Spec"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("interactive"))
               ListView(items: [["id": "1" as Any, "label": "Dashboard" as Any] as [String: Any], ["id": "2" as Any, "label": "Analytics" as Any] as [String: Any], ["id": "3" as Any, "label": "Settings" as Any] as [String: Any], ["id": "4" as Any, "label": "Profile" as Any] as [String: Any], ["id": "5" as Any, "label": "Logout" as Any] as [String: Any]] as [Any], searchable: true, selection: "single")
             }
@@ -240,7 +240,7 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Text(verbatim: specString("TS"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("warning"))
               ListTSView(items: [["id": "1" as Any, "label": "Dashboard" as Any] as [String: Any], ["id": "2" as Any, "label": "Analytics" as Any] as [String: Any], ["id": "3" as Any, "label": "Settings" as Any] as [String: Any], ["id": "4" as Any, "label": "Profile" as Any] as [String: Any], ["id": "5" as Any, "label": "Logout" as Any] as [String: Any]] as [Any], searchable: true, selection: "single")
             }
@@ -256,7 +256,7 @@ struct ThemePreviewView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
           Text(verbatim: specString("Tree"))
             .font(.title2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
             Button(action: { specClick { Task { @MainActor in await vm.toggleTreeExpandMode() } } }) {
@@ -274,7 +274,7 @@ struct ThemePreviewView: View {
               if specNeq(vm.treeSelectedName, "") {
                 Text(verbatim: specString("Selected:"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                 Text(specString(vm.treeSelectedName))
                   .font(.caption.weight(.medium))
@@ -306,7 +306,7 @@ struct ThemePreviewView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
           Text(verbatim: specString("Toast"))
             .font(.title2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           if (vm.cmpToastSpecVisible) as? Bool ?? false {
           VStack(alignment: .leading, spacing: 0) {
@@ -339,6 +339,7 @@ struct ThemePreviewView: View {
                   .padding(.horizontal, 16)
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                  .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
               }
             }
           }
@@ -352,17 +353,17 @@ struct ThemePreviewView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
           Text(verbatim: specString("EditableGrid"))
             .font(.title2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           Text(verbatim: specString("Click a cell then press Enter to edit. Arrow keys to navigate."))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
           HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Text(verbatim: specString("Spec"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("interactive"))
               EditableGridView(activation: "click", columns: [["key": "name" as Any, "header": "Name" as Any, "sortable": true as Any] as [String: Any], ["key": "role" as Any, "header": "Role" as Any, "sortable": true as Any, "type": "select" as Any, "options": [["value": "Engineer" as Any, "label": "Engineer" as Any] as [String: Any], ["value": "Designer" as Any, "label": "Designer" as Any] as [String: Any], ["value": "PM" as Any, "label": "PM" as Any] as [String: Any], ["value": "Manager" as Any, "label": "Manager" as Any] as [String: Any]] as [Any] as Any] as [String: Any], ["key": "status" as Any, "header": "Status" as Any] as [String: Any]] as [Any], height: "220px", rows: vm.cmpGridRows)
             }
@@ -371,7 +372,7 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Text(verbatim: specString("TS"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("warning"))
               EditableGridTSView(activation: "click", columns: [["key": "name" as Any, "header": "Name" as Any, "sortable": true as Any] as [String: Any], ["key": "role" as Any, "header": "Role" as Any, "sortable": true as Any, "type": "select" as Any, "options": [["value": "Engineer" as Any, "label": "Engineer" as Any] as [String: Any], ["value": "Designer" as Any, "label": "Designer" as Any] as [String: Any], ["value": "PM" as Any, "label": "PM" as Any] as [String: Any], ["value": "Manager" as Any, "label": "Manager" as Any] as [String: Any]] as [Any] as Any] as [String: Any], ["key": "status" as Any, "header": "Status" as Any] as [String: Any]] as [Any], height: "220px", rows: vm.cmpGridRows)
             }
@@ -395,7 +396,7 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               Text(verbatim: specString("Buttons"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
                 HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
@@ -418,6 +419,7 @@ struct ThemePreviewView: View {
                       .padding(.horizontal, 16)
                       .padding(.vertical, 8)
                       .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                      .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
                   }
                   Button(action: {  }) {
                     Text(specString("Ghost"))
@@ -482,7 +484,7 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               Text(verbatim: specString("Badges"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(specString("Info"))
@@ -525,7 +527,7 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               Text(verbatim: specString("Table"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               TableView(columns: [["key": "name" as Any, "header": "Name" as Any] as [String: Any], ["key": "role" as Any, "header": "Role" as Any] as [String: Any], ["key": "status" as Any, "header": "Status" as Any] as [String: Any]] as [Any], rows: [["name": "Alice" as Any, "role": "Engineer" as Any, "status": "Active" as Any] as [String: Any], ["name": "Bob" as Any, "role": "Designer" as Any, "status": "Away" as Any] as [String: Any], ["name": "Carol" as Any, "role": "Manager" as Any, "status": "Active" as Any] as [String: Any]] as [Any], striped: true)
                 .environment(\.specMountFills, true)
@@ -538,7 +540,7 @@ struct ThemePreviewView: View {
               HStack(alignment: .center, spacing: 0) {
                 Text(verbatim: specString("Accordion (Spec Component)"))
                   .font(.title2)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 Spacer(minLength: 0)
                 Toggle(specString("Allow multiple"), isOn: Binding(get: { specTruthy(vm.accordionMultiple) }, set: { newValue in let v: Any = newValue; vm.setAccordionMultiple(v) }))
@@ -554,74 +556,79 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               Text(verbatim: specString("Breadcrumb"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(verbatim: specString("maxVisible:"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                 Button(action: { specClick { Task { @MainActor in await vm.setBreadcrumbMax(0) } } }) {
                   Text(specString("0 (off)"))
                     .lineLimit(1)
                     .fixedSize(horizontal: true, vertical: false)
-                    .font((specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "primary" || specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "destructive") ? Font.subheadline.weight(.semibold) : Font.subheadline.weight(.medium))
-                    .foregroundStyle(((specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "primary" || specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "destructive") ? Color.white : ThemeManager.shared.color(specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "destructive-outline" ? "destructive" : "interactive")))
+                    .font(specButtonIsFilled(specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost"))) ? Font.subheadline.weight(.semibold) : Font.subheadline.weight(.medium))
+                    .foregroundStyle(specButtonInk(specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost"))))
                     .padding(.horizontal, specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "link" ? 0 : 16)
                     .padding(.vertical, specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "link" ? 0 : 8)
-                    .background(specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "primary" ? ThemeManager.shared.color("interactive") : specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "destructive" ? ThemeManager.shared.color("destructive") : (specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "ghost" || specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "link" || specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "destructive-outline" || specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "outline") ? Color.clear : Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
-                    .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "destructive-outline" ? ThemeManager.shared.color("destructive") : specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost")) == "outline" ? ThemeManager.shared.color("interactive").opacity(0.35) : Color.clear, lineWidth: 1))
+                    .background(specButtonFill(specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost"))), in: RoundedRectangle(cornerRadius: 8))
+                    .background(specButtonBacking(specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost"))), in: RoundedRectangle(cornerRadius: 8))
+                    .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(specButtonStroke(specString((specEq(vm.breadcrumbMax, 0) ? "primary" : "ghost"))), lineWidth: 1))
                 }
                 Button(action: { specClick { Task { @MainActor in await vm.setBreadcrumbMax(2) } } }) {
                   Text(specString("2"))
                     .lineLimit(1)
                     .fixedSize(horizontal: true, vertical: false)
-                    .font((specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "primary" || specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "destructive") ? Font.subheadline.weight(.semibold) : Font.subheadline.weight(.medium))
-                    .foregroundStyle(((specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "primary" || specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "destructive") ? Color.white : ThemeManager.shared.color(specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "destructive-outline" ? "destructive" : "interactive")))
+                    .font(specButtonIsFilled(specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost"))) ? Font.subheadline.weight(.semibold) : Font.subheadline.weight(.medium))
+                    .foregroundStyle(specButtonInk(specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost"))))
                     .padding(.horizontal, specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "link" ? 0 : 16)
                     .padding(.vertical, specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "link" ? 0 : 8)
-                    .background(specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "primary" ? ThemeManager.shared.color("interactive") : specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "destructive" ? ThemeManager.shared.color("destructive") : (specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "ghost" || specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "link" || specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "destructive-outline" || specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "outline") ? Color.clear : Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
-                    .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "destructive-outline" ? ThemeManager.shared.color("destructive") : specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost")) == "outline" ? ThemeManager.shared.color("interactive").opacity(0.35) : Color.clear, lineWidth: 1))
+                    .background(specButtonFill(specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost"))), in: RoundedRectangle(cornerRadius: 8))
+                    .background(specButtonBacking(specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost"))), in: RoundedRectangle(cornerRadius: 8))
+                    .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(specButtonStroke(specString((specEq(vm.breadcrumbMax, 2) ? "primary" : "ghost"))), lineWidth: 1))
                 }
                 Button(action: { specClick { Task { @MainActor in await vm.setBreadcrumbMax(3) } } }) {
                   Text(specString("3"))
                     .lineLimit(1)
                     .fixedSize(horizontal: true, vertical: false)
-                    .font((specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "primary" || specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "destructive") ? Font.subheadline.weight(.semibold) : Font.subheadline.weight(.medium))
-                    .foregroundStyle(((specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "primary" || specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "destructive") ? Color.white : ThemeManager.shared.color(specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "destructive-outline" ? "destructive" : "interactive")))
+                    .font(specButtonIsFilled(specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost"))) ? Font.subheadline.weight(.semibold) : Font.subheadline.weight(.medium))
+                    .foregroundStyle(specButtonInk(specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost"))))
                     .padding(.horizontal, specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "link" ? 0 : 16)
                     .padding(.vertical, specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "link" ? 0 : 8)
-                    .background(specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "primary" ? ThemeManager.shared.color("interactive") : specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "destructive" ? ThemeManager.shared.color("destructive") : (specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "ghost" || specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "link" || specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "destructive-outline" || specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "outline") ? Color.clear : Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
-                    .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "destructive-outline" ? ThemeManager.shared.color("destructive") : specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost")) == "outline" ? ThemeManager.shared.color("interactive").opacity(0.35) : Color.clear, lineWidth: 1))
+                    .background(specButtonFill(specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost"))), in: RoundedRectangle(cornerRadius: 8))
+                    .background(specButtonBacking(specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost"))), in: RoundedRectangle(cornerRadius: 8))
+                    .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(specButtonStroke(specString((specEq(vm.breadcrumbMax, 3) ? "primary" : "ghost"))), lineWidth: 1))
                 }
                 Button(action: { specClick { Task { @MainActor in await vm.setBreadcrumbMax(4) } } }) {
                   Text(specString("4"))
                     .lineLimit(1)
                     .fixedSize(horizontal: true, vertical: false)
-                    .font((specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "primary" || specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "destructive") ? Font.subheadline.weight(.semibold) : Font.subheadline.weight(.medium))
-                    .foregroundStyle(((specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "primary" || specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "destructive") ? Color.white : ThemeManager.shared.color(specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "destructive-outline" ? "destructive" : "interactive")))
+                    .font(specButtonIsFilled(specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost"))) ? Font.subheadline.weight(.semibold) : Font.subheadline.weight(.medium))
+                    .foregroundStyle(specButtonInk(specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost"))))
                     .padding(.horizontal, specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "link" ? 0 : 16)
                     .padding(.vertical, specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "link" ? 0 : 8)
-                    .background(specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "primary" ? ThemeManager.shared.color("interactive") : specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "destructive" ? ThemeManager.shared.color("destructive") : (specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "ghost" || specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "link" || specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "destructive-outline" || specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "outline") ? Color.clear : Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
-                    .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "destructive-outline" ? ThemeManager.shared.color("destructive") : specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost")) == "outline" ? ThemeManager.shared.color("interactive").opacity(0.35) : Color.clear, lineWidth: 1))
+                    .background(specButtonFill(specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost"))), in: RoundedRectangle(cornerRadius: 8))
+                    .background(specButtonBacking(specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost"))), in: RoundedRectangle(cornerRadius: 8))
+                    .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(specButtonStroke(specString((specEq(vm.breadcrumbMax, 4) ? "primary" : "ghost"))), lineWidth: 1))
                 }
                 Button(action: { specClick { Task { @MainActor in await vm.setBreadcrumbMax(5) } } }) {
                   Text(specString("5"))
                     .lineLimit(1)
                     .fixedSize(horizontal: true, vertical: false)
-                    .font((specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "primary" || specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "destructive") ? Font.subheadline.weight(.semibold) : Font.subheadline.weight(.medium))
-                    .foregroundStyle(((specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "primary" || specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "destructive") ? Color.white : ThemeManager.shared.color(specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "destructive-outline" ? "destructive" : "interactive")))
+                    .font(specButtonIsFilled(specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost"))) ? Font.subheadline.weight(.semibold) : Font.subheadline.weight(.medium))
+                    .foregroundStyle(specButtonInk(specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost"))))
                     .padding(.horizontal, specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "link" ? 0 : 16)
                     .padding(.vertical, specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "link" ? 0 : 8)
-                    .background(specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "primary" ? ThemeManager.shared.color("interactive") : specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "destructive" ? ThemeManager.shared.color("destructive") : (specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "ghost" || specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "link" || specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "destructive-outline" || specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "outline") ? Color.clear : Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
-                    .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "destructive-outline" ? ThemeManager.shared.color("destructive") : specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost")) == "outline" ? ThemeManager.shared.color("interactive").opacity(0.35) : Color.clear, lineWidth: 1))
+                    .background(specButtonFill(specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost"))), in: RoundedRectangle(cornerRadius: 8))
+                    .background(specButtonBacking(specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost"))), in: RoundedRectangle(cornerRadius: 8))
+                    .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(specButtonStroke(specString((specEq(vm.breadcrumbMax, 5) ? "primary" : "ghost"))), lineWidth: 1))
                 }
               }
 
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(verbatim: specString("Short path (4 items)"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 HStack(spacing: 4) {
                   ForEach(Array(([["id": "home" as Any, "label": "Home" as Any] as [String: Any], ["id": "products" as Any, "label": "Products" as Any] as [String: Any], ["id": "electronics" as Any, "label": "Electronics" as Any] as [String: Any], ["id": "phones" as Any, "label": "Phones" as Any] as [String: Any]] as [Any] as? [Any] ?? []).enumerated()), id: \.offset) { idx, crumb in
@@ -638,7 +645,7 @@ struct ThemePreviewView: View {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(verbatim: specString("Long path (6 items)"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 HStack(spacing: 4) {
                   ForEach(Array(([["id": "home" as Any, "label": "Home" as Any] as [String: Any], ["id": "admin" as Any, "label": "Administrative Dashboard" as Any] as [String: Any], ["id": "region" as Any, "label": "North America" as Any] as [String: Any], ["id": "sales" as Any, "label": "Regional Sales" as Any] as [String: Any], ["id": "q4" as Any, "label": "Q4 2025 Results" as Any] as [String: Any], ["id": "detail" as Any, "label": "Monthly Breakdown" as Any] as [String: Any]] as [Any] as? [Any] ?? []).enumerated()), id: \.offset) { idx, crumb in
@@ -660,7 +667,7 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               Text(verbatim: specString("Tabs"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               VStack(spacing: 0) {
                 Picker(specString("Tabs"), selection: Binding(get: { specString(vm.activeTab) }, set: { newValue in let id: Any = newValue; vm.setTab(id) })) {
@@ -678,35 +685,35 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
               Text(verbatim: specString("Typography"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               Text(verbatim: specString("Display Large"))
                 .font(.largeTitle)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-display-lg-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-display-lg-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               Text(verbatim: specString("Heading Large"))
                 .font(.largeTitle)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               Text(verbatim: specString("Heading Medium"))
                 .font(.title)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               Text(verbatim: specString("Heading Small"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               Text(verbatim: specString("Body text — The quick brown fox jumps over the lazy dog. This is regular paragraph text that demonstrates the body font at its default size and weight."))
                 .font(.body)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               Text(verbatim: specString("Label Medium"))
                 .font(.body)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-md-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-md-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               Text(verbatim: specString("Caption — supplementary information"))
                 .font(.caption2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
             }
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
@@ -716,7 +723,7 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               Text(verbatim: specString("Skeleton"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               RoundedRectangle(cornerRadius: 8)
                 .fill(Color(.tertiarySystemGroupedBackground))
@@ -730,7 +737,7 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               Text(verbatim: specString("Empty State"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               ContentUnavailableView(specString("No items found"), systemImage: "tray", description: Text(specString("Try adjusting your filters or create a new item.")))
                 .frame(height: 200)
@@ -742,17 +749,17 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               Text(verbatim: specString("Card Container"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               VStack(alignment: .leading) {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                   Text(verbatim: specString("Card Title"))
                     .font(.title2)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-primary"))
                   Text(verbatim: specString("This is a Card component used as a container."))
                     .font(.body)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                 }
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
@@ -770,13 +777,13 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               Text(verbatim: specString("Progress"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
                 HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
                   Text(verbatim: specString("65%"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   VStack(alignment: .leading, spacing: 0) {
                     ProgressView(value: specProgressValue(specDouble(vm.progressValue), 0, 100), total: 100)
@@ -789,7 +796,7 @@ struct ThemePreviewView: View {
                 HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
                   Text(verbatim: specString("40%"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   VStack(alignment: .leading, spacing: 0) {
                     ProgressView(value: specProgressValue(specDouble(vm.progressHalf), 0, 100), total: 100)
@@ -809,7 +816,7 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
               Text(verbatim: specString("Alerts"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               HStack(alignment: .top, spacing: 12) {
                 Image(systemName: specAlertIcon(specString("success")))
@@ -863,7 +870,7 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               Text(verbatim: specString("Timeline"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(([["id": "1" as Any, "title": "Order placed" as Any, "description": "Order #1234 confirmed" as Any, "date": "Jan 15" as Any, "status": "completed" as Any] as [String: Any], ["id": "2" as Any, "title": "Processing" as Any, "description": "Payment verified" as Any, "date": "Jan 16" as Any, "status": "completed" as Any] as [String: Any], ["id": "3" as Any, "title": "Shipped" as Any, "description": "In transit via FedEx" as Any, "date": "Jan 17" as Any, "status": "active" as Any] as [String: Any], ["id": "4" as Any, "title": "Delivered" as Any, "description": "Estimated Jan 20" as Any, "date": "" as Any, "status": "pending" as Any] as [String: Any]] as [Any] as? [Any] ?? []).enumerated()), id: \.offset) { idx, item in
@@ -890,7 +897,7 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               Text(verbatim: specString("Form Controls"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
                 Group {
@@ -1006,12 +1013,12 @@ struct ThemePreviewView: View {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                   Text(verbatim: specString("MultiSelect options"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
                     Text(verbatim: specString("display:"))
                       .font(.footnote)
-                      .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                      .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                       .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                     Picker("", selection: Binding(get: { specString(vm.msDisplay) }, set: { vm.msDisplay = $0 })) {
                       Text("chips").tag("chips")
@@ -1023,7 +1030,7 @@ struct ThemePreviewView: View {
                   HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
                     Text(verbatim: specString("mode:"))
                       .font(.footnote)
-                      .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                      .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                       .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                     Picker("", selection: Binding(get: { specString(vm.msMode) }, set: { vm.msMode = $0 })) {
                       Text("dropdown").tag("dropdown")
@@ -1056,7 +1063,7 @@ struct ThemePreviewView: View {
                 })
                 Text(verbatim: specString("Checkboxes"))
                   .font(.body)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-md-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-md-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                 Toggle(specString("Accept terms"), isOn: Binding(get: { specTruthy(vm.checkboxChecked) }, set: { newValue in let v: Any = newValue; vm.setCheckbox(v) }))
                   .toggleStyle(SpecCheckToggleStyle(tint: nil))
@@ -1069,7 +1076,7 @@ struct ThemePreviewView: View {
                   .disabled(specTruthy(true))
                 Text(verbatim: specString("Toggles"))
                   .font(.body)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-md-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-md-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                 Toggle(specString("Dark mode"), isOn: Binding(get: { specTruthy(vm.toggleChecked) }, set: { newValue in let v: Any = newValue; vm.setToggle(v) }))
                 Toggle(specString("Notifications"), isOn: Binding(get: { specTruthy(vm.toggleNotifications) }, set: { newValue in let v: Any = newValue; vm.setToggleNotifications(v) }))
@@ -1077,7 +1084,7 @@ struct ThemePreviewView: View {
                   .disabled(specTruthy(true))
                 Text(verbatim: specString("Radio Buttons"))
                   .font(.body)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-md-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-md-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                 Button(action: { let v: Any = specString("option1"); vm.setRadio(v) }) {
                   HStack(alignment: .center, spacing: 10) {
@@ -1142,13 +1149,14 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               Text(verbatim: specString("Stat"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
                 VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                   Image(systemName: specIconName(specString("star")))
                     .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-lg"))))
                     .foregroundStyle(ThemeManager.shared.color("interactive"))
+                    .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-lg")))
                   VStack(alignment: .center, spacing: 2) {
                     Text(specString("Revenue")).font(.body).textCase(.uppercase).tracking(0.8).foregroundStyle(ThemeManager.shared.color("text-secondary")).lineLimit(1).minimumScaleFactor(0.7)
                     Text(specString("$12,345")).font(.title3.weight(.bold)).foregroundStyle(ThemeManager.shared.color("text-primary")).lineLimit(1).minimumScaleFactor(0.6)
@@ -1174,6 +1182,7 @@ struct ThemePreviewView: View {
                   Image(systemName: specIconName(specString("user")))
                     .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-lg"))))
                     .foregroundStyle(ThemeManager.shared.color("success"))
+                    .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-lg")))
                   VStack(alignment: .center, spacing: 2) {
                     Text(specString("Users")).font(.body).textCase(.uppercase).tracking(0.8).foregroundStyle(ThemeManager.shared.color("text-secondary")).lineLimit(1).minimumScaleFactor(0.7)
                     Text(specString("1,234")).font(.title3.weight(.bold)).foregroundStyle(ThemeManager.shared.color("text-primary")).lineLimit(1).minimumScaleFactor(0.6)
@@ -1199,6 +1208,7 @@ struct ThemePreviewView: View {
                   Image(systemName: specIconName(specString("loader")))
                     .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-lg"))))
                     .foregroundStyle(ThemeManager.shared.color("warning"))
+                    .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-lg")))
                   VStack(alignment: .center, spacing: 2) {
                     Text(specString("Sessions")).font(.body).textCase(.uppercase).tracking(0.8).foregroundStyle(ThemeManager.shared.color("text-secondary")).lineLimit(1).minimumScaleFactor(0.7)
                     Text(specString("5,678")).font(.title3.weight(.bold)).foregroundStyle(ThemeManager.shared.color("text-primary")).lineLimit(1).minimumScaleFactor(0.6)
@@ -1230,13 +1240,13 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               Text(verbatim: specString("Image"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                   Text(verbatim: specString("Normal"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                   AsyncImage(url: URL(string: specString("https://picsum.photos/300/200"))) { image in
                     image.resizable().aspectRatio(contentMode: .fit)
@@ -1249,7 +1259,7 @@ struct ThemePreviewView: View {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                   Text(verbatim: specString("Fallback"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                   AsyncImage(url: URL(string: specString("https://invalid.example.com/x.jpg"))) { image in
                     image.resizable().aspectRatio(contentMode: .fit)
@@ -1262,7 +1272,7 @@ struct ThemePreviewView: View {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                   Text(verbatim: specString("Lazy"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                   AsyncImage(url: URL(string: specString("https://picsum.photos/300/200?r=3"))) { image in
                     image.resizable().aspectRatio(contentMode: .fit)
@@ -1282,7 +1292,7 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
               Text(verbatim: specString("Toast (Spec Component)"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               if (vm.toastsVisible) as? Bool ?? false {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
@@ -1305,6 +1315,7 @@ struct ThemePreviewView: View {
                       .padding(.horizontal, 16)
                       .padding(.vertical, 8)
                       .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                      .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
                   }
                 }
               }
@@ -1318,7 +1329,7 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               Text(verbatim: specString("Modal (Spec Component)"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
                 Button(action: { specClick { Task { @MainActor in await vm.openModal() } } }) {
@@ -1338,11 +1349,11 @@ struct ThemePreviewView: View {
                   VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
                     Text(verbatim: specString("This is a modal dialog built entirely in Spec."))
                       .font(.body)
-                      .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                      .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                       .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                     Text(verbatim: specString("It supports focus trapping, scroll locking, and backdrop click to close."))
                       .font(.body)
-                      .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                      .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                       .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   }
 
@@ -1350,7 +1361,7 @@ struct ThemePreviewView: View {
                   .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { vm.modalOpen = false; vm.closeModal() } } }
                 }
                 .accessibilityElement(children: .contain)
-                .specAccessibilityLabel("Example Modal")
+                .specAccessibilityLabel(specSheetName(ariaLabel: nil, title: specString("Example Modal")))
               }
             }
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
@@ -1360,7 +1371,7 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               Text(verbatim: specString("Drawer (Spec Component)"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
                 Button(action: { specClick { Task { @MainActor in await vm.openDrawer() } } }) {
@@ -1372,6 +1383,7 @@ struct ThemePreviewView: View {
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
                     .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                    .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
                 }
               }
 
@@ -1380,19 +1392,19 @@ struct ThemePreviewView: View {
                   VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                     Text(verbatim: specString("Dashboard"))
                       .font(.body)
-                      .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                      .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                       .foregroundStyle(ThemeManager.shared.color("text-primary"))
                     Text(verbatim: specString("Settings"))
                       .font(.body)
-                      .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                      .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                       .foregroundStyle(ThemeManager.shared.color("text-primary"))
                     Text(verbatim: specString("Profile"))
                       .font(.body)
-                      .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                      .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                       .foregroundStyle(ThemeManager.shared.color("text-primary"))
                     Text(verbatim: specString("Help"))
                       .font(.body)
-                      .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                      .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                       .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   }
 
@@ -1409,7 +1421,7 @@ struct ThemePreviewView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               Text(verbatim: specString("Confirm Dialog (Spec Component)"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
                 Button(action: { specClick { Task { @MainActor in await vm.openConfirm() } } }) {
@@ -1459,7 +1471,7 @@ struct ThemePreviewView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
           Text(verbatim: specString("Text"))
             .font(.title2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
             Text(specString(""))
@@ -1476,7 +1488,7 @@ struct ThemePreviewView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
           Text(verbatim: specString("Stack"))
             .font(.title2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           HStack(alignment: .center, spacing: 0) {
             Text(specString("A"))
@@ -1507,7 +1519,7 @@ struct ThemePreviewView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
           Text(verbatim: specString("Pagination"))
             .font(.title2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           HStack(spacing: 8) {
             Button(action: { let specCur = specPageClamp(vm.paginationPage, specPageCount(100, 10)); if specCur > 1 { let specNewPage = specCur - 1; let p: Any = specNewPage; vm.setPaginationPage(p) } }) {
@@ -1529,7 +1541,7 @@ struct ThemePreviewView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
           Text(verbatim: specString("TimePicker"))
             .font(.title2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           TimePickerView(format: "12", label: "Meeting Time")
         }
@@ -1540,7 +1552,7 @@ struct ThemePreviewView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
           Text(verbatim: specString("Stepper"))
             .font(.title2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           StepperView(activeStep: vm.stepper2Step, steps: [["label": "Account" as Any] as [String: Any], ["label": "Profile" as Any] as [String: Any], ["label": "Review" as Any] as [String: Any], ["label": "Complete" as Any] as [String: Any]] as [Any])
           HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
@@ -1553,6 +1565,7 @@ struct ThemePreviewView: View {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
                 .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
             }
             Button(action: { specClick { Task { @MainActor in await vm.nextStepper2() } } }) {
               Text(specString("Next Step"))
@@ -1574,7 +1587,7 @@ struct ThemePreviewView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
           Text(verbatim: specString("Slider"))
             .font(.title2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .center) {
@@ -1596,7 +1609,7 @@ struct ThemePreviewView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
           Text(verbatim: specString("Select"))
             .font(.title2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           VStack(alignment: .leading, spacing: 4) {
             Text(specString("Framework")).font(.subheadline).foregroundStyle(.secondary)
@@ -1644,7 +1657,7 @@ struct ThemePreviewView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
           Text(verbatim: specString("Tooltip"))
             .font(.title2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
             HStack(spacing: 0) {
@@ -1657,6 +1670,7 @@ struct ThemePreviewView: View {
                   .padding(.horizontal, 16)
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                  .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
               }
             }
             .help(specString("Top tooltip"))
@@ -1671,6 +1685,7 @@ struct ThemePreviewView: View {
                   .padding(.horizontal, 16)
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                  .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
               }
             }
             .help(specString("Bottom tooltip"))
@@ -1685,6 +1700,7 @@ struct ThemePreviewView: View {
                   .padding(.horizontal, 16)
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                  .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
               }
             }
             .help(specString("Left tooltip"))
@@ -1699,6 +1715,7 @@ struct ThemePreviewView: View {
                   .padding(.horizontal, 16)
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                  .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
               }
             }
             .help(specString("Right tooltip"))
@@ -1717,7 +1734,7 @@ struct ThemePreviewView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
           Text(verbatim: specString("Popover"))
             .font(.title2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
             SpecPopoverHost(trigger: {
@@ -1730,16 +1747,17 @@ struct ThemePreviewView: View {
                   .padding(.horizontal, 16)
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                  .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
               }
             }, content: {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(verbatim: specString("Popover Content"))
                   .font(.body)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-md-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-md-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 Text(verbatim: specString("Click the trigger to open. Click outside to close."))
                   .font(.body)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
 
@@ -1754,16 +1772,17 @@ struct ThemePreviewView: View {
                   .padding(.horizontal, 16)
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                  .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
               }
             }, content: {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(verbatim: specString("Right Popover"))
                   .font(.body)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-md-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-md-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 Text(verbatim: specString("Positioned to the right of the trigger."))
                   .font(.body)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
 
@@ -1782,7 +1801,7 @@ struct ThemePreviewView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
           Text(verbatim: specString("Command Palette"))
             .font(.title2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           Button(action: { specClick { Task { @MainActor in await vm.openCmdPalette() } } }) {
             Text(specString("Open Command Palette"))
@@ -1794,6 +1813,7 @@ struct ThemePreviewView: View {
               .padding(.horizontal, 16)
               .padding(.vertical, 8)
               .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+              .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
           }
           CommandPaletteView(commands: [["id": "new" as Any, "label": "New File" as Any, "shortcut": "Ctrl+N" as Any] as [String: Any], ["id": "open" as Any, "label": "Open File" as Any, "shortcut": "Ctrl+O" as Any] as [String: Any], ["id": "save" as Any, "label": "Save" as Any, "shortcut": "Ctrl+S" as Any] as [String: Any], ["id": "settings" as Any, "label": "Open Settings" as Any, "description": "Configure preferences" as Any] as [String: Any], ["id": "theme" as Any, "label": "Change Theme" as Any, "description": "Switch color theme" as Any] as [String: Any]] as [Any], open: vm.cmdPaletteOpen, onDispatch: { specEvent, specPayload in
             _ = specPayload
@@ -1815,7 +1835,7 @@ struct ThemePreviewView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
           Text(verbatim: specString("Sidebar"))
             .font(.title2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           VStack(alignment: .leading, spacing: 0) {
             SidebarView(activeItem: vm.sidebarItem, collapsed: vm.sidebarCollapsed, sections: [["title": "Main" as Any, "items": [["id": "dashboard" as Any, "label": "Dashboard" as Any, "icon": "home" as Any] as [String: Any], ["id": "analytics" as Any, "label": "Analytics" as Any, "icon": "star" as Any] as [String: Any], ["id": "settings" as Any, "label": "Settings" as Any, "icon": "settings" as Any] as [String: Any]] as [Any] as Any] as [String: Any], ["title": "Account" as Any, "items": [["id": "profile" as Any, "label": "Profile" as Any, "icon": "user" as Any] as [String: Any], ["id": "logout" as Any, "label": "Logout" as Any, "icon": "arrowRight" as Any] as [String: Any]] as [Any] as Any] as [String: Any]] as [Any], onDispatch: { specEvent, specPayload in

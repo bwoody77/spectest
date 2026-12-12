@@ -16,6 +16,14 @@ final class BottomTabBarViewModel {
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
+  @ObservationIgnored var _specPropKey = ""
+  @ObservationIgnored var _specPropSynced: String?
+  func _specTakeProps(_ k: String, _ write: @escaping @MainActor () -> Void) {
+    _specPropKey = k
+    guard let was = _specPropSynced else { _specPropSynced = k; return }
+    if was == k { return }
+    Task { @MainActor in if self._specPropKey == k, self._specPropSynced != k { self._specPropSynced = k; write() } }
+  }
 }
 
 struct BottomTabBarView: View {
@@ -32,6 +40,7 @@ struct BottomTabBarView: View {
   private var _specParamKey: String { specChangeKey(activeTab) + "\u{1}" + specChangeKey(ariaLabel) + "\u{1}" + specChangeKey(dotTabIds) + "\u{1}" + specChangeKey(raisedTabId) + "\u{1}" + specChangeKey(showLabels) + "\u{1}" + specChangeKey(tabs) }
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
+    let _ = vm._specTakeProps(_specParamKey) { vm.activeTab = activeTab; vm.ariaLabel = ariaLabel; vm.dotTabIds = dotTabIds; vm.raisedTabId = raisedTabId; vm.showLabels = showLabels; vm.tabs = tabs }
     VStack(alignment: .leading, spacing: 0) {
       HStack(alignment: .center, spacing: 0) {
         ForEach(Array(specArr(vm.tabs).enumerated()), id: \.offset) { _idx, tab in
@@ -45,6 +54,7 @@ struct BottomTabBarView: View {
                       Image(systemName: specIconName(specString(specGet(tab, "icon"))))
                         .font(.system(size: specPx("26px")))
                         .foregroundStyle((specEq(vm.activeTab, specGet(tab, "id")) ? ThemeManager.shared.color("on-interactive") : ThemeManager.shared.color("text-tertiary")))
+                        .frame(minHeight: specPx("26px"))
                     }
                   }
                 }
@@ -65,6 +75,7 @@ struct BottomTabBarView: View {
                     Image(systemName: specIconName(specString(specGet(tab, "icon"))))
                       .font(.system(size: specPx("22px")))
                       .foregroundStyle((specEq(vm.activeTab, specGet(tab, "id")) ? ThemeManager.shared.color("accent") : ThemeManager.shared.color("text-tertiary")))
+                      .frame(minHeight: specPx("22px"))
                   }
                 }
               }
@@ -86,7 +97,7 @@ struct BottomTabBarView: View {
               if specEq(vm.showLabels, true) {
               Text(verbatim: specString(specGet(tab, "label")))
                 .font(.caption2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                 .foregroundStyle((specEq(vm.activeTab, specGet(tab, "id")) ? ThemeManager.shared.color("accent") : ThemeManager.shared.color("text-tertiary")))
               }
             }
@@ -114,7 +125,7 @@ struct BottomTabBarView: View {
                 .environment(\.specPlacedLayerSize, specG.size)
               }
             }
-            .contentShape(Rectangle())
+            .background { Color.clear.contentShape(Rectangle()) }
           }
           .buttonStyle(.plain)
           .specAriaLabel(((specIncludes(vm.dotTabIds, specGet(tab, "id")) && (!((specNeq(vm.raisedTabId, "") && specEq(vm.raisedTabId, specGet(tab, "id")))))) ? "\(specString(specGet(tab, "label"))), new items" : specGet(tab, "label")))
@@ -123,8 +134,8 @@ struct BottomTabBarView: View {
       }
       .padding(.top, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
       .frame(maxWidth: specMountFills ? .infinity : nil, alignment: .center)
+      .background { Color.clear.specBorderSides(nil, top: ThemeManager.shared.rawToken("borders-default"), right: nil, bottom: nil, left: nil, radius: CGFloat(0)) }
       .background(ThemeManager.shared.color("surface"))
-      .specBorderSides(nil, top: ThemeManager.shared.rawToken("borders-default"), right: nil, bottom: nil, left: nil, radius: CGFloat(0))
       .accessibilityElement(children: .contain)
       .specAriaLabel((specNeq(vm.ariaLabel, "") ? vm.ariaLabel : "Primary"))
     }
@@ -137,6 +148,7 @@ struct BottomTabBarView: View {
       vm.raisedTabId = raisedTabId
       vm.showLabels = showLabels
       vm.tabs = tabs
+      vm._specPropSynced = _specParamKey
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

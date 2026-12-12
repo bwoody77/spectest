@@ -76,25 +76,27 @@ struct TaskFormView: View {
         Image(systemName: specIconName(specString("plus")))
           .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-md"))))
           .foregroundStyle(ThemeManager.shared.color("interactive"))
+          .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-md")))
         Text(verbatim: specString("Create New Task"))
           .font(.largeTitle)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-primary"))
         SpecPopoverHost(trigger: {
           Image(systemName: specIconName(specString("info")))
             .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-sm"))))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
+            .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-sm")))
         }, content: {
           Text(verbatim: specString("Fill in the required fields (Title and Assignee) then click Create Task."))
             .font(.body)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
         })
       }
 
       Text(verbatim: specString(vm.formSummary))
         .font(.footnote)
-        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
         .foregroundStyle(ThemeManager.shared.color("text-secondary"))
       if (vm.successVisible) as? Bool ?? false {
       VStack(alignment: .leading, spacing: 0) {
@@ -146,7 +148,7 @@ struct TaskFormView: View {
             VStack(alignment: .leading, spacing: 0) {
               Text(verbatim: specString(vm.titleError))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(Color(hex: "#db2424"))
             }
 
@@ -197,7 +199,7 @@ struct TaskFormView: View {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString(vm.assigneeError))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(Color(hex: "#db2424"))
               }
 

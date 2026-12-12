@@ -3451,6 +3451,7 @@ func specIconName(_ lucide: String) -> String {
 
         // Charts & Data
         "bar-chart": "chart.bar.fill",
+        "chart-column": "chart.bar.fill",
         "palette": "paintpalette.fill",
 
         // Added 2026-09-15. Every name below was verified against
@@ -3463,6 +3464,7 @@ func specIconName(_ lucide: String) -> String {
         "chevron-right": "chevron.right",
         "chevrons-up-down": "chevron.up.chevron.down",
         "more-horizontal": "ellipsis",
+        "ellipsis": "ellipsis",
         "rotate-ccw": "arrow.counterclockwise",
         "rotate-cw": "arrow.clockwise",
         "refresh-cw": "arrow.clockwise",
@@ -3557,6 +3559,9 @@ func specIconName(_ lucide: String) -> String {
         "wrench": "wrench.and.screwdriver.fill",
         "cloud": "cloud.fill",
         "wind": "wind",
+        // ParFlight's round rows and Play tab (bwoody77/discgolf#18).
+        "target": "target",
+        "disc-3": "opticaldisc",
     ]
     // An unmapped name used to be returned verbatim. A lucide name is not an
     // SF Symbol, so Image(systemName:) drew NOTHING — the charter login's icon
@@ -4159,6 +4164,15 @@ func specPaddingInsets(_ val: Any?) -> EdgeInsets {
 extension View {
     func specPadding(_ val: Any?) -> some View {
         self.padding(specPaddingInsets(val))
+    }
+
+    /// One half of a bound `margin:` on a Button: its negative edges
+    /// (`pull: true`), which go on the Button, or its positive ones, which
+    /// stay in the label (spec#469).
+    func specPadding(_ val: Any?, pull: Bool) -> some View {
+        let i = specPaddingInsets(val)
+        let half: (CGFloat) -> CGFloat = { pull ? min($0, 0) : max($0, 0) }
+        return self.padding(EdgeInsets(top: half(i.top), leading: half(i.leading), bottom: half(i.bottom), trailing: half(i.trailing)))
     }
 }
 
@@ -6818,6 +6832,10 @@ struct SpecEditableGridEdits {
 
     static func cellKey(_ rowId: String, _ colKey: String) -> String { rowId + "::" + colKey }
 
+    /// A cell field's accessible name, by its 1-based position as the web's
+    /// egCellName words it (spec#462). English only, like the grid's "No rows".
+    static func cellName(row: Int, column: Int) -> String { "Row \(row), column \(column)" }
+
     /// What the cell shows: the edit, else the row's own value.
     func shown(_ rowId: String, _ colKey: String, original: String) -> String {
         values[Self.cellKey(rowId, colKey)] ?? original
@@ -6991,7 +7009,7 @@ struct EditableGridView: View {
         .accessibilityAddTraits(.isHeader)
     }
 
-    private func bodyCell(_ row: Any, rowIndex: Int, col: Any) -> some View {
+    private func bodyCell(_ row: Any, rowIndex: Int, colIndex: Int, col: Any) -> some View {
         let rowRaw: Any = specGet(row, idField).flatMap { $0 is NSNull ? nil : $0 } ?? Double(rowIndex)
         let rowId = specString(rowRaw)
         let colKey = specString(specGet(col, "key") ?? "")
@@ -7000,7 +7018,8 @@ struct EditableGridView: View {
         let w = Self.widths(col)
         return SpecEditableGridCell(
             shown: edits.shown(rowId, colKey, original: original),
-            label: Self.heading(col) + ", row \(rowIndex + 1)",
+            label: SpecEditableGridEdits.cellName(row: rowIndex + 1, column: colIndex + 1),
+            placeholder: Self.heading(col),
             kind: specString(specGet(col, "type") ?? ""),
             options: specArr(specGet(col, "options")),
             editable: !(specGet(col, "editable") as? Bool == false),
@@ -7043,7 +7062,7 @@ struct EditableGridView: View {
             Divider()
             ForEach(Array(items.enumerated()), id: \.offset) { i, row in
                 HStack(spacing: 0) {
-                    ForEach(Array(cols.enumerated()), id: \.offset) { _, col in bodyCell(row, rowIndex: i, col: col) }
+                    ForEach(Array(cols.enumerated()), id: \.offset) { c, col in bodyCell(row, rowIndex: i, colIndex: c, col: col) }
                 }
                 .background(specTruthy(striped) && i % 2 == 1 ? Color(.secondarySystemBackground) : Color.clear)
                 Divider()
@@ -7079,7 +7098,10 @@ typealias EditableGridNativeView = EditableGridView
 /// the focus leaves (or on Return); a select column picks from a menu.
 private struct SpecEditableGridCell: View {
     let shown: String
+    /// VoiceOver's name for the field or menu: the cell's position.
     let label: String
+    /// The empty text field's hint: the column heading.
+    let placeholder: String
     let kind: String
     let options: [Any]
     let editable: Bool
@@ -7114,7 +7136,7 @@ private struct SpecEditableGridCell: View {
                 }
                 .accessibilityLabel(label)
             } else {
-                TextField(label, text: $text)
+                TextField(placeholder, text: $text)
                     .keyboardType(kind == "number" ? .decimalPad : .default)
                     .focused($focused)
                     .onSubmit { onCommit(text) }
@@ -7469,6 +7491,46 @@ func specDash(_ v: Any?) -> [Double] {
 func specButtonLabel(_ label: Any?, loading: Bool, loadingLabel: Any?) -> String {
     let busy = specString(loadingLabel)
     return loading && !busy.isEmpty ? busy : specString(label)
+}
+
+/// The look of a Button whose `variant` is known only at run time (spec#411),
+/// each the static branch of the SwiftUI emitter for that variant. A value the
+/// registry does not declare draws as secondary. Here and not in the view, so
+/// the emitted button stays small enough for swiftc to type-check.
+func specButtonIsFilled(_ variant: String) -> Bool {
+    variant == "primary" || variant == "destructive"
+}
+
+/// The label, icon and loading spinner.
+func specButtonInk(_ variant: String) -> Color {
+    if specButtonIsFilled(variant) { return .white }
+    return ThemeManager.shared.color(variant == "destructive-outline" ? "destructive" : "interactive")
+}
+
+func specButtonFill(_ variant: String) -> Color {
+    switch variant {
+    case "primary": return ThemeManager.shared.color("interactive")
+    case "destructive": return ThemeManager.shared.color("destructive")
+    case "ghost", "link", "destructive-outline", "outline": return .clear
+    default: return Color(.tertiarySystemFill)
+    }
+}
+
+/// What lies under the fill: the system gray is translucent, so it sits on the
+/// theme's surface and reads on a colored card too.
+func specButtonBacking(_ variant: String) -> Color {
+    switch variant {
+    case "primary", "destructive", "ghost", "link", "destructive-outline", "outline": return .clear
+    default: return ThemeManager.shared.color("surface")
+    }
+}
+
+func specButtonStroke(_ variant: String) -> Color {
+    switch variant {
+    case "destructive-outline": return ThemeManager.shared.color("destructive")
+    case "outline": return ThemeManager.shared.color("interactive").opacity(0.35)
+    default: return .clear
+    }
 }
 
 /// A bound `text-anchor` as a horizontal UnitPoint fraction: middle 0.5, end 1,

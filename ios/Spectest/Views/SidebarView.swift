@@ -12,6 +12,14 @@ final class SidebarViewModel {
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
+  @ObservationIgnored var _specPropKey = ""
+  @ObservationIgnored var _specPropSynced: String?
+  func _specTakeProps(_ k: String, _ write: @escaping @MainActor () -> Void) {
+    _specPropKey = k
+    guard let was = _specPropSynced else { _specPropSynced = k; return }
+    if was == k { return }
+    Task { @MainActor in if self._specPropKey == k, self._specPropSynced != k { self._specPropSynced = k; write() } }
+  }
 }
 
 struct SidebarView: View {
@@ -26,6 +34,7 @@ struct SidebarView: View {
   private var _specParamKey: String { specChangeKey(activeItem) + "\u{1}" + specChangeKey(collapsed) + "\u{1}" + specChangeKey(collapsedWidth) + "\u{1}" + specChangeKey(sections) + "\u{1}" + specChangeKey(width) }
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
+    let _ = vm._specTakeProps(_specParamKey) { vm.activeItem = activeItem; vm.collapsed = collapsed; vm.collapsedWidth = collapsedWidth; vm.sections = sections; vm.width = width }
     VStack(alignment: .leading, spacing: 0) {
       VStack(alignment: .leading, spacing: 0) {
         if specEq(vm.collapsed, true) {
@@ -35,7 +44,7 @@ struct SidebarView: View {
           HStack(alignment: .center, spacing: 0) {
             Text(verbatim: specString("»"))
               .font(.body)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
           .frame(width: CGFloat(32), alignment: .center)
@@ -57,7 +66,7 @@ struct SidebarView: View {
           HStack(alignment: .center, spacing: 0) {
             Text(verbatim: specString("«"))
               .font(.body)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
           .frame(width: CGFloat(32), alignment: .center)
@@ -78,7 +87,7 @@ struct SidebarView: View {
             VStack(alignment: .leading, spacing: 0) {
               Text(verbatim: specString(specGet(section, "title")))
                 .font(.caption2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 .textCase(.uppercase)
             }
@@ -94,6 +103,7 @@ struct SidebarView: View {
                       Image(systemName: specIconName(specString((!specIsNil(specGet(item, "icon")) ? specGet(item, "icon") : "circle"))))
                         .font(.system(size: specPx(18)))
                         .foregroundStyle((specEq(specGet(item, "id"), vm.activeItem) ? ThemeManager.shared.color("interactive") : ThemeManager.shared.color("text-secondary")))
+                        .frame(minHeight: specPx(18))
                     }
                   }
                 }
@@ -104,7 +114,7 @@ struct SidebarView: View {
                 VStack(alignment: .leading, spacing: 0) {
                   Text(verbatim: specString(specGet(item, "label")))
                     .font(.body)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                     .foregroundStyle((specEq(specGet(item, "id"), vm.activeItem) ? ThemeManager.shared.color("text-primary") : ThemeManager.shared.color("text-secondary")))
                 }
                 .opacity(specPx((specEq(vm.collapsed, false) ? 1 : 0)))
@@ -148,6 +158,7 @@ struct SidebarView: View {
       vm.collapsedWidth = collapsedWidth
       vm.sections = sections
       vm.width = width
+      vm._specPropSynced = _specParamKey
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

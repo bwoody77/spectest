@@ -34,6 +34,14 @@ final class TaskDetailViewModel {
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
+  @ObservationIgnored var _specPropKey = ""
+  @ObservationIgnored var _specPropSynced: String?
+  func _specTakeProps(_ k: String, _ write: @escaping @MainActor () -> Void) {
+    _specPropKey = k
+    guard let was = _specPropSynced else { _specPropSynced = k; return }
+    if was == k { return }
+    Task { @MainActor in if self._specPropKey == k, self._specPropSynced != k { self._specPropSynced = k; write() } }
+  }
 }
 
 struct TaskDetailView: View {
@@ -45,14 +53,16 @@ struct TaskDetailView: View {
   private var _specParamKey: String { specChangeKey(task) + "\u{1}" + specChangeKey(view) }
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
+    let _ = vm._specTakeProps(_specParamKey) { vm.task = task; vm.view = view }
     VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
       HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
         Image(systemName: specIconName(specString("eye")))
           .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-md"))))
           .foregroundStyle(ThemeManager.shared.color("interactive"))
+          .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-md")))
         Text(verbatim: specString("Task Detail"))
           .font(.largeTitle)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-primary"))
       }
 
@@ -79,6 +89,7 @@ struct TaskDetailView: View {
       vm.onDispatch = onDispatch
       vm.task = task
       vm.view = view
+      vm._specPropSynced = _specParamKey
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
@@ -91,7 +102,7 @@ struct TaskDetailView: View {
           VStack(alignment: .leading, spacing: 0) {
             Text(verbatim: specString(vm.detailHeading))
               .font(.title)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
           }
           .padding(.leading, specBorderWidth(ThemeManager.shared.rawToken("borders-accent-interactive-strong")))
@@ -111,7 +122,7 @@ struct TaskDetailView: View {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(verbatim: specString("Status"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   .textCase(.uppercase)
                 SpecStatusPill(status: specString(vm.taskStatus))
@@ -124,7 +135,7 @@ struct TaskDetailView: View {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(verbatim: specString("Priority"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   .textCase(.uppercase)
                 SpecPriorityPill(priority: specString(vm.taskPriority))
@@ -137,7 +148,7 @@ struct TaskDetailView: View {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(verbatim: specString("Assignee"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   .textCase(.uppercase)
                 Text(verbatim: specString(vm.taskAssignee))
@@ -152,12 +163,12 @@ struct TaskDetailView: View {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(verbatim: specString("Created"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   .textCase(.uppercase)
                 Text(verbatim: specString(vm.taskDate))
                   .font(.body)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-mono-md-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-mono-md-fontWeight")))
                   .monospacedDigit()
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
               }
@@ -177,6 +188,7 @@ struct TaskDetailView: View {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
                 .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
             }
             Button(action: { specClick { Task { @MainActor in await vm.showDeleteConfirm() } } }) {
               Text(specString("Delete Task"))

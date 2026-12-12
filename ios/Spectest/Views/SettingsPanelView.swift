@@ -88,14 +88,15 @@ struct SettingsPanelView: View {
         Image(systemName: specIconName(specString("settings")))
           .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-md"))))
           .foregroundStyle(ThemeManager.shared.color("interactive"))
+          .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-md")))
         Text(verbatim: specString("Settings"))
           .font(.largeTitle)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
       }
 
       Text(verbatim: specString(vm.settingsSummary))
         .font(.footnote)
-        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
         .foregroundStyle(ThemeManager.shared.color("text-secondary"))
       if (vm.savedVisible) as? Bool ?? false {
       VStack(alignment: .leading, spacing: 0) {
@@ -121,9 +122,10 @@ struct SettingsPanelView: View {
             Image(systemName: specIconName(specString("user")))
               .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-sm"))))
               .foregroundStyle(ThemeManager.shared.color("interactive"))
+              .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-sm")))
             Text(verbatim: specString("Profile"))
               .font(.title)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
           }
 
           LazyVGrid(columns: [GridItem(.adaptive(minimum: 300))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
@@ -138,7 +140,7 @@ struct SettingsPanelView: View {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString(vm.nameError))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(Color(hex: "#db2424"))
               }
 
@@ -156,7 +158,7 @@ struct SettingsPanelView: View {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString(vm.emailError))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(Color(hex: "#db2424"))
               }
 
@@ -181,9 +183,10 @@ struct SettingsPanelView: View {
             Image(systemName: specIconName(specString("globe")))
               .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-sm"))))
               .foregroundStyle(ThemeManager.shared.color("interactive"))
+              .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-sm")))
             Text(verbatim: specString("Localization"))
               .font(.title)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
           }
 
           LazyVGrid(columns: [GridItem(.adaptive(minimum: 200))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
@@ -295,9 +298,10 @@ struct SettingsPanelView: View {
             Image(systemName: specIconName(specString("bell")))
               .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-sm"))))
               .foregroundStyle(ThemeManager.shared.color("interactive"))
+              .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-sm")))
             Text(verbatim: specString("Notifications"))
               .font(.title)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
           }
 
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
@@ -316,9 +320,10 @@ struct SettingsPanelView: View {
             Image(systemName: specIconName(specString("monitor")))
               .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-sm"))))
               .foregroundStyle(ThemeManager.shared.color("interactive"))
+              .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-sm")))
             Text(verbatim: specString("Display"))
               .font(.title)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
           }
 
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {

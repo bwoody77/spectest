@@ -150,11 +150,11 @@ struct FormDemoView: View {
     VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
       Text(verbatim: specString("Form Validation (@form block)"))
         .font(.largeTitle)
-        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
         .foregroundStyle(ThemeManager.shared.color("text-primary"))
       Text(verbatim: specString("The @form block adds field-level validation, touched tracking, and dirty state with zero boilerplate."))
         .font(.body)
-        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
         .foregroundStyle(ThemeManager.shared.color("text-secondary"))
       HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
         Button(action: { specClick { vm.setActiveForm("contact") } }) {
@@ -214,14 +214,14 @@ struct FormDemoView: View {
               HStack(alignment: .center, spacing: 0) {
                 Text(verbatim: specString("Contact Us"))
                   .font(.title2)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 Spacer(minLength: 0)
                 if (vm._form_dirty) as? Bool ?? false {
                 VStack(alignment: .leading, spacing: 0) {
                   Text(verbatim: specString("Unsaved changes"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                     .foregroundStyle(Color(hex: "#92400e"))
                 }
                 .padding(specBorderWidth("1px solid #fde68a"))
@@ -238,7 +238,7 @@ struct FormDemoView: View {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                   Text(verbatim: specString("First Name"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-primary"))
                   SpecTextField(specString("Jane"), text: Binding(get: { vm.firstName as? String ?? "" }, set: { newValue in vm.firstName = newValue; let v: Any = newValue; vm.setFirstName(v) }), onBlur: { vm._touchField("firstName") })
                     .textFieldStyle(.roundedBorder)
@@ -248,7 +248,7 @@ struct FormDemoView: View {
                   VStack(alignment: .leading, spacing: 0) {
                     Text(verbatim: specString(vm._fld_firstName_error))
                       .font(.footnote)
-                      .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                      .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                       .foregroundStyle(Color(hex: "#dc2626"))
                   }
 
@@ -259,7 +259,7 @@ struct FormDemoView: View {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                   Text(verbatim: specString("Last Name"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-primary"))
                   SpecTextField(specString("Doe"), text: Binding(get: { vm.lastName as? String ?? "" }, set: { newValue in vm.lastName = newValue; let v: Any = newValue; vm.setLastName(v) }), onBlur: { vm._touchField("lastName") })
                     .textFieldStyle(.roundedBorder)
@@ -269,7 +269,7 @@ struct FormDemoView: View {
                   VStack(alignment: .leading, spacing: 0) {
                     Text(verbatim: specString(vm._fld_lastName_error))
                       .font(.footnote)
-                      .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                      .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                       .foregroundStyle(Color(hex: "#dc2626"))
                   }
 
@@ -282,7 +282,7 @@ struct FormDemoView: View {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                 Text(verbatim: specString("Email"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 SpecTextField(specString("jane@example.com"), text: Binding(get: { vm.email as? String ?? "" }, set: { newValue in vm.email = newValue; let v: Any = newValue; vm.setEmail(v) }), onBlur: { vm._touchField("email") })
                   .textFieldStyle(.roundedBorder)
@@ -295,7 +295,7 @@ struct FormDemoView: View {
                 VStack(alignment: .leading, spacing: 0) {
                   Text(verbatim: specString(vm._fld_email_error))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                     .foregroundStyle(Color(hex: "#dc2626"))
                 }
 
@@ -305,7 +305,7 @@ struct FormDemoView: View {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                 Text(verbatim: specString("Message"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 SpecTextEditor(text: Binding(get: { vm.message as? String ?? "" }, set: { newValue in vm.message = newValue; let v: Any = newValue; vm.setMessage(v) }), placeholder: specString("Tell us how we can help..."), lines: specTextareaLines(4), onBlur: { vm._touchField("message") })
                   .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(.separator)))
@@ -314,7 +314,7 @@ struct FormDemoView: View {
                 VStack(alignment: .leading, spacing: 0) {
                   Text(verbatim: specString(vm._fld_message_error))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                     .foregroundStyle(Color(hex: "#dc2626"))
                 }
 
@@ -325,7 +325,7 @@ struct FormDemoView: View {
               HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
                 Text(verbatim: specString("Please fix the errors above before submitting."))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(Color(hex: "#dc2626"))
               }
               .padding(specBorderWidth("1px solid #fecaca"))
@@ -339,11 +339,11 @@ struct FormDemoView: View {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(verbatim: specString("Message sent successfully!"))
                   .font(.title2)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                   .foregroundStyle(Color(hex: "#166534"))
                 Text(verbatim: specString("We received your form data and will be in touch soon."))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(Color(hex: "#166534"))
               }
               .padding(specBorderWidth("1px solid #bbf7d0"))
@@ -397,13 +397,13 @@ struct FormDemoView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
               Text(verbatim: specString("Form State"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 HStack(alignment: .center, spacing: 0) {
                   Text(verbatim: specString("Valid"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   Spacer(minLength: 0)
                   Text(verbatim: ({ () -> String in
@@ -411,7 +411,7 @@ struct FormDemoView: View {
           return specString("✗ No")
         })())
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                     .foregroundStyle(((vm._form_valid) as? Bool ?? false ? Color(hex: "#166534") : Color(hex: "#dc2626")))
                 }
                 .frame(maxWidth: .infinity)
@@ -419,7 +419,7 @@ struct FormDemoView: View {
                 HStack(alignment: .center, spacing: 0) {
                   Text(verbatim: specString("Dirty"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   Spacer(minLength: 0)
                   Text(verbatim: ({ () -> String in
@@ -427,7 +427,7 @@ struct FormDemoView: View {
           return specString("No")
         })())
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 }
                 .frame(maxWidth: .infinity)
@@ -435,7 +435,7 @@ struct FormDemoView: View {
                 HStack(alignment: .center, spacing: 0) {
                   Text(verbatim: specString("Submit attempted"))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   Spacer(minLength: 0)
                   Text(verbatim: ({ () -> String in
@@ -443,7 +443,7 @@ struct FormDemoView: View {
           return specString("No")
         })())
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 }
                 .frame(maxWidth: .infinity)
@@ -453,23 +453,23 @@ struct FormDemoView: View {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                 Text(verbatim: specString("Field errors:"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                 Text(verbatim: specString("firstName: \(specString(specCoalesce(vm._fld_firstName_error, "OK")))"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 Text(verbatim: specString("lastName: \(specString(specCoalesce(vm._fld_lastName_error, "OK")))"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 Text(verbatim: specString("email: \(specString(specCoalesce(vm._fld_email_error, "OK")))"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 Text(verbatim: specString("message: \(specString(specCoalesce(vm._fld_message_error, "OK")))"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
               }
 
@@ -490,12 +490,12 @@ struct FormDemoView: View {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
               Text(verbatim: specString("How @form works"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
                 Text(verbatim: specString("1. Declare field validators in @form"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 VStack(alignment: .leading, spacing: 0) {
                   Text(verbatim: specString("@form {\n  email: required, email\n  password: required, min-length(8)\n}"))
@@ -510,7 +510,7 @@ struct FormDemoView: View {
                 .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
                 Text(verbatim: specString("2. Keep field values in @state as normal"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 VStack(alignment: .leading, spacing: 0) {
                   Text(verbatim: specString("@state { email: \"\"  password: \"\" }"))
@@ -525,7 +525,7 @@ struct FormDemoView: View {
                 .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
                 Text(verbatim: specString("3. Call _touchField on blur, _submitForm on submit"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 VStack(alignment: .leading, spacing: 0) {
                   Text(verbatim: specString("TextInput(...) { on blur: _touchField(\"email\") }\nButton(\"Submit\") { on click: _submitForm() }"))
@@ -540,7 +540,7 @@ struct FormDemoView: View {
                 .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
                 Text(verbatim: specString("4. Use generated signals in the template"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 VStack(alignment: .leading, spacing: 0) {
                   Text(verbatim: specString("error: _fld_email_touched && _fld_email_error != null\nbutton disabled: !_form_valid\ntext(_fld_email_error)  // shows error message"))

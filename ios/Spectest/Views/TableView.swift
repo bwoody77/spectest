@@ -12,6 +12,14 @@ final class TableViewModel {
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
+  @ObservationIgnored var _specPropKey = ""
+  @ObservationIgnored var _specPropSynced: String?
+  func _specTakeProps(_ k: String, _ write: @escaping @MainActor () -> Void) {
+    _specPropKey = k
+    guard let was = _specPropSynced else { _specPropSynced = k; return }
+    if was == k { return }
+    Task { @MainActor in if self._specPropKey == k, self._specPropSynced != k { self._specPropSynced = k; write() } }
+  }
   var _specSlots: [String: Any] = [:]
 }
 
@@ -29,6 +37,7 @@ struct TableView: View {
   private var _specParamKey: String { specChangeKey(columns) + "\u{1}" + specChangeKey(emphasisKey) + "\u{1}" + specChangeKey(header) + "\u{1}" + specChangeKey(rows) + "\u{1}" + specChangeKey(striped) }
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
+    let _ = vm._specTakeProps(_specParamKey) { vm.columns = columns; vm.emphasisKey = emphasisKey; vm.header = header; vm.rows = rows; vm.striped = striped }
     VStack(alignment: .leading, spacing: 0) {
       ScrollView(.vertical, showsIndicators: true) {
       VStack(alignment: .leading, spacing: 0) {
@@ -38,7 +47,7 @@ struct TableView: View {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString(specGet(col, "header")))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-strong-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-strong-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   .textCase(specTextCase(({ () -> Any in switch specString(vm.header) {
 case specString("plain"): return "none"
@@ -59,8 +68,8 @@ default: return "uppercase"
         .specPercentHost()
         .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .frame(maxWidth: .infinity, alignment: .leading)
+        .background { Color.clear.specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0)) }
         .background(ThemeManager.shared.color("surface-raised"))
-        .specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0))
         ForEach(Array(specArr(vm.rows).enumerated()), id: \.offset) { rowIndex, row in
           HStack(alignment: .center, spacing: 0) {
             ForEach(Array(specArr(vm.columns).enumerated()), id: \.offset) { _idx, col in
@@ -85,6 +94,7 @@ default: return "uppercase"
           .specPercentHost()
           .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
           .frame(maxWidth: .infinity, alignment: .leading)
+          .background { Color.clear.specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0)) }
           .background(({ () -> Color in switch specString(vm.striped) {
 case specString(true): return ({ () -> Color in switch specString((specDouble(rowIndex) .truncatingRemainder(dividingBy: specDouble(2)))) {
 case specString(0): return Color.clear
@@ -92,7 +102,6 @@ default: return ThemeManager.shared.color("surface-hover")
 } })()
 default: return Color.clear
 } })())
-          .specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0))
           .hoverEffect(.highlight)
         }
       }
@@ -111,6 +120,7 @@ default: return Color.clear
       vm.header = header
       vm.rows = rows
       vm.striped = striped
+      vm._specPropSynced = _specParamKey
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

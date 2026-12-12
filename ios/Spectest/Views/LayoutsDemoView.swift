@@ -37,14 +37,15 @@ struct LayoutsDemoView: View {
         Image(systemName: specIconName(specString("layout")))
           .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-md"))))
           .foregroundStyle(ThemeManager.shared.color("interactive"))
+          .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-md")))
         Text(verbatim: specString("Layout Packages"))
           .font(.largeTitle)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
       }
 
       Text(verbatim: specString("Curated page-level layouts from the spec-registry. Each layout composes existing components and works with all themes via design tokens."))
         .font(.body)
-        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
         .foregroundStyle(ThemeManager.shared.color("text-secondary"))
       ScrollView(.horizontal, showsIndicators: true) {
       HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
@@ -113,6 +114,7 @@ struct LayoutsDemoView: View {
               Image(systemName: specIconName(specString("lock")))
                 .font(.system(size: specPx(24)))
                 .foregroundStyle(ThemeManager.shared.color("on-interactive"))
+                .frame(minHeight: specPx(24))
               Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity)
@@ -123,11 +125,11 @@ struct LayoutsDemoView: View {
             VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
               Text(verbatim: specString("Sign In"))
                 .font(.largeTitle)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               Text(verbatim: specString("Welcome back! Enter your credentials."))
                 .font(.body)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -163,7 +165,7 @@ struct LayoutsDemoView: View {
               HStack(alignment: .center, spacing: 0) {
                 Text(verbatim: specString("Forgot password?"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("interactive"))
               }
 
@@ -172,7 +174,7 @@ struct LayoutsDemoView: View {
               HStack(alignment: .center, spacing: 0) {
                 Text(verbatim: specString("Create account"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("interactive"))
               }
 
@@ -182,7 +184,7 @@ struct LayoutsDemoView: View {
             .padding(.top, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
             .padding(.top, specPx(ThemeManager.shared.rawToken("spacing-3")))
             .frame(maxWidth: .infinity, alignment: .center)
-            .specBorderSides(nil, top: ThemeManager.shared.rawToken("borders-default"), right: nil, bottom: nil, left: nil, radius: CGFloat(0))
+            .background { Color.clear.specBorderSides(nil, top: ThemeManager.shared.rawToken("borders-default"), right: nil, bottom: nil, left: nil, radius: CGFloat(0)) }
             .specFullBasis()
           }
           .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -214,9 +216,10 @@ struct LayoutsDemoView: View {
               Image(systemName: specIconName(specString("home")))
                 .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-lg"))))
                 .foregroundStyle(ThemeManager.shared.color("interactive"))
+                .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-lg")))
               Text(verbatim: specString("Acme App"))
                 .font(.largeTitle)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
             }
 
@@ -238,15 +241,15 @@ struct LayoutsDemoView: View {
           .padding(.top, CGFloat(8))
           .padding(.bottom, CGFloat(8))
           .frame(maxWidth: .infinity, alignment: .center)
+          .background { Color.clear.specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0)) }
           .background(ThemeManager.shared.color("surface"))
-          .specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0))
           .specBoxShadow(ThemeManager.shared.rawToken("elevation-raised"))
           HStack(alignment: .center, spacing: 0) {
             ScrollView(.vertical, showsIndicators: true) {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
               Text(verbatim: specString("MAIN"))
                 .font(.caption2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 .textCase(.uppercase)
               ForEach(Array(specArr([["id": "home" as Any, "label": "Home" as Any, "icon": "home" as Any] as [String: Any], ["id": "analytics" as Any, "label": "Analytics" as Any, "icon": "bar-chart" as Any] as [String: Any], ["id": "users" as Any, "label": "Users" as Any, "icon": "user" as Any] as [String: Any]] as [Any]).enumerated()), id: \.offset) { _idx, item in
@@ -257,11 +260,12 @@ struct LayoutsDemoView: View {
                       Image(systemName: specIconName(specString(specGet(item, "icon"))))
                         .font(.system(size: specPx(18)))
                         .foregroundStyle((specEq(specGet(item, "id"), vm.dashNav) ? ThemeManager.shared.color("interactive") : ThemeManager.shared.color("text-secondary")))
+                        .frame(minHeight: specPx(18))
                     }
                   }
                   Text(verbatim: specString(specGet(item, "label")))
                     .font(.body)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                     .foregroundStyle((specEq(specGet(item, "id"), vm.dashNav) ? ThemeManager.shared.color("text-primary") : ThemeManager.shared.color("text-secondary")))
                 }
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
@@ -278,16 +282,17 @@ struct LayoutsDemoView: View {
               .specFrameHeight(specPx(ThemeManager.shared.rawToken("spacing-3")))
               Text(verbatim: specString("SYSTEM"))
                 .font(.caption2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 .textCase(.uppercase)
               HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Image(systemName: specIconName(specString("settings")))
                   .font(.system(size: specPx(18)))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
+                  .frame(minHeight: specPx(18))
                 Text(verbatim: specString("Settings"))
                   .font(.body)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
               .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
@@ -302,17 +307,17 @@ struct LayoutsDemoView: View {
             .frame(width: CGFloat(200), alignment: .leading)
             .frame(maxHeight: .infinity, alignment: .top)
             .frame(minWidth: CGFloat(200), alignment: .leading)
+            .background { Color.clear.specBorderSides(nil, top: nil, right: ThemeManager.shared.rawToken("borders-default"), bottom: nil, left: nil, radius: CGFloat(0)) }
             .background(ThemeManager.shared.color("surface"))
-            .specBorderSides(nil, top: nil, right: ThemeManager.shared.rawToken("borders-default"), bottom: nil, left: nil, radius: CGFloat(0))
             ScrollView(.vertical, showsIndicators: true) {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               Text(verbatim: specString("Dashboard Home"))
                 .font(.title)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               Text(verbatim: specString("This is the main content area. The sidebar handles navigation."))
                 .font(.body)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               LazyVGrid(columns: [GridItem(.adaptive(minimum: 200))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
                 ForEach(Array(specArr([["label": "Users" as Any, "value": "1,284" as Any] as [String: Any], ["label": "Revenue" as Any, "value": "$42.5k" as Any] as [String: Any], ["label": "Orders" as Any, "value": "856" as Any] as [String: Any]] as [Any]).enumerated()), id: \.offset) { _idx, stat in
@@ -320,11 +325,11 @@ struct LayoutsDemoView: View {
                     VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                       Text(verbatim: specString(specGet(stat, "label")))
                         .font(.footnote)
-                        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                         .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                       Text(verbatim: specString(specGet(stat, "value")))
                         .font(.largeTitle)
-                        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+                        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
                         .foregroundStyle(ThemeManager.shared.color("text-primary"))
                     }
                     .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
@@ -359,7 +364,7 @@ struct LayoutsDemoView: View {
           HStack(alignment: .center, spacing: 0) {
             Text(verbatim: specString("SpecLang"))
               .font(.title2)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             Spacer(minLength: 0)
             HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
@@ -392,18 +397,18 @@ struct LayoutsDemoView: View {
           .padding(.top, specPx(ThemeManager.shared.rawToken("spacing-3")))
           .padding(.bottom, specPx(ThemeManager.shared.rawToken("spacing-3")))
           .frame(maxWidth: .infinity, alignment: .leading)
+          .background { Color.clear.specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0)) }
           .background(ThemeManager.shared.color("surface"))
-          .specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0))
           .specFullBasis()
           VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
             VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
               Text(verbatim: specString("Build UIs with Spec"))
                 .font(.largeTitle)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-xl-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-xl-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               Text(verbatim: specString("A declarative language that compiles to minimal, dependency-free JavaScript."))
                 .font(.title3)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-lg-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-lg-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
             .frame(maxWidth: CGFloat(700), alignment: .center)
@@ -427,6 +432,7 @@ struct LayoutsDemoView: View {
                   .padding(.horizontal, 16)
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                  .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
               }
             }
 
@@ -442,11 +448,11 @@ struct LayoutsDemoView: View {
             VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Text(verbatim: specString("Features"))
                 .font(.largeTitle)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               Text(verbatim: specString("Everything you need to build fast."))
                 .font(.title3)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-lg-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-lg-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -456,11 +462,11 @@ struct LayoutsDemoView: View {
                   VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                     Text(verbatim: specString(specGet(feat, "title")))
                       .font(.title2)
-                      .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                      .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                       .foregroundStyle(ThemeManager.shared.color("text-primary"))
                     Text(verbatim: specString(specGet(feat, "desc")))
                       .font(.body)
-                      .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                      .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                       .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   }
                   .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
@@ -481,21 +487,21 @@ struct LayoutsDemoView: View {
           HStack(alignment: .center, spacing: 0) {
             Text(verbatim: specString("© 2026 Spec Project"))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
             Spacer(minLength: 0)
             HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
               Text(verbatim: specString("Docs"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               Text(verbatim: specString("GitHub"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               Text(verbatim: specString("Community"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -507,8 +513,8 @@ struct LayoutsDemoView: View {
           .padding(.top, specPx(ThemeManager.shared.rawToken("spacing-5")))
           .padding(.bottom, specPx(ThemeManager.shared.rawToken("spacing-5")))
           .frame(maxWidth: .infinity, alignment: .leading)
+          .background { Color.clear.specBorderSides(nil, top: ThemeManager.shared.rawToken("borders-default"), right: nil, bottom: nil, left: nil, radius: CGFloat(0)) }
           .background(ThemeManager.shared.color("surface"))
-          .specBorderSides(nil, top: ThemeManager.shared.rawToken("borders-default"), right: nil, bottom: nil, left: nil, radius: CGFloat(0))
           .specFullBasis()
         }
         }
@@ -527,9 +533,10 @@ struct LayoutsDemoView: View {
             Image(systemName: specIconName(specString("settings")))
               .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-md"))))
               .foregroundStyle(ThemeManager.shared.color("interactive"))
+              .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-md")))
             Text(verbatim: specString("Settings"))
               .font(.largeTitle)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
           }
 
@@ -543,11 +550,12 @@ struct LayoutsDemoView: View {
                       Image(systemName: specIconName(specString(specGet(sec, "icon"))))
                         .font(.system(size: specPx(18)))
                         .foregroundStyle((specEq(specGet(sec, "id"), vm.settingsSection) ? ThemeManager.shared.color("interactive") : ThemeManager.shared.color("text-secondary")))
+                        .frame(minHeight: specPx(18))
                     }
                   }
                   Text(verbatim: specString(specGet(sec, "label")))
                     .font(.body)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                     .foregroundStyle((specEq(specGet(sec, "id"), vm.settingsSection) ? ThemeManager.shared.color("text-primary") : ThemeManager.shared.color("text-secondary")))
                 }
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
@@ -576,7 +584,7 @@ struct LayoutsDemoView: View {
                     VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
                       Text(verbatim: specString("Profile"))
                         .font(.title)
-                        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+                        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
                         .foregroundStyle(ThemeManager.shared.color("text-primary"))
                       VStack(alignment: .leading, spacing: 4) {
                         Text(specString("Display Name")).font(.subheadline).foregroundStyle(.secondary).accessibilityHidden(true)
@@ -605,7 +613,7 @@ struct LayoutsDemoView: View {
                     VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
                       Text(verbatim: specString("Notifications"))
                         .font(.title)
-                        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+                        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
                         .foregroundStyle(ThemeManager.shared.color("text-primary"))
                       Toggle(specString("Email notifications"), isOn: .constant(specTruthy(true)))
                       Toggle(specString("Push notifications"), isOn: .constant(specTruthy(false)))
@@ -624,11 +632,11 @@ struct LayoutsDemoView: View {
                     VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
                       Text(verbatim: specString("Security"))
                         .font(.title)
-                        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+                        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
                         .foregroundStyle(ThemeManager.shared.color("text-primary"))
                       Text(verbatim: specString("Two-factor authentication is enabled."))
                         .font(.body)
-                        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                         .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                       Button(action: {  }) {
                         Text(specString("Change Password"))
@@ -640,6 +648,7 @@ struct LayoutsDemoView: View {
                           .padding(.horizontal, 16)
                           .padding(.vertical, 8)
                           .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                          .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
                       }
                     }
                     .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
@@ -656,11 +665,11 @@ struct LayoutsDemoView: View {
                     VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
                       Text(verbatim: specString("Billing"))
                         .font(.title)
-                        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+                        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
                         .foregroundStyle(ThemeManager.shared.color("text-primary"))
                       Text(verbatim: specString("Current plan: Pro"))
                         .font(.body)
-                        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                         .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                       Button(action: {  }) {
                         Text(specString("Manage Subscription"))
@@ -702,16 +711,17 @@ struct LayoutsDemoView: View {
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
             Text(verbatim: specString("Files"))
               .font(.title2)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             ForEach(Array(specArr([["name": "app.spec" as Any] as [String: Any], ["name": "settings.spec" as Any] as [String: Any], ["name": "theme.spec" as Any] as [String: Any], ["name": "utils.spec" as Any] as [String: Any]] as [Any]).enumerated()), id: \.offset) { _idx, file in
               HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Image(systemName: specIconName(specString("file")))
                   .font(.system(size: specPx(16)))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
+                  .frame(minHeight: specPx(16))
                 Text(verbatim: specString(specGet(file, "name")))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
               }
               .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
@@ -745,16 +755,16 @@ struct LayoutsDemoView: View {
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
             Text(verbatim: specString("Editor"))
               .font(.title2)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             Text(verbatim: specString("Select a file from the left panel to begin editing."))
               .font(.body)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             VStack(alignment: .leading, spacing: 0) {
               Text(verbatim: specString("surface App { ... }"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
             }
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))

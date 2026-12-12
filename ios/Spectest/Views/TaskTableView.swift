@@ -27,6 +27,14 @@ final class TaskTableViewModel {
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
+  @ObservationIgnored var _specPropKey = ""
+  @ObservationIgnored var _specPropSynced: String?
+  func _specTakeProps(_ k: String, _ write: @escaping @MainActor () -> Void) {
+    _specPropKey = k
+    guard let was = _specPropSynced else { _specPropSynced = k; return }
+    if was == k { return }
+    Task { @MainActor in if self._specPropKey == k, self._specPropSynced != k { self._specPropSynced = k; write() } }
+  }
   func loadSources() async {
     await tasksSource.fetch()
   }
@@ -41,21 +49,23 @@ struct TaskTableView: View {
   private var _specParamKey: String { specChangeKey(selectedTask) + "\u{1}" + specChangeKey(view) }
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
+    let _ = vm._specTakeProps(_specParamKey) { vm.selectedTask = selectedTask; vm.view = view }
     VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
       HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
         Image(systemName: specIconName(specString("list")))
           .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-md"))))
           .foregroundStyle(ThemeManager.shared.color("interactive"))
+          .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-md")))
         Text(verbatim: specString("Tasks"))
           .font(.title)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-primary"))
       }
 
       HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
         Text(verbatim: specString(vm.taskCount))
           .font(.footnote)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-secondary"))
         Picker("", selection: Binding(get: { specString(vm.filter) }, set: { vm.filter = $0 })) {
           Text("All").tag("all")
@@ -125,7 +135,7 @@ struct TaskTableView: View {
         HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
           Text(verbatim: specString("\(specString(index))"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-mono-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-mono-sm-fontWeight")))
             .monospacedDigit()
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
@@ -134,7 +144,7 @@ struct TaskTableView: View {
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             Text(verbatim: specString(specGet(task, "assignee")))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
 
@@ -176,6 +186,7 @@ struct TaskTableView: View {
       vm.onDispatch = onDispatch
       vm.selectedTask = selectedTask
       vm.view = view
+      vm._specPropSynced = _specParamKey
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

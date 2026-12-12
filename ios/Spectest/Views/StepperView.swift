@@ -12,6 +12,14 @@ final class StepperViewModel {
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
+  @ObservationIgnored var _specPropKey = ""
+  @ObservationIgnored var _specPropSynced: String?
+  func _specTakeProps(_ k: String, _ write: @escaping @MainActor () -> Void) {
+    _specPropKey = k
+    guard let was = _specPropSynced else { _specPropSynced = k; return }
+    if was == k { return }
+    Task { @MainActor in if self._specPropKey == k, self._specPropSynced != k { self._specPropSynced = k; write() } }
+  }
 }
 
 struct StepperView: View {
@@ -25,6 +33,7 @@ struct StepperView: View {
   private var _specParamKey: String { specChangeKey(activeStep) + "\u{1}" + specChangeKey(allowBack) + "\u{1}" + specChangeKey(orientation) + "\u{1}" + specChangeKey(steps) }
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
+    let _ = vm._specTakeProps(_specParamKey) { vm.activeStep = activeStep; vm.allowBack = allowBack; vm.orientation = orientation; vm.steps = steps }
     VStack(alignment: .leading, spacing: 0) {
       if specEq(vm.orientation, "horizontal") {
         _specArm0
@@ -40,6 +49,7 @@ struct StepperView: View {
       vm.allowBack = allowBack
       vm.orientation = orientation
       vm.steps = steps
+      vm._specPropSynced = _specParamKey
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
@@ -60,7 +70,7 @@ struct StepperView: View {
                 Spacer(minLength: 0)
                 Text(verbatim: specString(_stepMark(step, i, vm.activeStep)))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(({ () -> Color in switch specString(_stepState(step, i, vm.activeStep)) {
 case specString("upcoming"): return ThemeManager.shared.color("text-secondary")
 case specString("skipped"): return ThemeManager.shared.color("text-secondary")
@@ -94,7 +104,7 @@ default: return "2px solid transparent"
               .accessibilityAddTraits(specAriaOn((specEq(i, vm.activeStep) ? "step" : "false")) ? .isSelected : [])
               Text(verbatim: specString(specGet(step, "label")))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                 .foregroundStyle(({ () -> Color in switch specString(_stepState(step, i, vm.activeStep)) {
 case specString("current"): return ThemeManager.shared.color("text-primary")
 case specString("complete"): return Color(hex: "#22c55e")
@@ -139,7 +149,7 @@ default: return ThemeManager.shared.color("text-tertiary")
                 Spacer(minLength: 0)
                 Text(verbatim: specString(_stepMark(step, i, vm.activeStep)))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(({ () -> Color in switch specString(_stepState(step, i, vm.activeStep)) {
 case specString("upcoming"): return ThemeManager.shared.color("text-secondary")
 case specString("skipped"): return ThemeManager.shared.color("text-secondary")
@@ -189,7 +199,7 @@ default: return "2px solid transparent"
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
               Text(verbatim: specString(specGet(step, "label")))
                 .font(.body)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                 .foregroundStyle(({ () -> Color in switch specString(_stepState(step, i, vm.activeStep)) {
 case specString("current"): return ThemeManager.shared.color("text-primary")
 case specString("complete"): return Color(hex: "#22c55e")
@@ -200,7 +210,7 @@ default: return ThemeManager.shared.color("text-tertiary")
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString(specGet(step, "description")))
                   .font(.caption2)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
               }
 

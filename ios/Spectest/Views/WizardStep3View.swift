@@ -22,10 +22,10 @@ struct WizardStep3View: View {
     VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
       Text(verbatim: specString("Step 3: Review & Confirm"))
         .font(.title)
-        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
       Text(verbatim: specString("Please review your task details and confirm submission."))
         .font(.footnote)
-        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
         .foregroundStyle(ThemeManager.shared.color("text-secondary"))
       HStack(alignment: .top, spacing: 12) {
         Image(systemName: specAlertIcon(specString("info")))

@@ -42,6 +42,14 @@ final class ListViewModel {
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
+  @ObservationIgnored var _specPropKey = ""
+  @ObservationIgnored var _specPropSynced: String?
+  func _specTakeProps(_ k: String, _ write: @escaping @MainActor () -> Void) {
+    _specPropKey = k
+    guard let was = _specPropSynced else { _specPropSynced = k; return }
+    if was == k { return }
+    Task { @MainActor in if self._specPropKey == k, self._specPropSynced != k { self._specPropSynced = k; write() } }
+  }
 }
 
 struct ListView: View {
@@ -57,6 +65,7 @@ struct ListView: View {
   private var _specParamKey: String { specChangeKey(height) + "\u{1}" + specChangeKey(items) + "\u{1}" + specChangeKey(searchable) + "\u{1}" + specChangeKey(searchPlaceholder) + "\u{1}" + specChangeKey(selected) + "\u{1}" + specChangeKey(selection) }
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
+    let _ = vm._specTakeProps(_specParamKey) { vm.height = height; vm.items = items; vm.searchable = searchable; vm.searchPlaceholder = searchPlaceholder; vm.selected = selected; vm.selection = selection }
     VStack(alignment: .leading, spacing: 0) {
       VStack(alignment: .leading, spacing: 0) {
         if (vm.searchable) as? Bool ?? false {
@@ -69,7 +78,7 @@ struct ListView: View {
         .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
         .frame(maxWidth: .infinity, alignment: .leading)
-        .specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0))
+        .background { Color.clear.specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0)) }
         }
         ScrollView(.vertical, showsIndicators: true) {
         VStack(alignment: .leading, spacing: 0) {
@@ -78,7 +87,7 @@ struct ListView: View {
             HStack(alignment: .center, spacing: 0) {
               Text(verbatim: specString(specGet(item, "label")))
                 .font(.body)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                 .foregroundStyle((specIncludes(vm.selectedIds, specGet(item, "id")) ? ThemeManager.shared.color("interactive") : ThemeManager.shared.color("text-primary")))
             }
             .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
@@ -99,7 +108,7 @@ struct ListView: View {
           Spacer(minLength: 0)
           Text(verbatim: specString("No items"))
             .font(.body)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
           Spacer(minLength: 0)
         }
@@ -118,6 +127,7 @@ struct ListView: View {
       vm.searchPlaceholder = searchPlaceholder
       vm.selected = selected
       vm.selection = selection
+      vm._specPropSynced = _specParamKey
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

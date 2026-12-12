@@ -12,6 +12,14 @@ final class CountDisplayViewModel {
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
+  @ObservationIgnored var _specPropKey = ""
+  @ObservationIgnored var _specPropSynced: String?
+  func _specTakeProps(_ k: String, _ write: @escaping @MainActor () -> Void) {
+    _specPropKey = k
+    guard let was = _specPropSynced else { _specPropSynced = k; return }
+    if was == k { return }
+    Task { @MainActor in if self._specPropKey == k, self._specPropSynced != k { self._specPropSynced = k; write() } }
+  }
 }
 
 struct CountDisplayView: View {
@@ -24,15 +32,16 @@ struct CountDisplayView: View {
   @State private var _specWatchRan_value = false
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
+    let _ = vm._specTakeProps(_specParamKey) { vm.value = value }
     VStack(alignment: .leading, spacing: 0) {
       VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
         Text(verbatim: specString("Received value: \(specString(vm.value))"))
           .font(.body)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-primary"))
         Text(verbatim: specString("@watch fired \(specString(vm.changes)) time(s)"))
           .font(.footnote)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("interactive"))
       }
       .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -46,6 +55,7 @@ struct CountDisplayView: View {
     .onChange(of: _specParamKey) { _, _ in
       vm.onDispatch = onDispatch
       vm.value = value
+      vm._specPropSynced = _specParamKey
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

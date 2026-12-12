@@ -8,6 +8,14 @@ final class PriorityBadgeViewModel {
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
+  @ObservationIgnored var _specPropKey = ""
+  @ObservationIgnored var _specPropSynced: String?
+  func _specTakeProps(_ k: String, _ write: @escaping @MainActor () -> Void) {
+    _specPropKey = k
+    guard let was = _specPropSynced else { _specPropSynced = k; return }
+    if was == k { return }
+    Task { @MainActor in if self._specPropKey == k, self._specPropSynced != k { self._specPropSynced = k; write() } }
+  }
 }
 
 struct PriorityBadgeView: View {
@@ -18,6 +26,7 @@ struct PriorityBadgeView: View {
   private var _specParamKey: String { specChangeKey(priority) }
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
+    let _ = vm._specTakeProps(_specParamKey) { vm.priority = priority }
     VStack(alignment: .leading, spacing: 0) {
       Text(specString(({ () -> Any in switch specString(vm.priority) {
 case specString("low"): return "Low"
@@ -48,6 +57,7 @@ default: return "neutral"
     .onChange(of: _specParamKey) { _, _ in
       vm.onDispatch = onDispatch
       vm.priority = priority
+      vm._specPropSynced = _specParamKey
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

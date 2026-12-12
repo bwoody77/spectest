@@ -63,9 +63,10 @@ struct EditableGridDemoView: View {
             Image(systemName: specIconName(specString("edit")))
               .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-lg"))))
               .foregroundStyle(ThemeManager.shared.color("interactive"))
+              .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-lg")))
             Text(verbatim: specString("Editable Inventory"))
               .font(.largeTitle)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
           }
 
@@ -129,9 +130,10 @@ struct EditableGridDemoView: View {
           Image(systemName: specIconName(specString("check")))
             .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-md"))))
             .foregroundStyle(ThemeManager.shared.color("success"))
+            .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-md")))
           Text(verbatim: specString("Changes saved successfully!"))
             .font(.body)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("success-text"))
           Button(action: { specClick { Task { @MainActor in await vm.dismissSaved() } } }) {
             Text(specString("Dismiss"))
@@ -200,16 +202,17 @@ struct EditableGridDemoView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
           Text(verbatim: specString("Editing Instructions"))
             .font(.title2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
             HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Image(systemName: specIconName(specString("edit")))
                 .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-xs"))))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
+                .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-xs")))
               Text(verbatim: specString("Click any editable cell to start editing"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -217,9 +220,10 @@ struct EditableGridDemoView: View {
               Image(systemName: specIconName(specString("arrow-right")))
                 .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-xs"))))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
+                .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-xs")))
               Text(verbatim: specString("Use Tab/Arrow keys to navigate between cells"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -227,9 +231,10 @@ struct EditableGridDemoView: View {
               Image(systemName: specIconName(specString("check")))
                 .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-xs"))))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
+                .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-xs")))
               Text(verbatim: specString("Modified cells show a yellow indicator"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -237,9 +242,10 @@ struct EditableGridDemoView: View {
               Image(systemName: specIconName(specString("arrow-left")))
                 .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-xs"))))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
+                .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-xs")))
               Text(verbatim: specString("Ctrl+Z to undo, Ctrl+Y to redo"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -247,9 +253,10 @@ struct EditableGridDemoView: View {
               Image(systemName: specIconName(specString("clipboard")))
                 .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-xs"))))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
+                .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-xs")))
               Text(verbatim: specString("Ctrl+C to copy, Ctrl+V to paste, Ctrl+D to fill down"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 

@@ -31,13 +31,13 @@ struct RoutingDemoView: View {
       VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
         Text(verbatim: specString("Navigation"))
           .font(.footnote)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
         Button(action: { specClick { vm.navigate("/") } }) {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString("Home"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle((specEq(vm._routePath, "/") ? ThemeManager.shared.color("primary") : ThemeManager.shared.color("text-primary")))
         }
         .padding(.leading, specBorderWidth((specEq(vm._routePath, "/") ? specAdd("3px solid ", ThemeManager.shared.rawToken("primary")) : "3px solid transparent")))
@@ -54,7 +54,7 @@ struct RoutingDemoView: View {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString("About"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle((specEq(vm._routePath, "/about") ? ThemeManager.shared.color("primary") : ThemeManager.shared.color("text-primary")))
         }
         .padding(.leading, specBorderWidth((specEq(vm._routePath, "/about") ? specAdd("3px solid ", ThemeManager.shared.rawToken("primary")) : "3px solid transparent")))
@@ -69,14 +69,14 @@ struct RoutingDemoView: View {
         .buttonStyle(.plain)
         Text(verbatim: specString("Users"))
           .font(.footnote)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
         ForEach(Array(specArr([["id": "1" as Any] as [String: Any], ["id": "2" as Any] as [String: Any], ["id": "3" as Any] as [String: Any]] as [Any]).enumerated()), id: \.offset) { _idx, user in
           Button(action: { specClick { vm.navigate(specAdd("/users/", specGet(user, "id"))) } }) {
           VStack(alignment: .leading, spacing: 0) {
             Text(verbatim: specString("User #\(specString(specGet(user, "id")))"))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle((specEq(vm._routePath, specAdd("/users/", specGet(user, "id"))) ? ThemeManager.shared.color("primary") : ThemeManager.shared.color("text-primary")))
           }
           .padding(.leading, specBorderWidth((specEq(vm._routePath, specAdd("/users/", specGet(user, "id"))) ? specAdd("3px solid ", ThemeManager.shared.rawToken("primary")) : "3px solid transparent")))
@@ -94,7 +94,7 @@ struct RoutingDemoView: View {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString("Unknown route →"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(Color(hex: "#dc2626"))
         }
         .padding(.vertical, CGFloat(8))

@@ -42,9 +42,10 @@ struct TeamDirectoryView: View {
         Image(systemName: specIconName(specString("user")))
           .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-md"))))
           .foregroundStyle(ThemeManager.shared.color("interactive"))
+          .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-md")))
         Text(verbatim: specString("Team Directory"))
           .font(.largeTitle)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
       }
 
       VStack(alignment: .leading) {
@@ -153,7 +154,7 @@ struct TeamDirectoryView: View {
                   .background(specBadgeBackground(specString("neutral")), in: Capsule())
                 Text(verbatim: specString(specGet(user, "email")))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
 
@@ -167,6 +168,7 @@ struct TeamDirectoryView: View {
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
                     .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                    .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
                 }
                 Button(action: {  }) {
                   Text(specString("Profile"))

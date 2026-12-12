@@ -55,18 +55,18 @@ struct FeatureTestView: View {
     VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
       Text(verbatim: specString("Feature Test — P1 through P8"))
         .font(.largeTitle)
-        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
         .foregroundStyle(ThemeManager.shared.color("text-primary"))
       Text(verbatim: specString("Verify each completed priority. Use the tabs to navigate between features. P5 (SSR) was deferred."))
         .font(.body)
-        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
         .foregroundStyle(ThemeManager.shared.color("text-secondary"))
       HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
         Button(action: { specClick { vm.setTab("p1") } }) {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString("P1 · Slots"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(((vm.isP1) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -82,7 +82,7 @@ struct FeatureTestView: View {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString("P2 · Router"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(((vm.isP2) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -98,7 +98,7 @@ struct FeatureTestView: View {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString("P3 · Icons"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(((vm.isP3) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -114,7 +114,7 @@ struct FeatureTestView: View {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString("P4 · Charts"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(((vm.isP4) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -130,7 +130,7 @@ struct FeatureTestView: View {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString("P6 · @form"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(((vm.isP6) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -146,7 +146,7 @@ struct FeatureTestView: View {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString("P7 · Drag"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(((vm.isP7) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -162,7 +162,7 @@ struct FeatureTestView: View {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString("P8 · match"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(((vm.isP8) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -196,21 +196,21 @@ struct FeatureTestView: View {
         if (vm.isP7) as? Bool ?? false {
           Text(verbatim: specString("P7 — Drag & Drop (Sortable, KanbanBoard)"))
             .font(.title2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           Text(verbatim: specString("HTML5 Drag and Drop — reorderable lists and multi-column kanban boards. Zero external dependencies."))
             .font(.body)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           Text(verbatim: specString("Drag these rows to reorder:"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           SortableView(badgeColors: ["Done": "#dcfce7" as Any, "Deferred": "#fef9c3" as Any] as [String: Any], badgeKey: "priority", gap: "6px", items: [["id": "1" as Any, "name": "P1 — Component Declarations" as Any, "priority": "Done" as Any] as [String: Any], ["id": "2" as Any, "name": "P2 — Client-Side Routing" as Any, "priority": "Done" as Any] as [String: Any], ["id": "3" as Any, "name": "P3 — Icon System" as Any, "priority": "Done" as Any] as [String: Any], ["id": "4" as Any, "name": "P4 — Chart Component" as Any, "priority": "Done" as Any] as [String: Any], ["id": "5" as Any, "name": "P5 — Server-Side Rendering" as Any, "priority": "Deferred" as Any] as [String: Any], ["id": "6" as Any, "name": "P6 — Form Validation (@form)" as Any, "priority": "Done" as Any] as [String: Any], ["id": "7" as Any, "name": "P7 — Drag & Drop" as Any, "priority": "Done" as Any] as [String: Any], ["id": "8" as Any, "name": "P8 — match statement" as Any, "priority": "Done" as Any] as [String: Any]] as [Any], labelKey: "name")
           VStack(alignment: .leading, spacing: 0) {
             Text(verbatim: specString("Navigate to Components > Drag & Drop for the full demo including KanbanBoard with WIP limits and cross-column drag."))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(Color(hex: "#166534"))
           }
           .padding(specBorderWidth("1px solid #bbf7d0"))
@@ -238,24 +238,24 @@ struct FeatureTestView: View {
       VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
         Text(verbatim: specString("P1 — Component Declarations"))
           .font(.title2)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-primary"))
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
           Text(verbatim: specString("@children — default slot"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           InfoBoxView(title: "Custom Title (prop)", specChildren: AnyView(Group {
               Text(verbatim: specString("This content was passed from the call site and rendered at @children."))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
             }))
             .environment(\.specMountFills, true)
           InfoBoxView(specChildren: AnyView(Group {
               Text(verbatim: specString("Default title used — 'title' param defaulted to \"Info Box\"."))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
             }))
             .environment(\.specMountFills, true)
@@ -264,17 +264,17 @@ struct FeatureTestView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
           Text(verbatim: specString("@slot(\"name\") — named slots"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           SplitRowView(specSlot_left: AnyView(VStack(alignment: .leading, spacing: 0) {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                 Text(verbatim: specString("Left slot"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(Color(hex: "#7c3aed"))
                 Text(verbatim: specString("Content from slot(\"left\") { } at call site."))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(Color(hex: "#7c3aed"))
               }
               .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
@@ -284,11 +284,11 @@ struct FeatureTestView: View {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                 Text(verbatim: specString("Right slot"))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(Color(hex: "#166534"))
                 Text(verbatim: specString("Content from slot(\"right\") { } at call site."))
                   .font(.footnote)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(Color(hex: "#166534"))
               }
               .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
@@ -300,11 +300,11 @@ struct FeatureTestView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
           Text(verbatim: specString("@watch — prop change watcher"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           Text(verbatim: specString("CountDisplay watches its 'value' prop and tracks how many times it changed."))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
             CountDisplayView(value: vm.counter)
@@ -352,32 +352,32 @@ struct FeatureTestView: View {
       VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
         Text(verbatim: specString("P2 — Client-Side Routing (@router)"))
           .font(.title2)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-primary"))
         Text(verbatim: specString("The @router block generates _routePath, _routeParams, and navigate() for path-based routing without a page reload."))
           .font(.body)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-secondary"))
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
           Text(verbatim: specString("Generated by @router:"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           Text(verbatim: specString("_routePath — current URL pathname (string signal)"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           Text(verbatim: specString("_routeParams — object with :param values extracted from the URL"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           Text(verbatim: specString("navigate(path) — action: calls history.pushState + updates signals"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           Text(verbatim: specString("Back/forward handled via popstate listener (auto-generated)"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -389,7 +389,7 @@ struct FeatureTestView: View {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString("Navigate to Components > Routing in the sidebar for the full interactive demo with sidebar navigation, user detail routes, and 404 fallback."))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(Color(hex: "#166534"))
         }
         .padding(specBorderWidth("1px solid #bbf7d0"))
@@ -408,25 +408,26 @@ struct FeatureTestView: View {
       VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
         Text(verbatim: specString("P3 — Icon System"))
           .font(.title2)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-primary"))
         Text(verbatim: specString("The Icon component renders SVG icons by name. The @icons declaration enables namespaced external icon providers."))
           .font(.body)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-secondary"))
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
           Text(verbatim: specString("Icon component — name, size, color props:"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
             VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Image(systemName: specIconName(specString("home")))
                 .font(.system(size: specPx(32)))
                 .foregroundStyle(ThemeManager.shared.color("primary"))
+                .frame(minHeight: specPx(32))
               Text(verbatim: specString("home"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -434,9 +435,10 @@ struct FeatureTestView: View {
               Image(systemName: specIconName(specString("settings")))
                 .font(.system(size: specPx(32)))
                 .foregroundStyle(Color(hex: "#f59e0b"))
+                .frame(minHeight: specPx(32))
               Text(verbatim: specString("settings"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -444,9 +446,10 @@ struct FeatureTestView: View {
               Image(systemName: specIconName(specString("user")))
                 .font(.system(size: specPx(32)))
                 .foregroundStyle(Color(hex: "#10b981"))
+                .frame(minHeight: specPx(32))
               Text(verbatim: specString("user"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -454,9 +457,10 @@ struct FeatureTestView: View {
               Image(systemName: specIconName(specString("bell")))
                 .font(.system(size: specPx(32)))
                 .foregroundStyle(Color(hex: "#ef4444"))
+                .frame(minHeight: specPx(32))
               Text(verbatim: specString("bell"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -464,9 +468,10 @@ struct FeatureTestView: View {
               Image(systemName: specIconName(specString("star")))
                 .font(.system(size: specPx(32)))
                 .foregroundStyle(Color(hex: "#6366f1"))
+                .frame(minHeight: specPx(32))
               Text(verbatim: specString("star"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -474,9 +479,10 @@ struct FeatureTestView: View {
               Image(systemName: specIconName(specString("zap")))
                 .font(.system(size: specPx(32)))
                 .foregroundStyle(Color(hex: "#f59e0b"))
+                .frame(minHeight: specPx(32))
               Text(verbatim: specString("zap"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -484,26 +490,30 @@ struct FeatureTestView: View {
 
           Text(verbatim: specString("Size variants (16 / 24 / 32 / 48 px):"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
             Image(systemName: specIconName(specString("check-circle")))
               .font(.system(size: specPx(16)))
               .foregroundStyle(Color(hex: "#10b981"))
+              .frame(minHeight: specPx(16))
             Image(systemName: specIconName(specString("check-circle")))
               .font(.system(size: specPx(24)))
               .foregroundStyle(Color(hex: "#10b981"))
+              .frame(minHeight: specPx(24))
             Image(systemName: specIconName(specString("check-circle")))
               .font(.system(size: specPx(32)))
               .foregroundStyle(Color(hex: "#10b981"))
+              .frame(minHeight: specPx(32))
             Image(systemName: specIconName(specString("check-circle")))
               .font(.system(size: specPx(48)))
               .foregroundStyle(Color(hex: "#10b981"))
+              .frame(minHeight: specPx(48))
           }
 
           Text(verbatim: specString("@icons declaration (namespaced providers):"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
             Text(verbatim: specString("@icons { lucide: '@spec/icons-lucide' (default) }"))
@@ -532,11 +542,11 @@ struct FeatureTestView: View {
         if (vm.isP4) as? Bool ?? false {
           Text(verbatim: specString("P4 — Data Visualization (Chart)"))
             .font(.title2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           Text(verbatim: specString("Built-in SVG charts — line, bar, area, pie, donut. Zero external dependencies. Responsive via ResizeObserver."))
             .font(.body)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           SpecChartView(
             type: specString("bar"), data: [["label": "P1" as Any, "done": 1 as Any, "skipped": 0 as Any] as [String: Any], ["label": "P2" as Any, "done": 1 as Any, "skipped": 0 as Any] as [String: Any], ["label": "P3" as Any, "done": 1 as Any, "skipped": 0 as Any] as [String: Any], ["label": "P4" as Any, "done": 1 as Any, "skipped": 0 as Any] as [String: Any], ["label": "P5" as Any, "done": 0 as Any, "skipped": 1 as Any] as [String: Any], ["label": "P6" as Any, "done": 1 as Any, "skipped": 0 as Any] as [String: Any], ["label": "P7" as Any, "done": 1 as Any, "skipped": 0 as Any] as [String: Any], ["label": "P8" as Any, "done": 1 as Any, "skipped": 0 as Any] as [String: Any]] as [Any],
@@ -554,12 +564,12 @@ struct FeatureTestView: View {
           )
           Text(verbatim: specString("Supported types: line · bar · area · pie · donut"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           VStack(alignment: .leading, spacing: 0) {
             Text(verbatim: specString("Navigate to Components > Charts in the sidebar for the full interactive demo with all five chart types."))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(Color(hex: "#166534"))
           }
           .padding(specBorderWidth("1px solid #bbf7d0"))
@@ -579,25 +589,25 @@ struct FeatureTestView: View {
       VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
         Text(verbatim: specString("P6 — Form Validation (@form)"))
           .font(.title2)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-primary"))
         Text(verbatim: specString("The @form block generates field-level validation signals and actions with zero boilerplate."))
           .font(.body)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-secondary"))
         HStack(alignment: .top, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
             Text(verbatim: specString("Per-field signals (e.g. for field 'email'):"))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             Text(verbatim: specString("_fld_email_touched — bool, true after blur or submit attempt"))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             Text(verbatim: specString("_fld_email_error — null | error string (first failing validator)"))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
           .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -610,23 +620,23 @@ struct FeatureTestView: View {
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
             Text(verbatim: specString("Surface-wide signals and actions:"))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             Text(verbatim: specString("_form_valid — true when all fields pass"))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             Text(verbatim: specString("_form_dirty — true when any field changed from initial"))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             Text(verbatim: specString("_form_submit_attempted — set by _submitForm()"))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             Text(verbatim: specString("_touchField(name), _submitForm(), _resetForm(), _formData()"))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
           .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -641,11 +651,11 @@ struct FeatureTestView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
           Text(verbatim: specString("Built-in validators:"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           Text(verbatim: specString("required · email · min-length(n) · max-length(n) · min(n) · max(n) · pattern(\"regex\")"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -657,7 +667,7 @@ struct FeatureTestView: View {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString("Navigate to Components > Form Validation for the full interactive demo with live error display and form state inspector."))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(Color(hex: "#166534"))
         }
         .padding(specBorderWidth("1px solid #bbf7d0"))
@@ -676,23 +686,23 @@ struct FeatureTestView: View {
       VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
         Text(verbatim: specString("P8 — match Statement"))
           .font(.title2)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-primary"))
         Text(verbatim: specString("match works both as an expression (returns a value) and as a surface-level construct (lazily mounts one component arm)."))
           .font(.body)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-secondary"))
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
           Text(verbatim: specString("match as expression — select an option:"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
             Button(action: { specClick { vm.setMatch("A") } }) {
             VStack(alignment: .leading, spacing: 0) {
               Text(verbatim: specString("A"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle((specEq(vm.matchValue, "A") ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
             }
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -708,7 +718,7 @@ struct FeatureTestView: View {
             VStack(alignment: .leading, spacing: 0) {
               Text(verbatim: specString("B"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle((specEq(vm.matchValue, "B") ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
             }
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -724,7 +734,7 @@ struct FeatureTestView: View {
             VStack(alignment: .leading, spacing: 0) {
               Text(verbatim: specString("C"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle((specEq(vm.matchValue, "C") ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
             }
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -740,7 +750,7 @@ struct FeatureTestView: View {
             VStack(alignment: .leading, spacing: 0) {
               Text(verbatim: specString("D"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle((specEq(vm.matchValue, "D") ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
             }
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -757,7 +767,7 @@ struct FeatureTestView: View {
           VStack(alignment: .leading, spacing: 0) {
             Text(verbatim: specString(vm.matchResult))
               .font(.body)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
               .foregroundStyle(Color(hex: "#5b21b6"))
           }
           .padding(specBorderWidth("1px solid #c4b5fd"))
@@ -771,11 +781,11 @@ struct FeatureTestView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
           Text(verbatim: specString("match with number arms and wildcard:"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           Text(verbatim: specString("counter matched to a label: \(specString(vm.counterLabel)) (counter = \(specString(vm.counter)))"))
             .font(.body)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
             Button(action: { specClick { vm.increment() } }) {
@@ -811,11 +821,11 @@ struct FeatureTestView: View {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
           Text(verbatim: specString("match as surface-level construct:"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           Text(verbatim: specString("Used throughout app.spec — viewTitle and breadcrumbSection are both match expressions over 'view'."))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
             Text(verbatim: specString("viewTitle: match view {"))

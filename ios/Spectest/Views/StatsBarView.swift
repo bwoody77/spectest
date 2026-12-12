@@ -14,6 +14,14 @@ final class StatsBarViewModel {
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
+  @ObservationIgnored var _specPropKey = ""
+  @ObservationIgnored var _specPropSynced: String?
+  func _specTakeProps(_ k: String, _ write: @escaping @MainActor () -> Void) {
+    _specPropKey = k
+    guard let was = _specPropSynced else { _specPropSynced = k; return }
+    if was == k { return }
+    Task { @MainActor in if self._specPropKey == k, self._specPropSynced != k { self._specPropSynced = k; write() } }
+  }
 }
 
 struct StatsBarView: View {
@@ -27,15 +35,17 @@ struct StatsBarView: View {
   private var _specParamKey: String { specChangeKey(done) + "\u{1}" + specChangeKey(inProgress) + "\u{1}" + specChangeKey(todo) + "\u{1}" + specChangeKey(total) }
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
+    let _ = vm._specTakeProps(_specParamKey) { vm.done = done; vm.inProgress = inProgress; vm.todo = todo; vm.total = total }
     LazyVGrid(columns: [GridItem(.adaptive(minimum: 300))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
       VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
         HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
           Image(systemName: specIconName(specString("list")))
             .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-lg"))))
             .foregroundStyle(ThemeManager.shared.color("interactive"))
+            .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-lg")))
           Text(verbatim: specString("Total Tasks"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             .textCase(.uppercase)
         }
@@ -66,9 +76,10 @@ struct StatsBarView: View {
           Image(systemName: specIconName(specString("check")))
             .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-lg"))))
             .foregroundStyle(ThemeManager.shared.color("success"))
+            .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-lg")))
           Text(verbatim: specString("Completed"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             .textCase(.uppercase)
         }
@@ -102,9 +113,10 @@ struct StatsBarView: View {
           Image(systemName: specIconName(specString("loader")))
             .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-lg"))))
             .foregroundStyle(ThemeManager.shared.color("warning"))
+            .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-lg")))
           Text(verbatim: specString("In Progress"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             .textCase(.uppercase)
         }
@@ -138,9 +150,10 @@ struct StatsBarView: View {
           Image(systemName: specIconName(specString("circle")))
             .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-lg"))))
             .foregroundStyle(ThemeManager.shared.color("text-muted"))
+            .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-lg")))
           Text(verbatim: specString("Todo"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             .textCase(.uppercase)
         }
@@ -177,6 +190,7 @@ struct StatsBarView: View {
       vm.inProgress = inProgress
       vm.todo = todo
       vm.total = total
+      vm._specPropSynced = _specParamKey
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

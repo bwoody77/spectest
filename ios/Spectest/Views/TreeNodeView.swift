@@ -38,6 +38,14 @@ final class TreeNodeViewModel {
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
+  @ObservationIgnored var _specPropKey = ""
+  @ObservationIgnored var _specPropSynced: String?
+  func _specTakeProps(_ k: String, _ write: @escaping @MainActor () -> Void) {
+    _specPropKey = k
+    guard let was = _specPropSynced else { _specPropSynced = k; return }
+    if was == k { return }
+    Task { @MainActor in if self._specPropKey == k, self._specPropSynced != k { self._specPropSynced = k; write() } }
+  }
 }
 
 struct TreeNodeView: View {
@@ -53,6 +61,7 @@ struct TreeNodeView: View {
   private var _specParamKey: String { specChangeKey(expandedIds) + "\u{1}" + specChangeKey(expandMode) + "\u{1}" + specChangeKey(level) + "\u{1}" + specChangeKey(node) + "\u{1}" + specChangeKey(selectedIds) + "\u{1}" + specChangeKey(selectionMode) }
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
+    let _ = vm._specTakeProps(_specParamKey) { vm.expandedIds = expandedIds; vm.expandMode = expandMode; vm.level = level; vm.node = node; vm.selectedIds = selectedIds; vm.selectionMode = selectionMode }
     VStack(alignment: .leading, spacing: 0) {
       VStack(alignment: .leading, spacing: 0) {
         Button(action: { specClick { vm.handleRowClick() } }) {
@@ -62,7 +71,7 @@ struct TreeNodeView: View {
           VStack(alignment: .leading, spacing: 0) {
             Text(verbatim: specString(vm.toggleIcon))
               .font(.body)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
           .frame(width: CGFloat(20), alignment: .leading)
@@ -85,6 +94,7 @@ struct TreeNodeView: View {
                   Image(systemName: specIconName(specString((!specIsNil(specGet(vm.node, "icon")) ? specGet(vm.node, "icon") : ""))))
                     .font(.system(size: specPx(16)))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
+                    .frame(minHeight: specPx(16))
                 }
               }
             }
@@ -136,6 +146,7 @@ struct TreeNodeView: View {
       vm.node = node
       vm.selectedIds = selectedIds
       vm.selectionMode = selectionMode
+      vm._specPropSynced = _specParamKey
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

@@ -39,6 +39,14 @@ final class TabsItemViewModel {
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
+  @ObservationIgnored var _specPropKey = ""
+  @ObservationIgnored var _specPropSynced: String?
+  func _specTakeProps(_ k: String, _ write: @escaping @MainActor () -> Void) {
+    _specPropKey = k
+    guard let was = _specPropSynced else { _specPropSynced = k; return }
+    if was == k { return }
+    Task { @MainActor in if self._specPropKey == k, self._specPropSynced != k { self._specPropSynced = k; write() } }
+  }
 }
 
 struct TabsItemView: View {
@@ -60,6 +68,7 @@ struct TabsItemView: View {
   private var _specParamKey: String { specChangeKey(active) + "\u{1}" + specChangeKey(countTone) + "\u{1}" + specChangeKey(divider) + "\u{1}" + specChangeKey(fillColumn) + "\u{1}" + specChangeKey(focused) + "\u{1}" + specChangeKey(grouped) + "\u{1}" + specChangeKey(labelNoWrap) + "\u{1}" + specChangeKey(labelScale) + "\u{1}" + specChangeKey(size) + "\u{1}" + specChangeKey(tab) + "\u{1}" + specChangeKey(tabStop) + "\u{1}" + specChangeKey(variant) }
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
+    let _ = vm._specTakeProps(_specParamKey) { vm.active = active; vm.countTone = countTone; vm.divider = divider; vm.fillColumn = fillColumn; vm.focused = focused; vm.grouped = grouped; vm.labelNoWrap = labelNoWrap; vm.labelScale = labelScale; vm.size = size; vm.tab = tab; vm.tabStop = tabStop; vm.variant = variant }
     VStack(alignment: .leading, spacing: 0) {
       Button(action: { specClick { Task { @MainActor in await vm.dispatch("change", [specGet(vm.tab, "id")] as [Any]) } } }) {
         HStack(alignment: .center, spacing: CGFloat(8)) {
@@ -71,6 +80,7 @@ struct TabsItemView: View {
                   Image(systemName: specIconName(specString(specGet(vm.tab, "icon"))))
                     .font(.system(size: specPx(14)))
                     .foregroundStyle(Color(hex: vm.iconFg as? String ?? "transparent"))
+                    .frame(minHeight: specPx(14))
                 }
               }
             }
@@ -84,7 +94,7 @@ struct TabsItemView: View {
           HStack(alignment: .center, spacing: 0) {
             Text(verbatim: specString(vm.countText))
               .font(.caption2)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-xs-strong-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-xs-strong-fontWeight")))
               .foregroundStyle(Color(hex: vm.countFg as? String ?? "transparent"))
           }
           .padding(.leading, CGFloat(6))
@@ -132,6 +142,7 @@ struct TabsItemView: View {
       vm.tab = tab
       vm.tabStop = tabStop
       vm.variant = variant
+      vm._specPropSynced = _specParamKey
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

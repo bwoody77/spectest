@@ -57,28 +57,28 @@ struct MobileDemoView: View {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString("Mobile Demo"))
             .font(.largeTitle)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           Text(verbatim: specString("Gesture events, bottom sheet, safe areas"))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
         }
         .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
         .frame(maxWidth: .infinity, alignment: .leading)
+        .background { Color.clear.specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0)) }
         .background(ThemeManager.shared.color("surface"))
-        .specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0))
         ScrollView(.vertical, showsIndicators: true) {
         VStack(alignment: .leading, spacing: CGFloat(16)) {
           VStack(alignment: .leading, spacing: CGFloat(8)) {
             Text(verbatim: specString("Swipe Zone"))
               .font(.title2)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             Text(verbatim: specString("Swipe left for snackbar, right for bottom sheet"))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
           .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
@@ -88,7 +88,7 @@ struct MobileDemoView: View {
           VStack(alignment: .leading, spacing: CGFloat(8)) {
             Text(verbatim: specString("Scroll Snap Carousel"))
               .font(.title2)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             ScrollView(.horizontal, showsIndicators: true) {
             HStack(alignment: .center, spacing: CGFloat(16)) {
@@ -96,11 +96,11 @@ struct MobileDemoView: View {
                 VStack(alignment: .leading, spacing: 0) {
                   Text(verbatim: specString(specGet(item, "title")))
                     .font(.title2)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                     .foregroundStyle(Color.white)
                   Text(verbatim: specString(specGet(item, "subtitle")))
                     .font(.footnote)
-                    .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                    .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                     .foregroundStyle(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.8))
                 }
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
@@ -117,7 +117,7 @@ struct MobileDemoView: View {
           VStack(alignment: .leading, spacing: CGFloat(8)) {
             Text(verbatim: specString("Components"))
               .font(.title2)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             HStack(alignment: .center, spacing: CGFloat(8)) {
               Button(action: { specClick { vm.openSheet() } }) {
@@ -172,11 +172,11 @@ struct MobileDemoView: View {
           VStack(alignment: .leading, spacing: CGFloat(8)) {
             Text(verbatim: specString("Long Press"))
               .font(.title2)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             Text(verbatim: specString("Long press this card to open the action sheet"))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
           .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
@@ -186,11 +186,11 @@ struct MobileDemoView: View {
           VStack(alignment: .leading, spacing: 0) {
             Text(verbatim: specString("Visibility Trigger"))
               .font(.title2)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             Text(verbatim: specString("Snackbar shown when this card scrolled into view"))
               .font(.footnote)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
           .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
@@ -227,7 +227,7 @@ struct MobileDemoView: View {
             VStack(alignment: .leading, spacing: CGFloat(12)) {
               Text(verbatim: specString("Bottom Sheet"))
                 .font(.title)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               Text(verbatim: specString("This sheet slides up from the bottom. You can drag the handle to resize or dismiss it."))
                 .font(.body)

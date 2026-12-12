@@ -60,6 +60,14 @@ default: return "auto"
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
+  @ObservationIgnored var _specPropKey = ""
+  @ObservationIgnored var _specPropSynced: String?
+  func _specTakeProps(_ k: String, _ write: @escaping @MainActor () -> Void) {
+    _specPropKey = k
+    guard let was = _specPropSynced else { _specPropSynced = k; return }
+    if was == k { return }
+    Task { @MainActor in if self._specPropKey == k, self._specPropSynced != k { self._specPropSynced = k; write() } }
+  }
 }
 
 struct ToastHostView: View {
@@ -77,6 +85,7 @@ struct ToastHostView: View {
   private var _specParamKey: String { specChangeKey(actionIcon) + "\u{1}" + specChangeKey(actionLabel) + "\u{1}" + specChangeKey(anchor) + "\u{1}" + specChangeKey(detail) + "\u{1}" + specChangeKey(liftAbove) + "\u{1}" + specChangeKey(message) + "\u{1}" + specChangeKey(severity) + "\u{1}" + specChangeKey(toasts) }
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
+    let _ = vm._specTakeProps(_specParamKey) { vm.actionIcon = actionIcon; vm.actionLabel = actionLabel; vm.anchor = anchor; vm.detail = detail; vm.liftAbove = liftAbove; vm.message = message; vm.severity = severity; vm.toasts = toasts }
     VStack(alignment: .leading, spacing: 0) {
       VStack(alignment: .leading, spacing: CGFloat(8)) {
         ForEach(Array(specArr(vm.items).enumerated()), id: \.offset) { _idx, t in
@@ -134,6 +143,7 @@ struct ToastHostView: View {
       vm.message = message
       vm.severity = severity
       vm.toasts = toasts
+      vm._specPropSynced = _specParamKey
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

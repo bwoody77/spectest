@@ -77,6 +77,14 @@ final class TimePickerViewModel {
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
+  @ObservationIgnored var _specPropKey = ""
+  @ObservationIgnored var _specPropSynced: String?
+  func _specTakeProps(_ k: String, _ write: @escaping @MainActor () -> Void) {
+    _specPropKey = k
+    guard let was = _specPropSynced else { _specPropSynced = k; return }
+    if was == k { return }
+    Task { @MainActor in if self._specPropKey == k, self._specPropSynced != k { self._specPropSynced = k; write() } }
+  }
 }
 
 struct TimePickerView: View {
@@ -92,13 +100,14 @@ struct TimePickerView: View {
   @State private var _specWatchRan_format = false
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
+    let _ = vm._specTakeProps(_specParamKey) { vm.disabled = disabled; vm.format = format; vm.label = label; vm.minuteStep = minuteStep; vm.value = value }
     VStack(alignment: .leading, spacing: 0) {
       VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
         if specNeq(vm.label, "") {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString(vm.label))
             .font(.footnote)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-strong-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-strong-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
         }
 
@@ -107,7 +116,7 @@ struct TimePickerView: View {
           VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
             Text(verbatim: specString("Hr"))
               .font(.caption2)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
             HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
               Button(action: { specClick { if specEq(vm.disabled, false) {
@@ -116,7 +125,7 @@ struct TimePickerView: View {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString("▼"))
                   .font(.caption2)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
               .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
@@ -129,7 +138,7 @@ struct TimePickerView: View {
               HStack(alignment: .center, spacing: 0) {
                 Text(verbatim: specString(vm.formattedH))
                   .font(.body)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
               }
               .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -144,7 +153,7 @@ struct TimePickerView: View {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString("▲"))
                   .font(.caption2)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
               .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
@@ -160,12 +169,12 @@ struct TimePickerView: View {
 
           Text(verbatim: specString(":"))
             .font(.title2)
-            .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+            .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
             Text(verbatim: specString("Min"))
               .font(.caption2)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
             HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
               Button(action: { specClick { if specEq(vm.disabled, false) {
@@ -174,7 +183,7 @@ struct TimePickerView: View {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString("▼"))
                   .font(.caption2)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
               .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
@@ -187,7 +196,7 @@ struct TimePickerView: View {
               HStack(alignment: .center, spacing: 0) {
                 Text(verbatim: specString(vm.formattedM))
                   .font(.body)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
               }
               .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -202,7 +211,7 @@ struct TimePickerView: View {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString("▲"))
                   .font(.caption2)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
               .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
@@ -220,7 +229,7 @@ struct TimePickerView: View {
           VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
             Text(verbatim: specString(" "))
               .font(.caption2)
-              .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-caption-fontWeight")))
+              .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
               .foregroundStyle(Color.clear)
             Button(action: { specClick { if specEq(vm.disabled, false) {
   vm.toggleAmPm()
@@ -234,7 +243,7 @@ struct TimePickerView: View {
           return specString("PM")
         })())
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-label-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               Spacer(minLength: 0)
             }
@@ -268,6 +277,7 @@ struct TimePickerView: View {
       vm.label = label
       vm.minuteStep = minuteStep
       vm.value = value
+      vm._specPropSynced = _specParamKey
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

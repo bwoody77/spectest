@@ -19,11 +19,11 @@ struct RouterHomeView: View {
       VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
         Text(verbatim: specString("Home Page"))
           .font(.title2)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-primary"))
         Text(verbatim: specString("This is the root route ('/'). Navigate using the links in the sidebar."))
           .font(.body)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-secondary"))
       }
       .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))

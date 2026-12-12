@@ -201,9 +201,10 @@ struct AppView: View {
               Image(systemName: specIconName(specString("home")))
                 .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-lg"))))
                 .foregroundStyle(ThemeManager.shared.color("interactive"))
+                .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-lg")))
               Text(verbatim: specString("Spec Admin"))
                 .font(.largeTitle)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-lg-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
             }
 
@@ -218,6 +219,7 @@ struct AppView: View {
                   .padding(.horizontal, 16)
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                  .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
               }
               Button(action: { specClick { Task { @MainActor in await vm.openThemeBuilder() } } }) {
                 Text(specString("Build Theme"))
@@ -228,6 +230,7 @@ struct AppView: View {
                   .padding(.horizontal, 16)
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                  .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
               }
               Text(verbatim: specString("en"))
                 .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
@@ -246,8 +249,8 @@ struct AppView: View {
           .frame(maxWidth: .infinity)
           .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
           .frame(maxWidth: .infinity, alignment: .center)
+          .background { Color.clear.specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0)) }
           .background(ThemeManager.shared.color("background"))
-          .specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0))
           .specBoxShadow(ThemeManager.shared.rawToken("elevation-raised"))
           if (vm.themeDrawerOpen) as? Bool ?? false {
             _specArm0
@@ -576,7 +579,7 @@ struct AppView: View {
             HStack(alignment: .center, spacing: 0) {
               Text(verbatim: specString("Themes"))
                 .font(.title2)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               Spacer(minLength: 0)
               Button(action: { specClick { Task { @MainActor in await vm.closeThemeDrawer() } } }) {
@@ -593,7 +596,7 @@ struct AppView: View {
             .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
             .frame(maxWidth: .infinity, alignment: .center)
-            .specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0))
+            .background { Color.clear.specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0)) }
             ScrollView(.vertical, showsIndicators: true) {
             VStack(alignment: .leading, spacing: 0) {
               LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 2), spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
@@ -608,11 +611,11 @@ struct AppView: View {
                     .clipShape(RoundedRectangle(cornerRadius: CGFloat(2)))
                     Text(verbatim: specString("Aa"))
                       .font(.title3)
-                      .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-lg-fontWeight")))
+                      .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-lg-fontWeight")))
                       .foregroundStyle(Color(hex: specGet(theme, "fg") as? String ?? "transparent"))
                     Text(verbatim: specString(specGet(theme, "label")))
                       .font(.footnote)
-                      .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                      .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                       .foregroundStyle(Color(hex: specGet(theme, "fg") as? String ?? "transparent"))
                     HStack(alignment: .center, spacing: CGFloat(4)) {
                       VStack(alignment: .leading, spacing: 0) {
@@ -673,9 +676,10 @@ struct AppView: View {
                 Image(systemName: specIconName(specString("palette")))
                   .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-sm"))))
                   .foregroundStyle(ThemeManager.shared.color("interactive"))
+                  .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-sm")))
                 Text(verbatim: specString("Theme Builder"))
                   .font(.title2)
-                  .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+                  .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
               }
 
@@ -694,7 +698,7 @@ struct AppView: View {
             .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
             .frame(maxWidth: .infinity, alignment: .center)
-            .specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0))
+            .background { Color.clear.specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0)) }
             VStack(alignment: .leading, spacing: 0) {
               ThemeBuilderView()
             }
@@ -729,13 +733,14 @@ struct AppView: View {
                   .padding(.horizontal, 16)
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
+                  .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
               }
             }
             .padding(.top, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
             .frame(maxWidth: .infinity, alignment: .leading)
+            .background { Color.clear.specBorderSides(nil, top: ThemeManager.shared.rawToken("borders-default"), right: nil, bottom: nil, left: nil, radius: CGFloat(0)) }
             .background(ThemeManager.shared.color("surface"))
-            .specBorderSides(nil, top: ThemeManager.shared.rawToken("borders-default"), right: nil, bottom: nil, left: nil, radius: CGFloat(0))
           }
           .padding(.leading, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
           .frame(width: CGFloat(0), alignment: .leading)

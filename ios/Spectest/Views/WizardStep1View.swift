@@ -29,10 +29,10 @@ struct WizardStep1View: View {
     VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
       Text(verbatim: specString("Step 1: Basic Info"))
         .font(.title)
-        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-md-fontWeight")))
+        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
       Text(verbatim: specString("Provide the core details for this task."))
         .font(.footnote)
-        .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+        .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
         .foregroundStyle(ThemeManager.shared.color("text-secondary"))
       VStack(alignment: .leading) {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
@@ -49,7 +49,7 @@ struct WizardStep1View: View {
             VStack(alignment: .leading, spacing: 0) {
               Text(verbatim: specString("Title is required"))
                 .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-sm-fontWeight")))
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(Color(hex: "#db2424"))
             }
             .specLiveRegion([specString("Title is required")], assertive: false, collapses: true)

@@ -46,6 +46,14 @@ final class TreeViewModel {
   @ObservationIgnored var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)?
   func dispatch(_ event: Any, _ payload: Any? = nil) { onDispatch?(event, payload) }
   func _specTakeDispatch(_ f: ((_ event: Any, _ payload: Any?) -> Void)?) { onDispatch = f }
+  @ObservationIgnored var _specPropKey = ""
+  @ObservationIgnored var _specPropSynced: String?
+  func _specTakeProps(_ k: String, _ write: @escaping @MainActor () -> Void) {
+    _specPropKey = k
+    guard let was = _specPropSynced else { _specPropSynced = k; return }
+    if was == k { return }
+    Task { @MainActor in if self._specPropKey == k, self._specPropSynced != k { self._specPropSynced = k; write() } }
+  }
 }
 
 struct TreeView: View {
@@ -60,6 +68,7 @@ struct TreeView: View {
   private var _specParamKey: String { specChangeKey(expanded) + "\u{1}" + specChangeKey(expandMode) + "\u{1}" + specChangeKey(nodes) + "\u{1}" + specChangeKey(selected) + "\u{1}" + specChangeKey(selection) }
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
+    let _ = vm._specTakeProps(_specParamKey) { vm.expanded = expanded; vm.expandMode = expandMode; vm.nodes = nodes; vm.selected = selected; vm.selection = selection }
     VStack(alignment: .leading, spacing: 0) {
       VStack(alignment: .leading, spacing: 0) {
         ForEach(Array(specArr(vm.nodes).enumerated()), id: \.offset) { _idx, node in
@@ -89,6 +98,7 @@ struct TreeView: View {
       vm.nodes = nodes
       vm.selected = selected
       vm.selection = selection
+      vm._specPropSynced = _specParamKey
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

@@ -19,11 +19,11 @@ struct RouterNotFoundView: View {
       VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
         Text(verbatim: specString("404 — Not Found"))
           .font(.title2)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-heading-sm-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
           .foregroundStyle(Color(hex: "#dc2626"))
         Text(verbatim: specString("No route matched the current path. This is the wildcard fallback."))
           .font(.body)
-          .fontWeight(specFontWeight(ThemeManager.shared.resolve("type-body-md-fontWeight")))
+          .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-secondary"))
       }
       .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
