@@ -186,7 +186,12 @@ struct FeatureTestView: View {
         _specArm2
       }
       if (vm.isP4) as? Bool ?? false {
-        _specArm3
+      VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
+        if (vm.isP4) as? Bool ?? false {
+          _specArm3
+        }
+      }
+
       }
       if (vm.isP6) as? Bool ?? false {
         _specArm4
@@ -538,8 +543,6 @@ struct FeatureTestView: View {
 
   private var _specArm3: AnyView {
     AnyView(Group {
-      VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
-        if (vm.isP4) as? Bool ?? false {
           Text(verbatim: specString("P4 — Data Visualization (Chart)"))
             .font(.title2)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
@@ -555,6 +558,8 @@ struct FeatureTestView: View {
             series: [["key": "done" as Any, "label": "Done" as Any, "color": "#10b981" as Any] as [String: Any], ["key": "skipped" as Any, "label": "Deferred" as Any, "color": "#f59e0b" as Any] as [String: Any]] as [Any], color: specString(""), colors: [] as [Any],
             title: specString(""), height: specPx("200px"),
             showGrid: true as? Bool ?? true,
+            showAxes: true as? Bool ?? true,
+            showDots: true as? Bool ?? true,
             showValues: true as? Bool ?? false,
             showLegend: true as? Bool ?? true,
             yMin: nil, yMax: nil,
@@ -578,9 +583,6 @@ struct FeatureTestView: View {
           .background(Color(hex: "#f0fdf4"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
           .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
           .specBorderAll("1px solid #bbf7d0", radius: specPx(ThemeManager.shared.rawToken("radius-md")))
-        }
-      }
-
     })
   }
 

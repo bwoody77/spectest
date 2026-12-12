@@ -183,6 +183,8 @@ struct SpecChartView: View {
     let title: String
     let height: CGFloat
     let showGrid: Bool
+    var showAxes: Bool = true
+    var showDots: Bool = true
     let showValues: Bool
     let showLegend: Bool
     let yMin: Double?
@@ -224,9 +226,7 @@ struct SpecChartView: View {
 
     /// Read a numeric value from a row, returning nil if missing or NaN.
     private func readY(_ row: [String: Any], _ key: String) -> Double? {
-        if let d = row[key] as? Double { return d.isNaN ? nil : d }
-        if let i = row[key] as? Int { return Double(i) }
-        return nil
+        specChartNumber(row[key])
     }
 
     /// Read bar color — per-bar via colorKey, falling back to series color.
@@ -300,10 +300,16 @@ struct SpecChartView: View {
                                 .foregroundStyle(s.color)
                                 .lineStyle(s.dashed ? StrokeStyle(lineWidth: 2, dash: [5, 5]) : StrokeStyle(lineWidth: 2))
                         default: // line
-                            LineMark(x: .value(xKey, xVal), y: .value(s.label, yVal))
-                                .foregroundStyle(s.color)
-                                .lineStyle(s.dashed ? StrokeStyle(lineWidth: 2, dash: [5, 5]) : StrokeStyle(lineWidth: 2))
-                                .symbol(Circle())
+                            if showDots {
+                                LineMark(x: .value(xKey, xVal), y: .value(s.label, yVal))
+                                    .foregroundStyle(s.color)
+                                    .lineStyle(s.dashed ? StrokeStyle(lineWidth: 2, dash: [5, 5]) : StrokeStyle(lineWidth: 2))
+                                    .symbol(Circle())
+                            } else {
+                                LineMark(x: .value(xKey, xVal), y: .value(s.label, yVal))
+                                    .foregroundStyle(s.color)
+                                    .lineStyle(s.dashed ? StrokeStyle(lineWidth: 2, dash: [5, 5]) : StrokeStyle(lineWidth: 2))
+                            }
                         }
                         if showValues {
                             PointMark(x: .value(xKey, xVal), y: .value(s.label, yVal))
@@ -336,6 +342,7 @@ struct SpecChartView: View {
             }
         }
         .modifier(SpecChartYScaleModifier(domain: hasExplicitYDomain ? effectiveYDomain : nil))
+        .modifier(SpecChartAxesModifier(show: showAxes))
     }
 
     // MARK: - Pie / Donut
@@ -378,6 +385,14 @@ struct SpecChartView: View {
     }
 }
 
+/// A number a Chart plots or is bounded by: an Int or a Double, nil for
+/// anything else (null, NaN, a missing field).
+func specChartNumber(_ v: Any?) -> Double? {
+    if let d = v as? Double { return d.isNaN ? nil : d }
+    if let i = v as? Int { return Double(i) }
+    return nil
+}
+
 /// Conditionally apply chartYScale domain. When domain is nil, the view
 /// passes through unchanged (Swift Charts uses automatic scaling).
 struct SpecChartYScaleModifier: ViewModifier {
@@ -388,6 +403,20 @@ struct SpecChartYScaleModifier: ViewModifier {
             content.chartYScale(domain: d)
         } else {
             content
+        }
+    }
+}
+
+/// `showAxes: false` hides both axes: the labels, the lines and the margin
+/// they take. Otherwise the view passes through unchanged.
+struct SpecChartAxesModifier: ViewModifier {
+    let show: Bool
+
+    func body(content: Content) -> some View {
+        if show {
+            content
+        } else {
+            content.chartXAxis(.hidden).chartYAxis(.hidden)
         }
     }
 }
@@ -7567,6 +7596,7 @@ func specButtonIsFilled(_ variant: String) -> Bool {
 /// The label, icon and loading spinner.
 func specButtonInk(_ variant: String) -> Color {
     if specButtonIsFilled(variant) { return .white }
+    if variant == "primary-outline" { return ThemeManager.shared.color("interactive-text") }
     return ThemeManager.shared.color(variant == "destructive-outline" ? "destructive" : "interactive")
 }
 
@@ -7575,6 +7605,7 @@ func specButtonFill(_ variant: String) -> Color {
     case "primary": return ThemeManager.shared.color("interactive")
     case "destructive": return ThemeManager.shared.color("destructive")
     case "ghost", "link", "destructive-outline", "outline": return .clear
+    case "primary-outline": return ThemeManager.shared.color("surface")
     default: return Color(.tertiarySystemFill)
     }
 }
@@ -7592,6 +7623,7 @@ func specButtonStroke(_ variant: String) -> Color {
     switch variant {
     case "destructive-outline": return ThemeManager.shared.color("destructive")
     case "outline": return ThemeManager.shared.color("interactive").opacity(0.35)
+    case "primary-outline": return ThemeManager.shared.color("interactive")
     default: return .clear
     }
 }
