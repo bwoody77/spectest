@@ -1077,33 +1077,44 @@ struct SpecBusyConfirmPanel: View {
 // MARK: - Snackbar (Vector #2973)
 
 /// The web Snackbar's bar: rgb(30, 30, 30), 8 pt corners, the message in
-/// white, `actionLabel` in the accent at semibold, and a × at 70% white. No
+/// white, `actionLabel` in white at semibold (the theme's accent may not read
+/// on that ground), and a × at 70% white unless `dismissible` is false. Both
+/// have a 44 pt touch box inside a bar no taller than its text asks. No
 /// severity icon: that is the Toast's look, which iOS drew here before.
 struct SpecSnackbarBar: View {
     let message: String
     let actionLabel: String
+    let dismissible: Bool
     let onAction: @MainActor () -> Void
     let onClose: @MainActor () -> Void
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 4) {
             Text(verbatim: message).font(.subheadline).foregroundStyle(Color.white)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.vertical, 10)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             if !actionLabel.isEmpty {
                 Button(action: { onAction() }) {
-                    Text(verbatim: actionLabel).font(.subheadline.weight(.semibold)).foregroundStyle(specThemeColor("accent", .accentColor))
+                    Text(verbatim: actionLabel).font(.subheadline.weight(.semibold)).foregroundStyle(Color.white)
+                        .padding(.horizontal, 8)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.borderless)
             }
-            Button(action: { onClose() }) {
-                Text(verbatim: "\u{00D7}").font(.title3).foregroundStyle(Color.white.opacity(0.7))
-                    .frame(width: 24, height: 24)
+            if dismissible {
+                Button(action: { onClose() }) {
+                    Text(verbatim: "\u{00D7}").font(.title3).foregroundStyle(Color.white.opacity(0.7))
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.borderless)
+                .accessibilityLabel(Text(verbatim: "Close"))
             }
-            .buttonStyle(.borderless)
-            .accessibilityLabel(Text(verbatim: "Close"))
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
+        .padding(.leading, 16)
+        .padding(.trailing, dismissible || !actionLabel.isEmpty ? 6 : 16)
+        .padding(.vertical, 2)
         .background(Color(red: 30 / 255, green: 30 / 255, blue: 30 / 255), in: RoundedRectangle(cornerRadius: 8))
         .shadow(color: .black.opacity(0.25), radius: 9, y: 6)
         .environment(\.colorScheme, .dark)
@@ -1119,6 +1130,7 @@ struct SpecSnackbarBar: View {
 struct SpecSnackbar: View {
     let message: String
     let actionLabel: String
+    var dismissible: Bool = true
     let duration: Any?
     let onAction: @MainActor () -> Void
     let onClose: @MainActor () -> Void
@@ -1131,6 +1143,7 @@ struct SpecSnackbar: View {
             .onAppear { closed = false; publish() }
             .onChange(of: message) { _, _ in publish() }
             .onChange(of: actionLabel) { _, _ in publish() }
+            .onChange(of: dismissible) { _, _ in publish() }
             .onDisappear { SpecSnackbarPresenter.hide(token) }
             .specAutoDismiss(after: duration) { close() }
         #else
@@ -1141,7 +1154,7 @@ struct SpecSnackbar: View {
     }
 
     private var bar: SpecSnackbarBar {
-        SpecSnackbarBar(message: message, actionLabel: actionLabel,
+        SpecSnackbarBar(message: message, actionLabel: actionLabel, dismissible: dismissible,
                         onAction: { onAction(); close() }, onClose: { close() })
     }
 
@@ -3465,6 +3478,10 @@ func specIconName(_ lucide: String) -> String {
         "chevrons-up-down": "chevron.up.chevron.down",
         "more-horizontal": "ellipsis",
         "ellipsis": "ellipsis",
+        // SF Symbols has no upright ellipsis: the emitter turns a literal one
+        // (iconTurn); a name known only at runtime lies flat.
+        "ellipsis-vertical": "ellipsis",
+        "more-vertical": "ellipsis",
         "rotate-ccw": "arrow.counterclockwise",
         "rotate-cw": "arrow.clockwise",
         "refresh-cw": "arrow.clockwise",
@@ -4016,28 +4033,71 @@ func specNumberText(_ d: Double) -> String {
     return lead + "e" + sign + String(abs(e))
 }
 
+// BEGIN SpecGridTracks (Foundation only: swift-grid-tracks.test.ts compiles and runs it)
+/// One column of a CSS track list, in points.
+enum SpecGridTrack {
+    case fixed(Double)
+    case flexible(Double?, Double?)
+    /// `repeat(auto-fill | auto-fit, minmax(Npx, …))`: as many columns of at least N as fit.
+    case adaptive(Double)
+}
+
+/// The columns of a `columns:` rule: `repeat(N, …)` written out, a length as a
+/// fixed column, `minmax(A, B)` as one that flexes between its lengths, and
+/// `fr`, `auto` and the rest as a plain flexible column. A rule with nothing in
+/// it is one column.
+func specGridTracks(_ rule: String) -> [SpecGridTrack] {
+    /// Split at `sep` outside parentheses.
+    func split(_ s: Substring, _ sep: (Character) -> Bool) -> [Substring] {
+        var depth = 0
+        return s.split { c in
+            if c == "(" { depth += 1 } else if c == ")" { depth -= 1 }
+            return depth == 0 && sep(c)
+        }
+    }
+    func args(_ t: Substring, _ name: String) -> [Substring]? {
+        guard t.hasPrefix(name + "("), t.hasSuffix(")") else { return nil }
+        return split(t.dropFirst(name.count + 1).dropLast()) { $0 == "," }
+    }
+    func length(_ t: Substring?) -> Double? {
+        guard let t = t?.trimmingCharacters(in: .whitespaces) else { return nil }
+        if t.hasSuffix("rem") { return Double(t.dropLast(3)).map { $0 * 16 } }
+        return Double(t.hasSuffix("px") ? String(t.dropLast(2)) : t)
+    }
+    func tracks(_ s: Substring) -> [SpecGridTrack] {
+        split(s) { $0.isWhitespace }.flatMap { t -> [SpecGridTrack] in
+            if let a = args(t, "repeat"), a.count > 1 {
+                let count = a[0].trimmingCharacters(in: .whitespaces)
+                let inner = a.dropFirst().joined(separator: ",")
+                if count == "auto-fill" || count == "auto-fit" {
+                    let m = args(Substring(inner.trimmingCharacters(in: .whitespaces)), "minmax")
+                    if let min = length(m?.first), min > 0 { return [.adaptive(min)] }
+                }
+                return Array(repeating: tracks(Substring(inner)), count: max(1, Int(count) ?? 1)).flatMap { $0 }
+            }
+            if let m = args(t, "minmax") { return [.flexible(length(m.first), m.count > 1 ? length(m[1]) : nil)] }
+            return [length(t).map { .fixed($0) } ?? .flexible(nil, nil)]
+        }
+    }
+    let all = tracks(Substring(rule))
+    return all.isEmpty ? [.flexible(nil, nil)] : all
+}
+// END SpecGridTracks
+
 /// A grid's `columns:` rule read at runtime, for a BOUND value (a named
-/// computed): `repeat(auto-fill | auto-fit, minmax(Npx, …))` is an adaptive
-/// column of minimum N; `repeat(N, …)` and a run of `fr` units are N flexible
-/// columns; anything else is one. The static shapes the emitter's gridCols
-/// lowers, minus the responsive floor, which a computed rule states itself.
-func specGridColumns(_ v: Any?) -> [GridItem] {
-    let s = specString(v)
-    func capture(_ pattern: String) -> String? {
-        guard let re = try? NSRegularExpression(pattern: pattern),
-              let m = re.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)),
-              m.numberOfRanges > 1, let r = Range(m.range(at: 1), in: s) else { return nil }
-        return String(s[r])
+/// computed), its columns `gap` apart as the web's are: a GridItem with no
+/// spacing is given 8 pt. SwiftUI's columns have no weights, so `2fr 1fr` is
+/// two equal columns, and a `minmax` minimum is what keeps the wider one wide.
+func specGridColumns(_ v: Any?, gap: CGFloat) -> [GridItem] {
+    specGridTracks(specString(v)).map { t in
+        switch t {
+        case .fixed(let w): return GridItem(.fixed(CGFloat(w)), spacing: gap)
+        case .adaptive(let min): return GridItem(.adaptive(minimum: CGFloat(min)))
+        case .flexible(let lo, let hi):
+            let min = CGFloat(lo ?? 10)
+            return GridItem(.flexible(minimum: min, maximum: hi.map { max(min, CGFloat($0)) } ?? .infinity), spacing: gap)
+        }
     }
-    if let n = capture(#"repeat\(\s*auto-(?:fill|fit)\s*,\s*minmax\(\s*([0-9.]+)px"#), let min = Double(n), min > 0 {
-        return [GridItem(.adaptive(minimum: CGFloat(min)))]
-    }
-    if let n = capture(#"repeat\(\s*([0-9]+)"#), let count = Int(n), count > 0 {
-        return Array(repeating: GridItem(.flexible()), count: count)
-    }
-    let frs = (try? NSRegularExpression(pattern: #"[0-9.]*fr"#))?.numberOfMatches(in: s, range: NSRange(s.startIndex..., in: s)) ?? 0
-    if frs > 1 { return Array(repeating: GridItem(.flexible()), count: frs) }
-    return [GridItem(.flexible())]
 }
 
 /// One row of a KEYED `each`: the element, its offset, and the key that
