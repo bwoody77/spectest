@@ -1361,6 +1361,10 @@ enum SpecSnackbarPresenter {
         if let h = host { h.rootView = bar } else {
             let h = UIHostingController(rootView: bar)
             h.view.backgroundColor = .clear
+            // Its window is made as tall as the screen, so the first bar was laid
+            // out inside the screen's safe area and sat about 38 pt low, over the
+            // tab bar (bwoody77/discgolf#21). The bar's window has no edge to avoid.
+            h.safeAreaRegions = []
             host = h
             w.rootViewController = h
         }
@@ -7566,6 +7570,8 @@ struct BottomSheetView: View {
     var open: Any? = nil
     var showHandle: Any? = nil
     var snapPoints: Any? = nil
+    /// The theme's surface all the way to the sheet's edges, not iOS's glass.
+    var solid: Any? = nil
     var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil
     var specChildren: AnyView = AnyView(EmptyView())
     @State private var bodyHeight: CGFloat = 0
@@ -7597,9 +7603,17 @@ struct BottomSheetView: View {
             }
             .accessibilityElement(children: .contain)
             .specAccessibilityLabel(specSheetName(ariaLabel: specString(_unwrapOptional(ariaLabel) ?? "")))
+            .specSheetGround(solid: specTruthy(solid))
             .presentationDetents(detents)
             .presentationDragIndicator(specTruthy(showHandle ?? true) ? .visible : .hidden)
         }
+    }
+}
+
+extension View {
+    /// A sheet's own background stays the system's unless the call asks for a solid one.
+    @ViewBuilder func specSheetGround(solid: Bool) -> some View {
+        if solid { presentationBackground(specThemeColor("surface", Color(.systemBackground))) } else { self }
     }
 }
 
