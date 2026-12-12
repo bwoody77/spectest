@@ -7,6 +7,7 @@ final class ListViewModel {
   var height: Any = ""
   var items: Any = [] as [Any]
   var searchable: Any = false
+  var searchLabel: Any = "Search"
   var searchPlaceholder: Any = "Search..."
   var selected: Any = [] as [Any]
   var selection: Any = "none"
@@ -57,15 +58,16 @@ struct ListView: View {
   var height: Any = ""
   var items: Any = [] as [Any]
   var searchable: Any = false
+  var searchLabel: Any = "Search"
   var searchPlaceholder: Any = "Search..."
   var selected: Any = [] as [Any]
   var selection: Any = "none"
   var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil
-  init(height: Any = "", items: Any = [] as [Any], searchable: Any = false, searchPlaceholder: Any = "Search...", selected: Any = [] as [Any], selection: Any = "none", onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil) { let _m = ListViewModel(); _m.height = height; _m.items = items; _m.searchable = searchable; _m.searchPlaceholder = searchPlaceholder; _m.selected = selected; _m.selection = selection; _m.onDispatch = onDispatch; _m._specReseedFromParams(); self._vm = State(initialValue: _m); self.height = height; self.items = items; self.searchable = searchable; self.searchPlaceholder = searchPlaceholder; self.selected = selected; self.selection = selection; self.onDispatch = onDispatch }
-  private var _specParamKey: String { specChangeKey(height) + "\u{1}" + specChangeKey(items) + "\u{1}" + specChangeKey(searchable) + "\u{1}" + specChangeKey(searchPlaceholder) + "\u{1}" + specChangeKey(selected) + "\u{1}" + specChangeKey(selection) }
+  init(height: Any = "", items: Any = [] as [Any], searchable: Any = false, searchLabel: Any = "Search", searchPlaceholder: Any = "Search...", selected: Any = [] as [Any], selection: Any = "none", onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil) { let _m = ListViewModel(); _m.height = height; _m.items = items; _m.searchable = searchable; _m.searchLabel = searchLabel; _m.searchPlaceholder = searchPlaceholder; _m.selected = selected; _m.selection = selection; _m.onDispatch = onDispatch; _m._specReseedFromParams(); self._vm = State(initialValue: _m); self.height = height; self.items = items; self.searchable = searchable; self.searchLabel = searchLabel; self.searchPlaceholder = searchPlaceholder; self.selected = selected; self.selection = selection; self.onDispatch = onDispatch }
+  private var _specParamKey: String { specChangeKey(height) + "\u{1}" + specChangeKey(items) + "\u{1}" + specChangeKey(searchable) + "\u{1}" + specChangeKey(searchLabel) + "\u{1}" + specChangeKey(searchPlaceholder) + "\u{1}" + specChangeKey(selected) + "\u{1}" + specChangeKey(selection) }
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
-    let _ = vm._specTakeProps(_specParamKey) { vm.height = height; vm.items = items; vm.searchable = searchable; vm.searchPlaceholder = searchPlaceholder; vm.selected = selected; vm.selection = selection }
+    let _ = vm._specTakeProps(_specParamKey) { vm.height = height; vm.items = items; vm.searchable = searchable; vm.searchLabel = searchLabel; vm.searchPlaceholder = searchPlaceholder; vm.selected = selected; vm.selection = selection }
     VStack(alignment: .leading, spacing: 0) {
       VStack(alignment: .leading, spacing: 0) {
         if (vm.searchable) as? Bool ?? false {
@@ -73,6 +75,7 @@ struct ListView: View {
           if (vm.searchable) as? Bool ?? false {
             SpecTextField(specString(vm.searchPlaceholder), text: Binding(get: { vm.searchQuery as? String ?? "" }, set: { newValue in vm.searchQuery = newValue; let v: Any = newValue; vm.setSearch(v) }))
               .textFieldStyle(.roundedBorder)
+              .specAccessibilityLabel(vm.searchLabel)
           }
         }
         .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -124,6 +127,7 @@ struct ListView: View {
       vm.height = height
       vm.items = items
       vm.searchable = searchable
+      vm.searchLabel = searchLabel
       vm.searchPlaceholder = searchPlaceholder
       vm.selected = selected
       vm.selection = selection
@@ -132,6 +136,6 @@ struct ListView: View {
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
     .onAppear { vm.onDispatch = onDispatch }
-    .onAppear { if !specSame(vm.items, items) { vm.items = items }; if !specSame(vm.selection, selection) { vm.selection = selection }; if !specSame(vm.selected, selected) { vm.selected = selected }; if !specSame(vm.searchable, searchable) { vm.searchable = searchable }; if !specSame(vm.searchPlaceholder, searchPlaceholder) { vm.searchPlaceholder = searchPlaceholder }; if !specSame(vm.height, height) { vm.height = height } }
+    .onAppear { if !specSame(vm.items, items) { vm.items = items }; if !specSame(vm.selection, selection) { vm.selection = selection }; if !specSame(vm.selected, selected) { vm.selected = selected }; if !specSame(vm.searchable, searchable) { vm.searchable = searchable }; if !specSame(vm.searchPlaceholder, searchPlaceholder) { vm.searchPlaceholder = searchPlaceholder }; if !specSame(vm.height, height) { vm.height = height }; if !specSame(vm.searchLabel, searchLabel) { vm.searchLabel = searchLabel } }
   }
 }

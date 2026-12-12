@@ -2173,6 +2173,59 @@ struct SpecPercentPlaced<Content: View>: View {
     }
 }
 
+// MARK: - on drag / on drag-end (Vector #7281)
+
+/// A block's `on drag(d)` / `on drag-end(d)`, as the web's touch path and
+/// Android's specDragModifier report them: `x` / `y` from where the finger
+/// landed and the velocity, in points. No drag starts before the finger has
+/// moved 4 pt, so a tap still reaches a button inside the block (and, unlike
+/// the web, ends no drag). A drag ends once however it stops: the lift, or the
+/// system taking the touch, which ends it at rest where it last was.
+///
+/// Measured on the SCREEN (`.global`), not in the block: a block its own drag
+/// moves would otherwise move under the finger and shake.
+private struct SpecDragModifier: ViewModifier {
+    let onDrag: ((Any) -> Void)?
+    let onEnd: ((Any) -> Void)?
+    @State private var travel: CGSize? = nil
+    @GestureState private var held = false
+
+    private func delta(_ t: CGSize, _ v: CGSize) -> Any {
+        return ["x": Double(t.width), "y": Double(t.height),
+                "velocityX": Double(v.width), "velocityY": Double(v.height)] as [String: Any]
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .contentShape(Rectangle())
+            .gesture(
+                DragGesture(minimumDistance: 4, coordinateSpace: .global)
+                    .updating($held) { _, now, _ in now = true }
+                    .onChanged { g in
+                        travel = g.translation
+                        onDrag?(delta(g.translation, g.velocity))
+                    }
+                    .onEnded { g in
+                        if travel == nil { return }
+                        travel = nil
+                        onEnd?(delta(g.translation, g.velocity))
+                    }
+            )
+            .onChange(of: held) { _, now in
+                // Let go with no onEnded: the system took the touch.
+                guard !now, let t = travel else { return }
+                travel = nil
+                onEnd?(delta(t, .zero))
+            }
+    }
+}
+
+extension View {
+    func specDrag(onDrag: ((Any) -> Void)? = nil, onEnd: ((Any) -> Void)? = nil) -> some View {
+        modifier(SpecDragModifier(onDrag: onDrag, onEnd: onEnd))
+    }
+}
+
 // MARK: - Bound absolute edges in percent (Vector #5482)
 
 /// Whether a bound length is a percent string ("30%").

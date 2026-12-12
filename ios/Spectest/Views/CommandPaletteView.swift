@@ -97,6 +97,7 @@ struct CommandPaletteView: View {
               VStack(alignment: .leading, spacing: 0) {
                 SpecTextField(specString(vm.placeholder), text: Binding(get: { vm.query as? String ?? "" }, set: { newValue in vm.query = newValue; let v: Any = newValue; vm.setQuery(v) }))
                   .textFieldStyle(.roundedBorder)
+                  .specAccessibilityLabel("Search")
               }
               .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
               .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
