@@ -193,6 +193,7 @@ struct SpecChartView: View {
     let colorKey: String
     let formatX: String
     let formatY: String
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var rows: [[String: Any]] { data as? [[String: Any]] ?? [] }
     private var colorList: [String] {
@@ -216,12 +217,6 @@ struct SpecChartView: View {
             }
         }
         return [(key: yKey, label: yKey, color: chartColor(0), dashed: false)]
-    }
-
-    /// Apply a printf-style format specifier to a number. Empty spec → default string.
-    private func applyFormat(_ spec: String, _ value: Double) -> String {
-        if spec.isEmpty { return specString(value) }
-        return String(format: spec, value)
     }
 
     /// Read a numeric value from a row, returning nil if missing or NaN.
@@ -280,9 +275,42 @@ struct SpecChartView: View {
     /// True when the user explicitly set yMin or yMax; suppresses auto-scale.
     private var hasExplicitYDomain: Bool { yMin != nil || yMax != nil }
 
-    @ViewBuilder
+    /// The x axis's categories, in the order Swift Charts lays them out, each
+    /// with its label: a row every series leaves out has no mark, so no category.
+    private var xCategories: [(value: String, label: String)] {
+        var seen = Set<String>()
+        var out: [(value: String, label: String)] = []
+        for row in rows where seriesList.contains(where: { readY(row, $0.key) != nil }) {
+            let x = specString(row[xKey])
+            if seen.insert(x).inserted { out.append((x, specChartFormat(formatX, row[xKey]))) }
+        }
+        return out
+    }
+
+    /// The x labels to draw in a chart `width` wide, by category. Swift Charts
+    /// tells an axis nothing of the plot's width, so the y labels' is taken as
+    /// the wider end of the domain's. A few points out moves a label by less.
+    private func xLabels(_ categories: [(value: String, label: String)], width: CGFloat) -> [String: SpecChartXLabel] {
+        guard showAxes else { return [:] }
+        let domain = effectiveYDomain
+        let yWidth = [domain.lowerBound, domain.upperBound]
+            .map { specChartLabelWidth(specChartFormat(formatY, $0), typeSize) }.max() ?? 0
+        let widths = categories.map { specChartLabelWidth($0.label, typeSize) }
+        let labels = specChartXLabels(widths, plotWidth: width - yWidth - 5, chartWidth: width)
+        return Dictionary(uniqueKeysWithValues: labels.map { (categories[$0.index].value, $0) })
+    }
+
     private var cartesianChart: some View {
-        Chart {
+        GeometryReader { geo in cartesianChart(width: geo.size.width) }
+            .frame(idealWidth: 100)  // a Chart's own, where nothing offers a width
+    }
+
+    private func cartesianChart(width: CGFloat) -> some View {
+        let categories = xCategories
+        let labels = xLabels(categories, width: width)
+        // Every label its own value, in its own place: Swift Charts' own label.
+        let plain = formatX.isEmpty && labels.count == categories.count && labels.values.allSatisfy { $0.shift == 0 }
+        return Chart {
             ForEach(Array(rows.enumerated()), id: \.offset) { idx, row in
                 let xVal = specString(row[xKey])
                 ForEach(Array(seriesList.enumerated()), id: \.offset) { sIdx, s in
@@ -314,7 +342,7 @@ struct SpecChartView: View {
                         if showValues {
                             PointMark(x: .value(xKey, xVal), y: .value(s.label, yVal))
                                 .annotation(position: .top) {
-                                    Text(applyFormat(formatY, yVal)).font(.caption2).foregroundStyle(.secondary)
+                                    Text(specChartFormat(formatY, yVal)).font(.caption2).foregroundStyle(.secondary)
                                 }
                         }
                     }
@@ -322,11 +350,16 @@ struct SpecChartView: View {
             }
         }
         .chartXAxis {
-            AxisMarks(values: .automatic) { value in
-                if !formatX.isEmpty, let s = value.as(String.self) {
-                    AxisValueLabel { Text(s) }
-                } else {
+            AxisMarks(values: categories.map { $0.value }) { value in
+                if plain {
                     AxisValueLabel()
+                } else if let x = value.as(String.self), let label = labels[x] {
+                    AxisValueLabel {
+                        Text(categories[label.index].label)
+                            .lineLimit(1)
+                            .frame(width: label.width)
+                            .offset(x: label.shift)
+                    }
                 }
                 if showGrid { AxisGridLine() }
             }
@@ -334,7 +367,7 @@ struct SpecChartView: View {
         .chartYAxis {
             AxisMarks { value in
                 if !formatY.isEmpty, let d = value.as(Double.self) {
-                    AxisValueLabel { Text(applyFormat(formatY, d)) }
+                    AxisValueLabel { Text(specChartFormat(formatY, d)) }
                 } else {
                     AxisValueLabel()
                 }
@@ -357,7 +390,7 @@ struct SpecChartView: View {
                     .foregroundStyle(chartColor(idx))
                     .annotation(position: .overlay) {
                         if showValues {
-                            Text(specString(value)).font(.caption2.bold()).foregroundStyle(.white)
+                            Text(specChartFormat(formatY, value)).font(.caption2.bold()).foregroundStyle(.white)
                         }
                     }
             }
@@ -391,6 +424,78 @@ func specChartNumber(_ v: Any?) -> Double? {
     if let d = v as? Double { return d.isNaN ? nil : d }
     if let i = v as? Int { return Double(i) }
     return nil
+}
+
+/// The printf subset `formatX` / `formatY` take, as the web's applyFormatSpec
+/// (chart.ts) and Android's chartFormat (ChartMath.kt) read it: %d, %i, %f,
+/// %.Nf, %s and %%. A spec with none of them, or a value %d or %f cannot read
+/// as a number, prints the value alone. Never `String(format:)`: it reads a
+/// Double's bits as the Int `%d` asks for, so every label was 0 (spec#486).
+func specChartFormat(_ spec: String, _ v: Any?) -> String {
+    let at: Range<String.Index>
+    let text: String
+    if let m = spec.range(of: #"%(\.[0-9]+)?[dif]"#, options: .regularExpression) {
+        let n = specNum(v)
+        if n.isNaN { return specString(v) }
+        at = m
+        text = spec[m].hasSuffix("f")
+            ? specToFixed(n, Int(spec[m].dropFirst(2).dropLast()) ?? 0)
+            : specString(specRound(n))
+    } else if let m = spec.range(of: "%s") {
+        at = m
+        text = specString(v)
+    } else {
+        return specString(v)
+    }
+    return spec.replacingCharacters(in: at, with: text).replacingOccurrences(of: "%%", with: "%")
+}
+
+/// One x label a chart draws: its category, the width it takes, and how far it
+/// moves off its category's middle to stay inside the chart.
+struct SpecChartXLabel {
+    let index: Int
+    let width: CGFloat
+    let shift: CGFloat
+}
+
+/// The x labels a chart draws, given each one's width. All of them while none
+/// touch. Else as the web and Android's chartXLabels: one per 55pt at most and
+/// always the last, the one before it dropped when the two touch. Wider labels
+/// (a full date) thin further, until none do.
+func specChartXLabels(_ widths: [CGFloat], plotWidth: CGFloat, chartWidth: CGFloat) -> [SpecChartXLabel] {
+    let count = widths.count
+    guard count > 0, plotWidth > 0 else { return [] }
+    let labels = widths.enumerated().map { i, full in
+        let w = min(full, chartWidth)
+        let middle = plotWidth / CGFloat(count) * (CGFloat(i) + 0.5)
+        return SpecChartXLabel(index: i, width: w, shift: min(max(middle, w / 2), chartWidth - w / 2) - middle)
+    }
+    func touch(_ a: Int, _ b: Int) -> Bool {
+        let apart = plotWidth / CGFloat(count) * CGFloat(b - a) + labels[b].shift - labels[a].shift
+        return apart < (labels[a].width + labels[b].width) / 2 + 4
+    }
+    func clear(_ picked: [Int]) -> Bool { !zip(picked, picked.dropFirst()).contains { touch($0, $1) } }
+
+    if clear(Array(0..<count)) { return labels }
+    let fit = Int(plotWidth / 55)
+    var step = fit == 0 ? count : max(1, (count + fit - 1) / fit)
+    while true {
+        var picked = (0..<count).filter { $0 % step == 0 || $0 == count - 1 }
+        if picked.count > 1, touch(picked[picked.count - 2], picked[picked.count - 1]) { picked.remove(at: picked.count - 2) }
+        if picked.count < 2 || clear(picked) { return picked.map { labels[$0] } }
+        step += 1
+    }
+}
+
+/// How wide an axis label draws: caption2, the size Swift Charts gives one.
+func specChartLabelWidth(_ text: String, _ size: DynamicTypeSize) -> CGFloat {
+    #if canImport(UIKit)
+    let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(size))
+    let font = UIFont.preferredFont(forTextStyle: .caption2, compatibleWith: traits)
+    return (text as NSString).size(withAttributes: [.font: font]).width.rounded(.up)
+    #else
+    return CGFloat(text.count) * 7
+    #endif
 }
 
 /// Conditionally apply chartYScale domain. When domain is nil, the view
