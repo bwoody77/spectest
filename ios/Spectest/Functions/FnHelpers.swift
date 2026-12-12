@@ -275,6 +275,15 @@ struct SpecChartView: View {
     /// True when the user explicitly set yMin or yMax; suppresses auto-scale.
     private var hasExplicitYDomain: Bool { yMin != nil || yMax != nil }
 
+    /// `v` held inside the Y domain. A bar runs from this of zero to this of its
+    /// value: Swift Charts does not clip, so one drawn from a zero below `yMin`
+    /// hung over the view under the chart. As the web's barY (chart.ts) and
+    /// Android's SpecChartPlot.bar (ChartMath.kt).
+    private func barY(_ v: Double) -> Double {
+        let domain = effectiveYDomain
+        return min(max(v, domain.lowerBound), domain.upperBound)
+    }
+
     /// The x axis's categories, in the order Swift Charts lays them out, each
     /// with its label: a row every series leaves out has no mark, so no category.
     private var xCategories: [(value: String, label: String)] {
@@ -318,9 +327,15 @@ struct SpecChartView: View {
                     if let yVal = readY(row, s.key) {
                         switch type {
                         case "bar":
-                            BarMark(x: .value(xKey, xVal), y: .value(s.label, yVal))
-                                .foregroundStyle(barColor(row, s.color))
-                                .position(by: .value("Series", s.label))
+                            if hasExplicitYDomain {
+                                BarMark(x: .value(xKey, xVal), yStart: .value(s.label, barY(0)), yEnd: .value(s.label, barY(yVal)))
+                                    .foregroundStyle(barColor(row, s.color))
+                                    .position(by: .value("Series", s.label))
+                            } else {
+                                BarMark(x: .value(xKey, xVal), y: .value(s.label, yVal))
+                                    .foregroundStyle(barColor(row, s.color))
+                                    .position(by: .value("Series", s.label))
+                            }
                         case "area":
                             AreaMark(x: .value(xKey, xVal), y: .value(s.label, yVal))
                                 .foregroundStyle(s.color.opacity(0.3))
@@ -340,7 +355,7 @@ struct SpecChartView: View {
                             }
                         }
                         if showValues {
-                            PointMark(x: .value(xKey, xVal), y: .value(s.label, yVal))
+                            PointMark(x: .value(xKey, xVal), y: .value(s.label, type == "bar" ? barY(yVal) : yVal))
                                 .annotation(position: .top) {
                                     Text(specChartFormat(formatY, yVal)).font(.caption2).foregroundStyle(.secondary)
                                 }
