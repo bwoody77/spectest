@@ -21,8 +21,9 @@
 //
 // Fix: `node scripts/check-ios-emit.mjs --write` copies the fresh emit over
 // Views/ and Functions/ (removing files the emit no longer writes, never a
-// HAND_KEPT one); commit the result. A new or removed file also needs the
-// Xcode project regenerated: `xcodegen` in ios/Spectest on the Mac.
+// HAND_KEPT one); commit the result. A new or removed file needs nothing more:
+// Views/ and Functions/ are synchronized folders in the Xcode project, which
+// builds whatever they hold (project.yml).
 //
 // Usage: node scripts/check-ios-emit.mjs [--write] [--cli <path to spec.js>] [--root <app copy>]
 // The test: tests/unit/check-ios-emit.test.mjs.
@@ -167,9 +168,6 @@ export async function main(argv) {
     if (write) {
       await writeEmit(emitted, checkedIn, result);
       console.log(`check-ios-emit: wrote ${stale} file(s) from a fresh emit:\n${formatReport(result)}`);
-      if (result.missing.length || result.extra.length) {
-        console.log(`  Files were added or removed: run \`xcodegen\` in ios/${APP} on the Mac and commit the project.`);
-      }
       return 0;
     }
     console.error(`check-ios-emit: ios/${APP} is stale: ${stale} file(s) differ from what the compiler emits from src/ (rule 67).`);

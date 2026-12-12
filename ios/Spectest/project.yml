@@ -10,14 +10,17 @@ targets:
   Spectest:
     type: application
     platform: iOS
+    # Views and Functions are compiler output. As synchronized folders, Xcode builds
+    # whatever they hold, so a file the emit adds or removes needs no change to the
+    # project: spec's merge train re-emits them on a PC, which has no xcodegen.
     sources:
-      - path: .
-        excludes:
-          - Package.swift
-          - project.yml
-          - Info.plist
-          - "*.xcodeproj"
-          - ".swiftpm"
+      - path: SpectestApp.swift
+      - path: Views
+        type: syncedFolder
+      - path: Functions
+        type: syncedFolder
+      - path: Fonts
+        type: folder
     dependencies:
       - package: SpecRuntime
     info:
