@@ -43,6 +43,7 @@ struct NotificationsPanelView: View {
           .foregroundStyle(ThemeManager.shared.color("interactive"))
           .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-md")))
         Text(verbatim: specString("Notifications"))
+          .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
           .font(.largeTitle)
           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
         if (vm.hasUnread) as? Bool ?? false {
@@ -81,6 +82,7 @@ struct NotificationsPanelView: View {
       VStack(alignment: .leading) {
         HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
           Text(verbatim: specString("Filter:"))
+            .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
             .font(.footnote)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))

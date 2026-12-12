@@ -68,6 +68,7 @@ struct ActionSheetView: View {
                   HStack(alignment: .center, spacing: 0) {
                     Spacer(minLength: 0)
                     Text(verbatim: specString(vm.title))
+                      .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-caption-fontSize")))
                       .font(.caption2)
                       .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                       .foregroundStyle(ThemeManager.shared.color("text-tertiary"))

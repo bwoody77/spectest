@@ -21,6 +21,7 @@ struct WizardStep3View: View {
     let _ = vm._specTakeDispatch(onDispatch)
     VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
       Text(verbatim: specString("Step 3: Review & Confirm"))
+        .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-md-fontSize")))
         .font(.title)
         .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
       Text(verbatim: specString("Please review your task details and confirm submission."))

@@ -46,6 +46,10 @@ struct TableView: View {
             VStack(alignment: .leading, spacing: 0) {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString(specGet(col, "header")))
+                  .tracking(specTracking(({ () -> Any in switch specString(vm.header) {
+case specString("plain"): return "normal"
+default: return "0.05em"
+} })(), fontSize: specPx(ThemeManager.shared.rawToken("type-label-sm-strong-fontSize"))))
                   .font(.footnote)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-strong-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))

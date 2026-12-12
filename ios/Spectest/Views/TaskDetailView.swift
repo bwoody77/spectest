@@ -61,6 +61,7 @@ struct TaskDetailView: View {
           .foregroundStyle(ThemeManager.shared.color("interactive"))
           .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-md")))
         Text(verbatim: specString("Task Detail"))
+          .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
           .font(.largeTitle)
           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-primary"))
@@ -121,6 +122,7 @@ struct TaskDetailView: View {
             VStack(alignment: .leading) {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(verbatim: specString("Status"))
+                  .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
                   .font(.footnote)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
@@ -134,6 +136,7 @@ struct TaskDetailView: View {
             VStack(alignment: .leading) {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(verbatim: specString("Priority"))
+                  .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
                   .font(.footnote)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
@@ -147,6 +150,7 @@ struct TaskDetailView: View {
             VStack(alignment: .leading) {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(verbatim: specString("Assignee"))
+                  .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
                   .font(.footnote)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
@@ -162,6 +166,7 @@ struct TaskDetailView: View {
             VStack(alignment: .leading) {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(verbatim: specString("Created"))
+                  .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
                   .font(.footnote)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))

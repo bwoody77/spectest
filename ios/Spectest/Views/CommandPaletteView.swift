@@ -115,6 +115,7 @@ struct CommandPaletteView: View {
           if (specGet(row, "header")) as? Bool ?? false { return specString(specGet(specGet(row, "cmd"), "group")) }
           return specString("")
         })())
+                        .tracking(0.06 * specPx(ThemeManager.shared.rawToken("type-label-sm-strong-fontSize")))
                         .font(.footnote)
                         .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-strong-fontWeight")))
                         .foregroundStyle(ThemeManager.shared.color("text-tertiary"))

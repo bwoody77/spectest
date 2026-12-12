@@ -39,6 +39,7 @@ struct LayoutsDemoView: View {
           .foregroundStyle(ThemeManager.shared.color("interactive"))
           .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-md")))
         Text(verbatim: specString("Layout Packages"))
+          .tracking(-0.02 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
           .font(.largeTitle)
           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
       }
@@ -124,6 +125,7 @@ struct LayoutsDemoView: View {
             .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
             VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
               Text(verbatim: specString("Sign In"))
+                .tracking(-0.02 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
                 .font(.largeTitle)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
@@ -218,6 +220,7 @@ struct LayoutsDemoView: View {
                 .foregroundStyle(ThemeManager.shared.color("interactive"))
                 .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-lg")))
               Text(verbatim: specString("Acme App"))
+                .tracking(-0.02 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
                 .font(.largeTitle)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
@@ -248,6 +251,7 @@ struct LayoutsDemoView: View {
             ScrollView(.vertical, showsIndicators: true) {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
               Text(verbatim: specString("MAIN"))
+                .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-caption-fontSize")))
                 .font(.caption2)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
@@ -281,6 +285,7 @@ struct LayoutsDemoView: View {
               }
               .specFrameHeight(specPx(ThemeManager.shared.rawToken("spacing-3")))
               Text(verbatim: specString("SYSTEM"))
+                .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-caption-fontSize")))
                 .font(.caption2)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
@@ -403,6 +408,7 @@ struct LayoutsDemoView: View {
           VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
             VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
               Text(verbatim: specString("Build UIs with Spec"))
+                .tracking(-0.03 * specPx(ThemeManager.shared.rawToken("type-heading-xl-fontSize")))
                 .font(.largeTitle)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-xl-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
@@ -447,6 +453,7 @@ struct LayoutsDemoView: View {
           VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
             VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Text(verbatim: specString("Features"))
+                .tracking(-0.02 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
                 .font(.largeTitle)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
@@ -535,6 +542,7 @@ struct LayoutsDemoView: View {
               .foregroundStyle(ThemeManager.shared.color("interactive"))
               .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-md")))
             Text(verbatim: specString("Settings"))
+              .tracking(-0.02 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
               .font(.largeTitle)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))

@@ -203,6 +203,7 @@ struct AppView: View {
                 .foregroundStyle(ThemeManager.shared.color("interactive"))
                 .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-lg")))
               Text(verbatim: specString("Spec Admin"))
+                .tracking(-0.02 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
                 .font(.largeTitle)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))

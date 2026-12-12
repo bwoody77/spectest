@@ -4354,6 +4354,20 @@ func specPx(_ val: Any) -> CGFloat {
     return CGFloat(0)
 }
 
+/// A `letter-spacing` value as `.tracking` points (spec#447): "Nem" is N times
+/// the text's font size, "Npx" or a number is N, and nil, "", "normal" or
+/// anything else is 0.
+func specTracking(_ v: Any?, fontSize: CGFloat) -> CGFloat {
+    guard let v = _unwrapOptional(v) else { return 0 }
+    if let d = v as? Double { return CGFloat(d) }
+    if let i = v as? Int { return CGFloat(i) }
+    guard let s = (v as? String)?.trimmingCharacters(in: .whitespaces).lowercased() else { return 0 }
+    if s.hasSuffix("em"), let d = Double(s.dropLast(2)) { return CGFloat(d) * fontSize }
+    if s.hasSuffix("px"), let d = Double(s.dropLast(2)) { return CGFloat(d) }
+    if let d = Double(s) { return CGFloat(d) }
+    return 0
+}
+
 /// ViewModifier-style height frame that skips when the value resolves to 0
 /// (meaning "auto" or unparseable). This prevents blocks with `height: "auto"`
 /// from collapsing to zero.
@@ -7682,8 +7696,18 @@ struct BottomSheetView: View {
 extension View {
     /// A sheet's own background stays the system's unless the call asks for a solid one.
     @ViewBuilder func specSheetGround(solid: Bool) -> some View {
-        if solid { presentationBackground(specThemeColor("surface", Color(.systemBackground))) } else { self }
+        if solid { presentationBackground(specThemeColor("surface", specSheetSystemGround)) } else { self }
     }
+}
+
+/// UIKit's systemBackground. This line sits outside the UIKit-only block, and
+/// the fn-parity harness compiles this file for macOS, which has no such color.
+private var specSheetSystemGround: Color {
+    #if canImport(UIKit)
+    Color(.systemBackground)
+    #else
+    Color(.windowBackgroundColor)
+    #endif
 }
 
 /// A vertical scroll pane as tall as its content, never taller than its cap

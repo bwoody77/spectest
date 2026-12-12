@@ -62,6 +62,7 @@ struct DataGridDemoView: View {
             .foregroundStyle(ThemeManager.shared.color("interactive"))
             .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-lg")))
           Text(verbatim: specString("Product Catalog"))
+            .tracking(-0.02 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
             .font(.largeTitle)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
@@ -149,6 +150,7 @@ struct DataGridDemoView: View {
         VStack {
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
             Text(verbatim: specString(vm.selectedName))
+              .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
               .font(.largeTitle)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
@@ -174,6 +176,7 @@ struct DataGridDemoView: View {
               VStack(alignment: .leading) {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                   Text(verbatim: specString("Category"))
+                    .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
@@ -188,6 +191,7 @@ struct DataGridDemoView: View {
               VStack(alignment: .leading) {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                   Text(verbatim: specString("Price"))
+                    .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
@@ -203,6 +207,7 @@ struct DataGridDemoView: View {
               VStack(alignment: .leading) {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                   Text(verbatim: specString("Stock"))
+                    .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
@@ -229,6 +234,7 @@ struct DataGridDemoView: View {
               VStack(alignment: .leading) {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                   Text(verbatim: specString("Rating"))
+                    .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))

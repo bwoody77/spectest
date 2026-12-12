@@ -78,6 +78,7 @@ struct TaskFormView: View {
           .foregroundStyle(ThemeManager.shared.color("interactive"))
           .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-md")))
         Text(verbatim: specString("Create New Task"))
+          .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
           .font(.largeTitle)
           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-primary"))

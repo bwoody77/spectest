@@ -90,6 +90,7 @@ struct SettingsPanelView: View {
           .foregroundStyle(ThemeManager.shared.color("interactive"))
           .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-md")))
         Text(verbatim: specString("Settings"))
+          .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
           .font(.largeTitle)
           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
       }
@@ -124,6 +125,7 @@ struct SettingsPanelView: View {
               .foregroundStyle(ThemeManager.shared.color("interactive"))
               .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-sm")))
             Text(verbatim: specString("Profile"))
+              .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-md-fontSize")))
               .font(.title)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
           }
@@ -185,6 +187,7 @@ struct SettingsPanelView: View {
               .foregroundStyle(ThemeManager.shared.color("interactive"))
               .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-sm")))
             Text(verbatim: specString("Localization"))
+              .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-md-fontSize")))
               .font(.title)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
           }
@@ -300,6 +303,7 @@ struct SettingsPanelView: View {
               .foregroundStyle(ThemeManager.shared.color("interactive"))
               .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-sm")))
             Text(verbatim: specString("Notifications"))
+              .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-md-fontSize")))
               .font(.title)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
           }
@@ -322,6 +326,7 @@ struct SettingsPanelView: View {
               .foregroundStyle(ThemeManager.shared.color("interactive"))
               .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-sm")))
             Text(verbatim: specString("Display"))
+              .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-md-fontSize")))
               .font(.title)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
           }

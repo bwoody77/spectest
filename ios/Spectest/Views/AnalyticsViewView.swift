@@ -52,6 +52,7 @@ struct AnalyticsViewView: View {
           .foregroundStyle(ThemeManager.shared.color("interactive"))
           .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-md")))
         Text(verbatim: specString("Analytics"))
+          .tracking(-0.02 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
           .font(.largeTitle)
           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
       }
@@ -190,12 +191,14 @@ struct AnalyticsViewView: View {
         VStack(alignment: .leading) {
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
             Text(verbatim: specString("Status Breakdown"))
+              .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-md-fontSize")))
               .font(.title)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                   Text(verbatim: specString("Completed"))
+                    .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("success-text"))
@@ -215,6 +218,7 @@ struct AnalyticsViewView: View {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                   Text(verbatim: specString("In Progress"))
+                    .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("warning-text"))
@@ -234,6 +238,7 @@ struct AnalyticsViewView: View {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                   Text(verbatim: specString("Todo"))
+                    .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-strong"))
@@ -259,6 +264,7 @@ struct AnalyticsViewView: View {
         VStack(alignment: .leading) {
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
             Text(verbatim: specString("Priority Breakdown"))
+              .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-md-fontSize")))
               .font(.title)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
@@ -351,6 +357,7 @@ struct AnalyticsViewView: View {
       VStack(alignment: .leading) {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
           Text(verbatim: specString("Workload Distribution"))
+            .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-md-fontSize")))
             .font(.title)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
           LazyVGrid(columns: [GridItem(.adaptive(minimum: 200))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {

@@ -86,6 +86,7 @@ struct SidebarView: View {
             if (specEq(vm.collapsed, false) && !specIsNil(specGet(section, "title"))) {
             VStack(alignment: .leading, spacing: 0) {
               Text(verbatim: specString(specGet(section, "title")))
+                .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-caption-fontSize")))
                 .font(.caption2)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-tertiary"))

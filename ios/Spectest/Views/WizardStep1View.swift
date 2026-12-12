@@ -28,6 +28,7 @@ struct WizardStep1View: View {
     let _ = vm._specTakeDispatch(onDispatch)
     VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
       Text(verbatim: specString("Step 1: Basic Info"))
+        .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-md-fontSize")))
         .font(.title)
         .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
       Text(verbatim: specString("Provide the core details for this task."))

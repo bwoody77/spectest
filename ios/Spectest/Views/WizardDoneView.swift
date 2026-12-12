@@ -22,6 +22,7 @@ struct WizardDoneView: View {
           .foregroundStyle(ThemeManager.shared.color("success"))
           .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-xxl")))
         Text(verbatim: specString("Task Created!"))
+          .tracking(-0.02 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
           .font(.largeTitle)
           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("success-text"))
