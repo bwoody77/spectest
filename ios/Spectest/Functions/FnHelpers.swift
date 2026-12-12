@@ -6040,6 +6040,32 @@ func specSame(_ a: Any?, _ b: Any?) -> Bool {
     return specChangeKey(a) == specChangeKey(b)
 }
 
+/// Call the function a prop or a signal holds (spec#485): `cb(1)` in a
+/// component whose `cb` is a param. The param is `Any?`, which Swift will not
+/// call. An argument the function does not take is dropped and one the caller
+/// left out is null, as in JS. Something that is not a function is JS's
+/// TypeError: logged, and the call answers null.
+@discardableResult
+func specCall(_ f: Any?, _ args: Any?...) -> Any { return specCallWith(f, args.map { $0 ?? (Optional<Any>.none as Any) }) }
+
+/// specCall with its arguments in a list: the payload an event carries.
+@discardableResult
+func specCallWith(_ f: Any?, _ args: [Any]) -> Any {
+    func a(_ i: Int) -> Any { return i < args.count ? args[i] : (Optional<Any>.none as Any) }
+    switch _unwrapOptional(f) {
+    case let g as () -> Any: return g()
+    case let g as (Any) -> Any: return g(a(0))
+    case let g as (Any, Any) -> Any: return g(a(0), a(1))
+    case let g as (Any, Any, Any) -> Any: return g(a(0), a(1), a(2))
+    case let g as (Any, Any, Any, Any) -> Any: return g(a(0), a(1), a(2), a(3))
+    case let g as (Any, Any, Any, Any, Any) -> Any: return g(a(0), a(1), a(2), a(3), a(4))
+    case let g as (Any, Any, Any, Any, Any, Any) -> Any: return g(a(0), a(1), a(2), a(3), a(4), a(5))
+    case let other:
+        NSLog("Spec: %@ is not a function", specJsString(other))
+        return Optional<Any>.none as Any
+    }
+}
+
 /// Cast Any/Any? to [Any], unwrapping nested Optionals first.
 func specArr(_ val: Any?) -> [Any] {
     guard let v = _unwrapOptional(val) else { return [] }
