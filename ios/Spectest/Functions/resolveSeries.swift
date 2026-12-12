@@ -15,5 +15,6 @@ func resolveSeries(_ type: Any = Optional<Any>.none as Any, _ series: Any = Opti
 })(el, Double(i)) }
   }
   var k: Any = specCoalesce(yKey, "y")
-  return ([["key": k, "label": k, "color": specCoalesce(color, _defaultColor(0.0)), "dashed": false as Any] as Any] as [Any])
+  var c: Any = ((!specIsNil(color) && (color != "")) ? (color as Any as Any?) : _defaultColor(0.0))
+  return ([["key": k, "label": k, "color": c, "dashed": false as Any] as Any] as [Any])
 }
