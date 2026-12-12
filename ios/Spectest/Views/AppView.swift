@@ -140,7 +140,7 @@ default: return "Overview"
   func setThemePreset(_ p: Any) {
     if specEq(p, "stranger-things") {
       themeDrawerOpen = false
-      strangerThingsTransition(applyStrangerThemes)
+      strangerThingsTransition({ () -> Any in self.applyStrangerThemes() })
     }
     if specNeq(p, "stranger-things") {
       themePreset = p

@@ -6168,7 +6168,9 @@ func specSame(_ a: Any?, _ b: Any?) -> Bool {
 /// component whose `cb` is a param. The param is `Any?`, which Swift will not
 /// call. An argument the function does not take is dropped and one the caller
 /// left out is null, as in JS. Something that is not a function is JS's
-/// TypeError: logged, and the call answers null.
+/// TypeError: logged, and the call answers null. A function is found by its
+/// exact type: an arrow answers `Any`, a fn passed by name `Any?`, or nothing
+/// when it returns no value (spec#489).
 @discardableResult
 func specCall(_ f: Any?, _ args: Any?...) -> Any { return specCallWith(f, args.map { $0 ?? (Optional<Any>.none as Any) }) }
 
@@ -6184,10 +6186,21 @@ func specCallWith(_ f: Any?, _ args: [Any]) -> Any {
     case let g as (Any, Any, Any, Any) -> Any: return g(a(0), a(1), a(2), a(3))
     case let g as (Any, Any, Any, Any, Any) -> Any: return g(a(0), a(1), a(2), a(3), a(4))
     case let g as (Any, Any, Any, Any, Any, Any) -> Any: return g(a(0), a(1), a(2), a(3), a(4), a(5))
-    case let other:
-        NSLog("Spec: %@ is not a function", specJsString(other))
-        return Optional<Any>.none as Any
+    case let g as () -> Any?: return g() as Any
+    case let g as (Any) -> Any?: return g(a(0)) as Any
+    case let g as (Any, Any) -> Any?: return g(a(0), a(1)) as Any
+    case let g as (Any, Any, Any) -> Any?: return g(a(0), a(1), a(2)) as Any
+    case let g as (Any, Any, Any, Any) -> Any?: return g(a(0), a(1), a(2), a(3)) as Any
+    case let g as (Any, Any, Any, Any, Any) -> Any?: return g(a(0), a(1), a(2), a(3), a(4)) as Any
+    case let g as (Any, Any, Any, Any, Any, Any) -> Any?: return g(a(0), a(1), a(2), a(3), a(4), a(5)) as Any
+    case let g as () -> Void: g()
+    case let g as (Any) -> Void: g(a(0))
+    case let g as (Any, Any) -> Void: g(a(0), a(1))
+    case let g as (Any, Any, Any) -> Void: g(a(0), a(1), a(2))
+    case let g as (Any, Any, Any, Any) -> Void: g(a(0), a(1), a(2), a(3))
+    case let other: NSLog("Spec: %@ is not a function", specJsString(other))
     }
+    return Optional<Any>.none as Any
 }
 
 /// Cast Any/Any? to [Any], unwrapping nested Optionals first.
