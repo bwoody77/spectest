@@ -3776,6 +3776,8 @@ func specTextareaLines(_ rows: Any?) -> ClosedRange<Int> {
 }
 
 /// Maps Lucide icon names (used in Spec) to SF Symbols equivalents.
+/// Its keys are also IOS_MAPPED_ICON_NAMES (ios-icon-names.ts), which the iOS
+/// build's unmapped-name warning reads: add a name to both (I-9530).
 func specIconName(_ lucide: String) -> String {
     let map: [String: String] = [
         // Navigation & Actions
@@ -3942,6 +3944,10 @@ func specIconName(_ lucide: String) -> String {
         // ParFlight's round rows and Play tab (bwoody77/discgolf#18).
         "target": "target",
         "disc-3": "opticaldisc",
+        // ColumnChooser's drag handle and trigger (I-9530): iOS's own reorder
+        // handle, and three columns side by side.
+        "grip-vertical": "line.3.horizontal",
+        "columns-3": "rectangle.split.3x1",
     ]
     // An unmapped name used to be returned verbatim. A lucide name is not an
     // SF Symbol, so Image(systemName:) drew NOTHING — the charter login's icon
