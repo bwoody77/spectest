@@ -2035,15 +2035,6 @@ struct SpecRemoteImage: View {
     }
 }
 
-/// A CSS `aspect-ratio` ("16/9", "1.5", 1) as width over height; nil for none,
-/// `auto` or one that is not positive.
-func specCssRatio(_ v: Any?) -> CGFloat? {
-    let parts = specString(_unwrapOptional(v) ?? "").split(separator: "/", omittingEmptySubsequences: false)
-        .map { Double($0.trimmingCharacters(in: .whitespaces)) }
-    guard (1...2).contains(parts.count), let w = parts[0], let h = parts.count == 2 ? parts[1] : 1 else { return nil }
-    return w > 0 && h > 0 && w.isFinite && h.isFinite ? CGFloat(w / h) : nil
-}
-
 // MARK: - PanZoom (Vector I-5656)
 //
 // The registry's PanZoom (look closely at an image: pinch, drag, double-tap),
@@ -4787,6 +4778,15 @@ extension View {
 // `.aspectRatio(_:contentMode:)` is not that: it fits a box INSIDE the offer,
 // so a bounded parent shrinks the width too. This reads the width the box's
 // own frames came to and answers the height.
+
+/// A CSS `aspect-ratio` ("16/9", "1.5", 1) as width over height; nil for none,
+/// `auto` or one that is not positive.
+func specCssRatio(_ v: Any?) -> CGFloat? {
+    let parts = specString(_unwrapOptional(v) ?? "").split(separator: "/", omittingEmptySubsequences: false)
+        .map { Double($0.trimmingCharacters(in: .whitespaces)) }
+    guard (1...2).contains(parts.count), let w = parts[0], let h = parts.count == 2 ? parts[1] : 1 else { return nil }
+    return w > 0 && h > 0 && w.isFinite && h.isFinite ? CGFloat(w / h) : nil
+}
 
 /// The height of a box `width` wide. `content` is its content's own height,
 /// nil where it may be cut. A width that is not a positive number (a stack's
