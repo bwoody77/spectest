@@ -163,7 +163,7 @@ struct ReactivityPerfView: View {
             .font(.title2)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
-          SpecGrid(columns: Array(repeating: GridItem(.flexible()), count: 5), spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
+          SpecGrid(columns: specGridColumns("1fr 1fr 1fr 1fr 1fr", gap: specPx(ThemeManager.shared.rawToken("spacing-1"))), spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
             Group {
             Text(verbatim: specString(vm.input))
               .font(.footnote)
@@ -392,7 +392,7 @@ struct ReactivityPerfView: View {
             .font(.title2)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
-          SpecGrid(columns: Array(repeating: GridItem(.flexible()), count: 5), spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
+          SpecGrid(columns: specGridColumns("1fr 1fr 1fr 1fr 1fr", gap: specPx(ThemeManager.shared.rawToken("spacing-1"))), spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
             Group {
             Text(verbatim: specString(">\(specString(vm.input))<"))
               .font(.footnote)
@@ -621,7 +621,7 @@ struct ReactivityPerfView: View {
             .font(.title2)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
-          SpecGrid(columns: Array(repeating: GridItem(.flexible()), count: 4), spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
+          SpecGrid(columns: specGridColumns("1fr 1fr 1fr 1fr", gap: specPx(ThemeManager.shared.rawToken("spacing-1"))), spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
             Group {
             VStack(alignment: .leading, spacing: 0) {
               Text(verbatim: specString(vm.input))

@@ -172,7 +172,7 @@ struct DataGridDemoView: View {
             }
 
             }
-            SpecGrid(columns: Array(repeating: GridItem(.flexible()), count: 2), spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
+            SpecGrid(columns: specGridColumns("1fr 1fr", gap: specPx(ThemeManager.shared.rawToken("spacing-3"))), spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
               VStack(alignment: .leading) {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                   Text(verbatim: specString("Category"))

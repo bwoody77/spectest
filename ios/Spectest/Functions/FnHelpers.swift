@@ -4370,18 +4370,21 @@ func specGridTracks(_ rule: String) -> [SpecGridTrack] {
 }
 // END SpecGridTracks
 
-/// A grid's `columns:` rule read at runtime, for a BOUND value (a named
+/// A grid's `columns:` rule read at runtime, static or BOUND (a named
 /// computed), its columns `gap` apart as the web's are: a GridItem with no
-/// spacing is given 8 pt. SwiftUI's columns have no weights, so `2fr 1fr` is
-/// two equal columns, and a `minmax` minimum is what keeps the wider one wide.
-func specGridColumns(_ v: Any?, gap: CGFloat) -> [GridItem] {
+/// spacing is given 8 pt, and a grid with no `gap:` passes 0 (I-9481).
+/// SwiftUI's columns have no weights, so `2fr 1fr` is two equal columns, and a
+/// `minmax` minimum is what keeps the wider one wide. `alignment` is the
+/// grid's `align:` (start → .leading, end → .trailing); nil keeps GridItem's
+/// centre.
+func specGridColumns(_ v: Any?, gap: CGFloat, alignment: Alignment? = nil) -> [GridItem] {
     specGridTracks(specString(v)).map { t in
         switch t {
-        case .fixed(let w): return GridItem(.fixed(CGFloat(w)), spacing: gap)
-        case .adaptive(let min): return GridItem(.adaptive(minimum: CGFloat(min)))
+        case .fixed(let w): return GridItem(.fixed(CGFloat(w)), spacing: gap, alignment: alignment)
+        case .adaptive(let min): return GridItem(.adaptive(minimum: CGFloat(min)), spacing: gap, alignment: alignment)
         case .flexible(let lo, let hi):
             let min = CGFloat(lo ?? 10)
-            return GridItem(.flexible(minimum: min, maximum: hi.map { max(min, CGFloat($0)) } ?? .infinity), spacing: gap)
+            return GridItem(.flexible(minimum: min, maximum: hi.map { max(min, CGFloat($0)) } ?? .infinity), spacing: gap, alignment: alignment)
         }
     }
 }
