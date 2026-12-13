@@ -112,11 +112,7 @@ struct TaskDetailView: View {
           .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
           .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
           .specBorderSides(nil, top: nil, right: nil, bottom: nil, left: ThemeManager.shared.rawToken("borders-accent-interactive-strong"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
-          AsyncImage(url: URL(string: specString("https://via.placeholder.com/64"))) { image in
-            image.resizable().aspectRatio(contentMode: .fit)
-          } placeholder: {
-            ProgressView()
-          }
+          SpecRemoteImage(url: "https://via.placeholder.com/64", fill: false, spinner: true)
           .accessibilityLabel(specString("Task thumbnail"))
           LazyVGrid(columns: [GridItem(.adaptive(minimum: 300))], spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
             VStack(alignment: .leading) {

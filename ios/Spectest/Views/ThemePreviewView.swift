@@ -1248,11 +1248,7 @@ struct ThemePreviewView: View {
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
-                  AsyncImage(url: URL(string: specString("https://picsum.photos/300/200"))) { image in
-                    image.resizable().aspectRatio(contentMode: .fit)
-                  } placeholder: {
-                    ProgressView()
-                  }
+                  SpecRemoteImage(url: "https://picsum.photos/300/200", fill: false, ratio: "3/2", spinner: true)
                   .accessibilityLabel(specString("Photo"))
                 }
 
@@ -1261,11 +1257,7 @@ struct ThemePreviewView: View {
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
-                  AsyncImage(url: URL(string: specString("https://invalid.example.com/x.jpg"))) { image in
-                    image.resizable().aspectRatio(contentMode: .fit)
-                  } placeholder: {
-                    ProgressView()
-                  }
+                  SpecRemoteImage(url: "https://invalid.example.com/x.jpg", fill: false, ratio: "3/2", fallback: "https://picsum.photos/300/200?r=2", spinner: true)
                   .accessibilityLabel(specString("Fallback"))
                 }
 
@@ -1274,11 +1266,7 @@ struct ThemePreviewView: View {
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
-                  AsyncImage(url: URL(string: specString("https://picsum.photos/300/200?r=3"))) { image in
-                    image.resizable().aspectRatio(contentMode: .fit)
-                  } placeholder: {
-                    ProgressView()
-                  }
+                  SpecRemoteImage(url: "https://picsum.photos/300/200?r=3", fill: false, ratio: "3/2", spinner: true)
                   .accessibilityLabel(specString("Lazy"))
                 }
 

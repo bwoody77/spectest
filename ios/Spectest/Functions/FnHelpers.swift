@@ -1966,32 +1966,47 @@ func specNaturalSize(_ ui: UIImage) -> CGSize {
 /// the bitmap's natural width and height, after it is decoded. Until then an
 /// image fired none, so PanZoom never learned its image's size and drew it
 /// at 0 x 0. `onError`: the source could not be read.
+///
+/// The last three are the registry Image's (spec#481): `ratio`, a CSS aspect
+/// ratio (specCssRatio) that makes a box of that shape the picture fills;
+/// `fallback`, read when `url` cannot be; `spinner`, a ProgressView while it
+/// loads, and no room taken once nothing could be read.
 struct SpecRemoteImage: View {
     let url: Any?
     let fill: Bool
     var onLoad: ((Double, Double) -> Void)? = nil
     var onError: (() -> Void)? = nil
+    var ratio: Any? = nil
+    var fallback: Any? = nil
+    var spinner: Bool = false
     @State private var loaded: UIImage? = nil
     @State private var loadedFor: String = ""
+    @State private var failedFor: String? = nil
 
     private var urlString: String { specString(_unwrapOptional(url) ?? "") }
+    private var fallbackString: String { specString(_unwrapOptional(fallback) ?? "") }
 
     var body: some View {
         let s = urlString
         Group {
-            if let ui = loaded, loadedFor == s {
-                Image(uiImage: ui).resizable().aspectRatio(contentMode: fill ? .fill : .fit)
-            } else if s.hasPrefix("file://"), let u = URL(string: s), let ui = specDrawableImage(UIImage(contentsOfFile: u.path)) {
-                // Drawn at once, before the task below has decoded it.
-                Image(uiImage: ui).resizable().aspectRatio(contentMode: fill ? .fill : .fit)
-            } else {
+            if let shape = specCssRatio(ratio) {
                 Color.clear
+                    .aspectRatio(shape, contentMode: .fit)
+                    .overlay { picture(s, fill: true) }
+                    .clipped()
+            } else {
+                picture(s, fill: fill)
             }
         }
         .task(id: s) {
             guard !s.isEmpty else { return }
-            guard let ui = await specLoadUIImage(s) else {
-                if !Task.isCancelled { onError?() }
+            var read = await specLoadUIImage(s)
+            if read == nil, !Task.isCancelled { read = await specLoadUIImage(fallbackString) }
+            guard let ui = read else {
+                if !Task.isCancelled {
+                    failedFor = s
+                    onError?()
+                }
                 return
             }
             if Task.isCancelled { return }
@@ -2001,6 +2016,32 @@ struct SpecRemoteImage: View {
             onLoad?(Double(n.width), Double(n.height))
         }
     }
+
+    @ViewBuilder private func picture(_ s: String, fill: Bool) -> some View {
+        if let ui = loaded, loadedFor == s {
+            Image(uiImage: ui).resizable().aspectRatio(contentMode: fill ? .fill : .fit)
+        } else if s.hasPrefix("file://"), let u = URL(string: s), let ui = specDrawableImage(UIImage(contentsOfFile: u.path)) {
+            // Drawn at once, before the task above has decoded it.
+            Image(uiImage: ui).resizable().aspectRatio(contentMode: fill ? .fill : .fit)
+        } else if spinner {
+            if s.isEmpty || failedFor == s {
+                Color.clear.frame(width: 0, height: 0)
+            } else {
+                ProgressView()
+            }
+        } else {
+            Color.clear
+        }
+    }
+}
+
+/// A CSS `aspect-ratio` ("16/9", "1.5", 1) as width over height; nil for none,
+/// `auto` or one that is not positive.
+func specCssRatio(_ v: Any?) -> CGFloat? {
+    let parts = specString(_unwrapOptional(v) ?? "").split(separator: "/", omittingEmptySubsequences: false)
+        .map { Double($0.trimmingCharacters(in: .whitespaces)) }
+    guard (1...2).contains(parts.count), let w = parts[0], let h = parts.count == 2 ? parts[1] : 1 else { return nil }
+    return w > 0 && h > 0 && w.isFinite && h.isFinite ? CGFloat(w / h) : nil
 }
 
 // MARK: - PanZoom (Vector I-5656)
