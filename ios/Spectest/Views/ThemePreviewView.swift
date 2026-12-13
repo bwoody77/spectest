@@ -1436,13 +1436,13 @@ struct ThemePreviewView: View {
                 }
               }
 
-              EmptyView().confirmationDialog(specString("Save Changes?"), isPresented: Binding(get: { vm.confirmOpen as? Bool ?? false }, set: { vm.confirmOpen = $0 }), titleVisibility: .visible) {
+              Color.clear.frame(width: 0, height: 0).confirmationDialog(specString("Save Changes?"), isPresented: Binding(get: { vm.confirmOpen as? Bool ?? false }, set: { vm.confirmOpen = $0 }), titleVisibility: .visible) {
                 Button(specString("Save"), role: nil) { vm.closeConfirm() }
                 Button(specString("Discard"), role: .cancel) { vm.closeConfirm() }
               } message: {
                 Text(specString("Would you like to save your changes before leaving?"))
               }
-              EmptyView().confirmationDialog(specString("Delete Item"), isPresented: Binding(get: { vm.confirmDestructiveOpen as? Bool ?? false }, set: { vm.confirmDestructiveOpen = $0 }), titleVisibility: .visible) {
+              Color.clear.frame(width: 0, height: 0).confirmationDialog(specString("Delete Item"), isPresented: Binding(get: { vm.confirmDestructiveOpen as? Bool ?? false }, set: { vm.confirmDestructiveOpen = $0 }), titleVisibility: .visible) {
                 Button(specString("Delete"), role: .destructive) { vm.closeConfirmDestructive() }
                 Button(specString("Keep"), role: .cancel) { vm.closeConfirmDestructive() }
               } message: {

@@ -204,7 +204,7 @@ struct TaskDetailView: View {
             }
           }
 
-          EmptyView().confirmationDialog(specString("Delete Task"), isPresented: Binding(get: { vm.confirmingDelete as? Bool ?? false }, set: { vm.confirmingDelete = $0 }), titleVisibility: .visible) {
+          Color.clear.frame(width: 0, height: 0).confirmationDialog(specString("Delete Task"), isPresented: Binding(get: { vm.confirmingDelete as? Bool ?? false }, set: { vm.confirmingDelete = $0 }), titleVisibility: .visible) {
             Button(specString("Delete"), role: .destructive) { Task { @MainActor in await vm.confirmDelete() } }
             Button(specString("Cancel"), role: .cancel) { vm.cancelDelete() }
           } message: {
