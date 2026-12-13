@@ -568,6 +568,7 @@ struct AppView: View {
       .environment(\.colorScheme, (specString(vm.appColorScheme) == "dark") ? .dark : .light)
     }
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
+    .accessibilityElement(children: .contain)
     .accessibilityLabel(specString("Main content"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
