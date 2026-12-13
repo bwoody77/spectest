@@ -1712,32 +1712,106 @@ struct SpecTextField: View {
     }
 }
 
-/// The registry TextInput's `prefix:` (spec#499): the text before the field,
-/// inside the box the two share. The system's rounded style boxes the field
-/// alone, so the box is drawn here to the same measure: a hairline of the label
-/// color at a fifth, 34 high, a faint gray when disabled. An empty prefix (a
-/// bound one with nothing to say) is the plain system field. A tap anywhere in
-/// the box starts the edit, as the web's <label> around its input does.
-private struct SpecFieldPrefix: ViewModifier {
+/// The registry TextInput's adornments (spec#499, spec#500): the leading
+/// `icon` and the `prefix` before the field, the `suffix`, the `trailingIcon`
+/// and the `unit` segment after it, all inside the box they share, in the
+/// web's order. The system's rounded style boxes the field alone, so the box
+/// is drawn here to the same measure: a hairline of the label color at a
+/// fifth, 34 high, a faint gray when disabled. A blank icon name or an empty
+/// text draws nothing, as on the web. A tap anywhere in the box starts the
+/// edit, as the web's <label> around its input does.
+///
+/// The field keeps ONE place in the view tree whatever the adornments hold: a
+/// bound suffix that appears as the user types must not swap the field for a
+/// new one, which would drop the focus and the keyboard. So a bound adornment
+/// with nothing to say still draws this box (to the system field's measure);
+/// the compiler leaves the modifier off when every adornment is a blank literal.
+///
+/// `editor` is the textarea (SpecTextEditor), fixed per call site: its call
+/// site draws the box, so this only sets the adornments beside the editor, at
+/// its first line.
+private struct SpecFieldAdornments: ViewModifier {
+    let icon: String
     let prefix: String
+    let suffix: String
+    let trailingIcon: String
+    let unit: String
+    let editor: Bool
     @FocusState private var focused: Bool
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.displayScale) private var displayScale
 
+    private static func blank(_ name: String) -> Bool { name.trimmingCharacters(in: .whitespaces).isEmpty }
+    private var hairline: CGFloat { 1 / max(displayScale, 1) }
+
+    /// An icon at the web's 16 and tertiary gray; decorative, as the web's
+    /// unlabelled svg is (aria-hidden).
+    @ViewBuilder private func glyph(_ name: String) -> some View {
+        if !Self.blank(name) {
+            Image(systemName: specIconName(name))
+                .font(.system(size: 16))
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+        }
+    }
+
+    @ViewBuilder private func words(_ s: String) -> some View {
+        if !s.isEmpty {
+            Text(s).foregroundStyle(.secondary).lineLimit(1).fixedSize(horizontal: true, vertical: false)
+        }
+    }
+
+    /// The unit: its own segment at the right edge, behind a full-height
+    /// divider, in the web's body-sm-strong. It shows whatever the field holds.
+    @ViewBuilder private var unitSegment: some View {
+        if !unit.isEmpty {
+            Rectangle().fill(Color.primary.opacity(0.2)).frame(width: hairline)
+            Text(unit)
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+                .padding(.horizontal, 8)
+        }
+    }
+
     func body(content: Content) -> some View {
-        if prefix.isEmpty {
-            content.textFieldStyle(.roundedBorder)
-        } else {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(prefix).foregroundStyle(.secondary).lineLimit(1)
-                content.textFieldStyle(.plain).focused($focused)
+        if editor {
+            HStack(alignment: .top, spacing: 0) {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    glyph(icon)
+                    words(prefix)
+                }
+                .padding(.leading, Self.blank(icon) && prefix.isEmpty ? 0 : 8)
+                .padding(.top, 8)
+                content
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    words(suffix)
+                    glyph(trailingIcon)
+                }
+                .padding(.trailing, suffix.isEmpty && Self.blank(trailingIcon) ? 0 : 8)
+                .padding(.top, 8)
+                unitSegment
             }
-            .frame(minHeight: 22)
-            .padding(.horizontal, 7)
-            .padding(.vertical, 6)
+            .fixedSize(horizontal: false, vertical: true)
+        } else {
+            HStack(spacing: 0) {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    glyph(icon)
+                    words(prefix)
+                    content.textFieldStyle(.plain).focused($focused)
+                    words(suffix)
+                    glyph(trailingIcon)
+                }
+                .frame(minHeight: 22)
+                .padding(.horizontal, 7)
+                .padding(.vertical, 6)
+                unitSegment
+            }
+            .fixedSize(horizontal: false, vertical: true)
             .background(Color.primary.opacity(isEnabled ? 0 : 0.02), in: RoundedRectangle(cornerRadius: 6))
             .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 6))
-            .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Color.primary.opacity(0.2), lineWidth: 1 / max(displayScale, 1)))
+            .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Color.primary.opacity(0.2), lineWidth: hairline))
             .contentShape(Rectangle())
             .onTapGesture { focused = true }
         }
@@ -1745,8 +1819,11 @@ private struct SpecFieldPrefix: ViewModifier {
 }
 
 extension View {
-    func specFieldPrefix(_ prefix: Any?) -> some View {
-        modifier(SpecFieldPrefix(prefix: specString(_unwrapOptional(prefix) ?? "")))
+    /// Each argument a String or a bound value; nil (the call site passed
+    /// nothing) and "" both draw nothing.
+    func specFieldAdornments(icon: Any? = nil, prefix: Any? = nil, suffix: Any? = nil, trailingIcon: Any? = nil, unit: Any? = nil, editor: Bool = false) -> some View {
+        let s = { (v: Any?) in specString(_unwrapOptional(v) ?? "") }
+        return modifier(SpecFieldAdornments(icon: s(icon), prefix: s(prefix), suffix: s(suffix), trailingIcon: s(trailingIcon), unit: s(unit), editor: editor))
     }
 }
 

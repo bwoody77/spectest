@@ -949,7 +949,7 @@ struct ThemePreviewView: View {
                   Text(specString("Amount")).font(.subheadline).foregroundStyle(.secondary).accessibilityHidden(true)
                   SpecTextField(specString("Amount"), text: Binding(get: { vm.prefixValue as? String ?? "" }, set: { newValue in vm.prefixValue = newValue; let v: Any = newValue; vm.setPrefix(v) }))
                   .specAccessibilityLabel(specFieldName("", "Amount"))
-                  .specFieldPrefix("$")
+                  .specFieldAdornments(prefix: "$", suffix: "USD")
                 }
                 VStack(alignment: .leading, spacing: 4) {
                   Text(specString("Username")).font(.subheadline).foregroundStyle(.secondary).accessibilityHidden(true)
