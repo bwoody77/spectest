@@ -83,7 +83,7 @@ struct ListView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background { Color.clear.specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0)) }
         }
-        ScrollView(.vertical, showsIndicators: true) {
+        SpecHugScroll {
         VStack(alignment: .leading, spacing: 0) {
           ForEach(Array(specArr(vm.filteredItems).enumerated()), id: \.offset) { _idx, item in
             Button(action: { specClick { vm.handleSelect(specGet(item, "id")) } }) {

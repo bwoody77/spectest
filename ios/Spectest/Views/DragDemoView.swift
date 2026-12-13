@@ -188,7 +188,7 @@ struct DragDemoView: View {
         }
         .frame(maxWidth: .infinity)
 
-        ScrollView(.vertical, showsIndicators: true) {
+        SpecHugScroll {
         VStack(alignment: .leading, spacing: 0) {
           KanbanBoardView(columns: vm.kanbanColumns, columnWidth: "220px", showCount: true)
         }

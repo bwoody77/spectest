@@ -7856,14 +7856,18 @@ private var specSheetSystemGround: Color {
 
 /// A vertical scroll pane as tall as its content, never taller than its cap
 /// or than it is offered (Vector #1347). The emitter writes it in place of
-/// `ScrollView` for a column with `overflow: auto` and a `max-height`, and
-/// hands it the cap. The web box is as tall as its rows until the cap and
+/// `ScrollView` for a column with `overflow: auto` and no height of its own,
+/// and hands it the `max-height` cap when there is one. The web box is as tall as its rows until the cap and
 /// only then scrolls. SwiftUI's `.frame(maxHeight: cap)` is not that: a
 /// flexible frame with no minimum is min(offered, cap) tall WHATEVER its child
 /// measures, so the fs Book board's setup sheet (`max-height: 45%`) stood
 /// 447 pt over 267 pt of rows. This one measures its content and frames
 /// itself to min(content, cap), with a zero minimum so a parent offering less
 /// still gets less; past the cap it scrolls, and it bounces only then.
+///
+/// With no cap (`overflow: auto` alone, spec#493) the offer is the only limit:
+/// the pane is min(offered, content) tall, where a bare ScrollView takes the
+/// whole offer, so a one-row Table's bordered box ran to half the screen.
 struct SpecHugScroll<Content: View>: View {
     let capPoints: CGFloat?
     /// A `max-height: 45%` cap: a fraction of the parent's base (Vector #5482).
@@ -7881,9 +7885,15 @@ struct SpecHugScroll<Content: View>: View {
         self.capFraction = maxFraction
         self.content = content()
     }
-    private var maxHeight: CGFloat {
+    init(@ViewBuilder content: () -> Content) {
+        self.capPoints = nil
+        self.capFraction = nil
+        self.content = content()
+    }
+    /// nil for a pane with no cap.
+    private var maxHeight: CGFloat? {
         if let capPoints { return capPoints }
-        return max((base.height ?? specScreenHeight()) * (capFraction ?? 1), 0)
+        return capFraction.map { max((base.height ?? specScreenHeight()) * $0, 0) }
     }
     var body: some View {
         ScrollView(.vertical, showsIndicators: true) {
@@ -7892,11 +7902,15 @@ struct SpecHugScroll<Content: View>: View {
             }
         }
         .scrollBounceBehavior(.basedOnSize)
-        .frame(minHeight: 0, idealHeight: hug, maxHeight: hug)
+        .frame(minHeight: 0, idealHeight: hug, maxHeight: hug ?? .infinity)
     }
     /// The ideal height too: a parent that asks for one (a fitContent
     /// BottomSheet's ScrollView) would otherwise get the ScrollView's own.
-    private var hug: CGFloat { min(contentHeight ?? maxHeight, maxHeight) }
+    /// nil only for an uncapped pane not measured yet.
+    private var hug: CGFloat? {
+        guard let cap = maxHeight else { return contentHeight }
+        return min(contentHeight ?? cap, cap)
+    }
 }
 
 // MARK: - Vector drawing (Canvas)

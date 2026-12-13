@@ -39,7 +39,7 @@ struct TableView: View {
     let _ = vm._specTakeDispatch(onDispatch)
     let _ = vm._specTakeProps(_specParamKey) { vm.columns = columns; vm.emphasisKey = emphasisKey; vm.header = header; vm.rows = rows; vm.striped = striped }
     VStack(alignment: .leading, spacing: 0) {
-      ScrollView(.vertical, showsIndicators: true) {
+      SpecHugScroll {
       VStack(alignment: .leading, spacing: 0) {
         HStack(alignment: .center, spacing: 0) {
           ForEach(Array(specArr(vm.columns).enumerated()), id: \.offset) { _idx, col in
