@@ -7675,6 +7675,12 @@ private struct SpecEditableGridCell: View {
 @MainActor func specFocusFormField(_ name: Any?) { SpecFormFields.shared.focus(specString(name)) }
 @MainActor func specPulseFormField(_ name: Any?) { SpecFormFields.shared.pulse(specString(name)) }
 
+/// HtmlFrame's `@extern { canFrameHtml, wireHtmlFrame }` from
+/// "@spec/components/html-frame.js" on iOS: there is no sandboxed HTML frame, so
+/// a screen that asks shows its plain-text version (SendEmailDialog's preview).
+func specCanFrameHtml(_ unused: Any? = nil) -> Bool { false }
+func specWireHtmlFrame(_ id: Any?) -> Bool { false }
+
 struct FormErrorSummaryView: View {
     var firstField: Any? = nil
     var items: Any? = nil
