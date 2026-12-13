@@ -48,6 +48,7 @@ struct BottomTabBarView: View {
             VStack(alignment: .center, spacing: CGFloat(2)) {
               if (specNeq(vm.raisedTabId, "") && specEq(vm.raisedTabId, specGet(tab, "id"))) {
               HStack(alignment: .center, spacing: 0) {
+                Spacer(minLength: 0)
                 if (specNeq(vm.raisedTabId, "") && specEq(vm.raisedTabId, specGet(tab, "id"))) {
                   Group {
                     if !specString(specGet(tab, "icon")).trimmingCharacters(in: .whitespaces).isEmpty {
@@ -58,7 +59,9 @@ struct BottomTabBarView: View {
                     }
                   }
                 }
+                Spacer(minLength: 0)
               }
+              .frame(maxWidth: .infinity)
               .padding(specBorderWidth(specAdd("3px solid ", ThemeManager.shared.rawToken("surface"))))
               .frame(width: CGFloat(56), alignment: .center)
               .specFrameHeight(CGFloat(56), alignment: .center)

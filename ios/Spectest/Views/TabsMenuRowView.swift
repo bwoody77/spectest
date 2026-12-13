@@ -61,6 +61,7 @@ struct TabsMenuRowView: View {
             .lineLimit(1)
             .fixedSize(horizontal: true, vertical: false)
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
+            .frame(maxWidth: .infinity, alignment: .leading)
           .specFlexGrow(1)
           if !specIsNil(specGet(vm.tab, "count")) {
           HStack(alignment: .center, spacing: 0) {
