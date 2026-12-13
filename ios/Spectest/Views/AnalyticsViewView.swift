@@ -58,7 +58,7 @@ struct AnalyticsViewView: View {
       }
 
       if (vm.statsLoading) as? Bool ?? false {
-      LazyVGrid(columns: [GridItem(.adaptive(minimum: 300))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
+      SpecGrid(columns: [GridItem(.adaptive(minimum: 300))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
         if (vm.statsLoading) as? Bool ?? false {
           RoundedRectangle(cornerRadius: 8)
             .fill(Color(.tertiarySystemGroupedBackground))
@@ -80,7 +80,7 @@ struct AnalyticsViewView: View {
       }
 
       }
-      LazyVGrid(columns: [GridItem(.adaptive(minimum: 300))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
+      SpecGrid(columns: [GridItem(.adaptive(minimum: 300))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
         VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
           Image(systemName: specIconName(specString("list")))
             .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-xl"))))
@@ -187,7 +187,7 @@ struct AnalyticsViewView: View {
         .hoverEffect(.highlight)
       }
 
-      LazyVGrid(columns: [GridItem(.flexible())], spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
+      SpecGrid(columns: [GridItem(.flexible())], spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
         VStack(alignment: .leading) {
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
             Text(verbatim: specString("Status Breakdown"))
@@ -360,7 +360,7 @@ struct AnalyticsViewView: View {
             .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-md-fontSize")))
             .font(.title)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
-          LazyVGrid(columns: [GridItem(.adaptive(minimum: 200))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
+          SpecGrid(columns: [GridItem(.adaptive(minimum: 200))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
             VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Image(systemName: specIconName(specString("user")))
                 .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-lg"))))

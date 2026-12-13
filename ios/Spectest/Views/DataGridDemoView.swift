@@ -172,7 +172,7 @@ struct DataGridDemoView: View {
             }
 
             }
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 2), spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
+            SpecGrid(columns: Array(repeating: GridItem(.flexible()), count: 2), spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
               VStack(alignment: .leading) {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                   Text(verbatim: specString("Category"))

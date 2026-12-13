@@ -36,7 +36,7 @@ struct StatsBarView: View {
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
     let _ = vm._specTakeProps(_specParamKey) { vm.done = done; vm.inProgress = inProgress; vm.todo = todo; vm.total = total }
-    LazyVGrid(columns: [GridItem(.adaptive(minimum: 300))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
+    SpecGrid(columns: [GridItem(.adaptive(minimum: 300))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
       VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
         HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
           Image(systemName: specIconName(specString("list")))

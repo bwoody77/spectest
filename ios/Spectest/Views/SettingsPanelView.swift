@@ -130,7 +130,7 @@ struct SettingsPanelView: View {
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
           }
 
-          LazyVGrid(columns: [GridItem(.adaptive(minimum: 300))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
+          SpecGrid(columns: [GridItem(.adaptive(minimum: 300))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
               VStack(alignment: .leading, spacing: 4) {
                 Text(specString("Display Name")).font(.subheadline).foregroundStyle(.secondary).accessibilityHidden(true)
@@ -192,7 +192,7 @@ struct SettingsPanelView: View {
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
           }
 
-          LazyVGrid(columns: [GridItem(.adaptive(minimum: 200))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
+          SpecGrid(columns: [GridItem(.adaptive(minimum: 200))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
             VStack(alignment: .leading, spacing: 4) {
               Text(specString("Language")).font(.subheadline).foregroundStyle(.secondary)
               Menu {
