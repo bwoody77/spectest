@@ -4778,6 +4778,109 @@ extension View {
 }
 // END specWidthBounds
 
+// MARK: - `aspect-ratio:` on a box (spec#497)
+//
+// CSS gives a box with a ratio and no height of its own the height its width
+// asks for, never less than its content unless it hides or scrolls what
+// overflows or has a min-height, then held to max-height and last to
+// min-height. SwiftUI's
+// `.aspectRatio(_:contentMode:)` is not that: it fits a box INSIDE the offer,
+// so a bounded parent shrinks the width too. This reads the width the box's
+// own frames came to and answers the height.
+
+/// The height of a box `width` wide. `content` is its content's own height,
+/// nil where it may be cut. A width that is not a positive number (a stack's
+/// zero and infinite probes) has no ratio to take, so the result stays finite.
+func specRatioHeight(width: CGFloat, ratio: CGFloat, content: CGFloat?, minH: CGFloat?, maxH: CGFloat?) -> CGFloat {
+    var h = width.isFinite && width > 0 && ratio > 0 ? width / ratio : 0
+    if let c = content, c.isFinite { h = max(h, c) }
+    if let m = maxH { h = min(h, m) }
+    if let m = minH { h = max(h, m) }
+    return h.isFinite ? h : 0
+}
+
+/// Sizes its one subview by `ratio` (nil: exactly as it would be without).
+/// `filled`: the parent sets the height (a grown child of a column, a child a
+/// fixed-height row stretches), so an offered height wins over the ratio. With
+/// `widthFollows` the box has no width of its own there and takes the ratio's.
+struct SpecAspectRatioLayout: Layout {
+    let ratio: CGFloat?
+    let minH: CGFloat?
+    let maxH: CGFloat?
+    let cutsContent: Bool
+    let filled: Bool
+    let widthFollows: Bool
+    let alignment: Alignment
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let sv = subviews.first else { return .zero }
+        guard let r = ratio else { return sv.sizeThatFits(proposal) }
+        if filled, let h = proposal.height {
+            if !widthFollows { return sv.sizeThatFits(proposal) }
+            if h.isFinite, h > 0 {
+                let held = specRatioHeight(width: h, ratio: 1, content: nil, minH: minH, maxH: maxH)
+                return CGSize(width: held * r, height: held)
+            }
+        }
+        let s = sv.sizeThatFits(ProposedViewSize(width: proposal.width, height: nil))
+        return CGSize(width: s.width, height: specRatioHeight(
+            width: s.width, ratio: r, content: cutsContent ? nil : s.height, minH: minH, maxH: maxH))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard let sv = subviews.first else { return }
+        guard ratio != nil else {
+            sv.place(at: bounds.origin, anchor: .topLeading, proposal: proposal)
+            return
+        }
+        let p = ProposedViewSize(width: bounds.width, height: bounds.height)
+        let s = sv.sizeThatFits(p)
+        let x: CGFloat = alignment.horizontal == .center ? bounds.midX - s.width / 2
+            : alignment.horizontal == .trailing ? bounds.maxX - s.width : bounds.minX
+        let y: CGFloat = alignment.vertical == .center ? bounds.midY - s.height / 2
+            : alignment.vertical == .bottom ? bounds.maxY - s.height : bounds.minY
+        sv.place(at: CGPoint(x: x, y: y), anchor: .topLeading, proposal: p)
+    }
+}
+
+struct SpecAspectRatioModifier: ViewModifier {
+    let ratio: Any?
+    let heightV: Any?
+    let minV: Any?
+    let maxV: Any?
+    let cutsContent: Bool
+    let filled: Bool
+    let widthFollows: Bool
+    let alignment: Alignment
+    @Environment(\.specPercentBase) private var base
+
+    /// A height, as specWidthBound reads a width: nil for "auto", "none" and 0.
+    private func length(_ v: Any?, isMax: Bool = false) -> CGFloat? {
+        specWidthBound(v, base: base.height ?? specScreenHeight(), isMax: isMax)
+    }
+
+    func body(content: Content) -> some View {
+        SpecAspectRatioLayout(
+            // A height of its own wins over the ratio, as in CSS.
+            ratio: length(heightV) == nil ? specCssRatio(ratio) : nil,
+            minH: length(minV), maxH: length(maxV, isMax: true),
+            cutsContent: cutsContent, filled: filled, widthFollows: widthFollows, alignment: alignment
+        ) { content }
+    }
+}
+
+extension View {
+    /// `aspect-ratio:` on a box, after its size frames and before its paint.
+    /// `height` is passed only when it is bound (it may be "auto" at runtime).
+    func specAspectRatio(_ ratio: Any?, height: Any? = nil, minHeight: Any? = nil, maxHeight: Any? = nil,
+                         cutsContent: Bool = false, filled: Bool = false, widthFollows: Bool = false,
+                         alignment: Alignment = .topLeading) -> some View {
+        modifier(SpecAspectRatioModifier(ratio: ratio, heightV: height, minV: minHeight, maxV: maxHeight,
+            cutsContent: cutsContent, filled: filled, widthFollows: widthFollows, alignment: alignment))
+    }
+}
+// END specAspectRatio
+
 /// A component's `ariaLabel:` on its native control. Empty keeps the
 /// control's own name (a field's placeholder) rather than blanking it.
 extension View {
