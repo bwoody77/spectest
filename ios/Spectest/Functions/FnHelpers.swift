@@ -1712,6 +1712,44 @@ struct SpecTextField: View {
     }
 }
 
+/// The registry TextInput's `prefix:` (spec#499): the text before the field,
+/// inside the box the two share. The system's rounded style boxes the field
+/// alone, so the box is drawn here to the same measure: a hairline of the label
+/// color at a fifth, 34 high, a faint gray when disabled. An empty prefix (a
+/// bound one with nothing to say) is the plain system field. A tap anywhere in
+/// the box starts the edit, as the web's <label> around its input does.
+private struct SpecFieldPrefix: ViewModifier {
+    let prefix: String
+    @FocusState private var focused: Bool
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.displayScale) private var displayScale
+
+    func body(content: Content) -> some View {
+        if prefix.isEmpty {
+            content.textFieldStyle(.roundedBorder)
+        } else {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(prefix).foregroundStyle(.secondary).lineLimit(1)
+                content.textFieldStyle(.plain).focused($focused)
+            }
+            .frame(minHeight: 22)
+            .padding(.horizontal, 7)
+            .padding(.vertical, 6)
+            .background(Color.primary.opacity(isEnabled ? 0 : 0.02), in: RoundedRectangle(cornerRadius: 6))
+            .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 6))
+            .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Color.primary.opacity(0.2), lineWidth: 1 / max(displayScale, 1)))
+            .contentShape(Rectangle())
+            .onTapGesture { focused = true }
+        }
+    }
+}
+
+extension View {
+    func specFieldPrefix(_ prefix: Any?) -> some View {
+        modifier(SpecFieldPrefix(prefix: specString(_unwrapOptional(prefix) ?? "")))
+    }
+}
+
 /// The editable tail of a reading: the ones digit, the point and every
 /// decimal ("3225.4" → the "5.4"). The web's computeTailRange, in UTF-16
 /// offsets (what UITextInput counts).
