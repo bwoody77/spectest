@@ -94,6 +94,7 @@ struct TaskDetailView: View {
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
+    .specAnchoredPanelHost()
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.task, task) { vm.task = task }; if !specSame(vm.view, view) { vm.view = view } }
   }

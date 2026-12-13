@@ -202,6 +202,7 @@ struct FormDemoView: View {
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
+    .specAnchoredPanelHost()
     .onAppear { vm.onDispatch = onDispatch }
   }
 
@@ -308,7 +309,7 @@ struct FormDemoView: View {
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 SpecTextEditor(text: Binding(get: { vm.message as? String ?? "" }, set: { newValue in vm.message = newValue; let v: Any = newValue; vm.setMessage(v) }), placeholder: specString("Tell us how we can help..."), lines: specTextareaLines(4), onBlur: { vm._touchField("message") })
-                  .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(.separator)))
+                  .overlay(RoundedRectangle(cornerRadius: 8).stroke(specTruthy(((vm._fld_message_touched) as? Bool ?? false && !specIsNil(vm._fld_message_error))) ? ThemeManager.shared.color("destructive") : Color(.separator), lineWidth: specTruthy(((vm._fld_message_touched) as? Bool ?? false && !specIsNil(vm._fld_message_error))) ? 1.5 : 1))
                   .specAccessibilityLabel("Message")
                 if ((vm._fld_message_touched) as? Bool ?? false && !specIsNil(vm._fld_message_error)) {
                 VStack(alignment: .leading, spacing: 0) {

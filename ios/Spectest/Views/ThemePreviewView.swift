@@ -1347,6 +1347,7 @@ struct ThemePreviewView: View {
 
                   .navigationTitle(specString("Example Modal"))
                   .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { vm.modalOpen = false; vm.closeModal() } } }
+                  .specAnchoredPanelHost(root: true)
                 }
                 .accessibilityElement(children: .contain)
                 .specAccessibilityLabel(specSheetName(ariaLabel: nil, title: specString("Example Modal")))
@@ -1400,6 +1401,7 @@ struct ThemePreviewView: View {
                 .accessibilityElement(children: .contain)
                 .specAccessibilityLabel(specSheetName(ariaLabel: nil, title: specString("Navigation")))
                 .presentationDetents([.medium, .large])
+                .specAnchoredPanelHost(root: true)
               }
             }
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
@@ -1856,6 +1858,7 @@ struct ThemePreviewView: View {
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
+    .specAnchoredPanelHost()
     .onAppear { vm.onDispatch = onDispatch }
   }
 

@@ -190,6 +190,7 @@ struct TaskTableView: View {
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
+    .specAnchoredPanelHost()
     .task { await vm.loadSources() }
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.selectedTask, selectedTask) { vm.selectedTask = selectedTask }; if !specSame(vm.view, view) { vm.view = view } }

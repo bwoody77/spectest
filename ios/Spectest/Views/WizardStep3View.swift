@@ -77,6 +77,7 @@ struct WizardStep3View: View {
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
+    .specAnchoredPanelHost()
     .onAppear { vm.onDispatch = onDispatch }
   }
 }

@@ -198,6 +198,7 @@ struct StatsBarView: View {
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
+    .specAnchoredPanelHost()
     .onAppear { vm.onDispatch = onDispatch }
     .onAppear { if !specSame(vm.total, total) { vm.total = total }; if !specSame(vm.done, done) { vm.done = done }; if !specSame(vm.inProgress, inProgress) { vm.inProgress = inProgress }; if !specSame(vm.todo, todo) { vm.todo = todo } }
   }

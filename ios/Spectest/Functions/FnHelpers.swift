@@ -8575,3 +8575,114 @@ final class SpecTapWithinRecognizer: UIGestureRecognizer, UIGestureRecognizerDel
     override func reset() { start = nil }
 }
 #endif
+
+// MARK: - Anchored panels (`anchor:` on a block, I-9457)
+
+/// One `anchor:` panel waiting to be drawn: the bounds of the element before
+/// it (its anchor), where it goes, and the panel itself.
+struct SpecAnchoredPanelItem: Identifiable {
+    let id: UUID
+    let anchor: Anchor<CGRect>
+    let placement: String
+    let matchWidth: Bool
+    let view: AnyView
+}
+
+/// The panels a subtree holds, collected for the host above it.
+struct SpecAnchoredPanelKey: PreferenceKey {
+    static var defaultValue: [SpecAnchoredPanelItem] = []
+    static func reduce(value: inout [SpecAnchoredPanelItem], nextValue: () -> [SpecAnchoredPanelItem]) {
+        value.append(contentsOf: nextValue())
+    }
+}
+
+private struct SpecInAnchorHostKey: EnvironmentKey { static let defaultValue = false }
+extension EnvironmentValues {
+    /// True under a host that draws anchored panels, so one nested in it passes them up.
+    var specInAnchorHost: Bool {
+        get { self[SpecInAnchorHostKey.self] }
+        set { self[SpecInAnchorHostKey.self] = newValue }
+    }
+}
+
+/// The anchor side: hands its panel to the host as a preference keyed to this
+/// view's bounds. The panel is built here, in this body, so what it reads is
+/// tracked here and a change re-sends it. Nothing is added to the flow.
+struct SpecAnchoredPanelModifier<Panel: View>: ViewModifier {
+    let placement: String
+    let matchWidth: Bool
+    @ViewBuilder let panel: () -> Panel
+    @State private var id = UUID()
+
+    func body(content: Content) -> some View {
+        let view = AnyView(panel())
+        content.anchorPreference(key: SpecAnchoredPanelKey.self, value: .bounds) { a in
+            [SpecAnchoredPanelItem(id: id, anchor: a, placement: placement, matchWidth: matchWidth, view: view)]
+        }
+    }
+}
+
+/// The host: draws every panel its subtree holds in an overlay over the
+/// whole subtree, so a panel lies over the rows after its anchor at every
+/// level (not only its own stack) and takes their taps, and a scroll view
+/// between them does not clip it. The outermost host in a presentation draws;
+/// one inside another passes its panels up. A sheet's content is a host of
+/// its own (`root`), since a presentation does not pass preferences out.
+/// Where a panel draws nothing (its `visibility:` false) nothing is there to
+/// take a tap: the overlay's empty space is not hit-tested.
+struct SpecAnchoredPanelHost: ViewModifier {
+    let root: Bool
+    @Environment(\.specInAnchorHost) private var inHost
+
+    func body(content: Content) -> some View {
+        if inHost && !root {
+            content
+        } else {
+            content
+                .environment(\.specInAnchorHost, true)
+                .overlayPreferenceValue(SpecAnchoredPanelKey.self) { items in
+                    GeometryReader { proxy in
+                        ZStack(alignment: .topLeading) {
+                            ForEach(items) { item in Self.place(item, proxy) }
+                        }
+                        .frame(width: proxy.size.width, height: proxy.size.height, alignment: .topLeading)
+                    }
+                }
+                .transformPreference(SpecAnchoredPanelKey.self) { $0 = [] }
+        }
+    }
+
+    /// Under (`bottom`, `bottom-end`) or over (`top`, `top-end`) the anchor,
+    /// 4pt off it as positionDropdown leaves it, its leading edge on the
+    /// anchor's (its trailing edge for `-end`). A listbox with no width of its
+    /// own is the anchor's width. It is held to the room left on that side
+    /// (the keyboard takes its share of the host), and scrolls inside that.
+    @ViewBuilder
+    static func place(_ item: SpecAnchoredPanelItem, _ proxy: GeometryProxy) -> some View {
+        let r = proxy[item.anchor]
+        let gap: CGFloat = 4
+        let top = item.placement == "top" || item.placement == "top-end"
+        let end = item.placement.hasSuffix("-end")
+        let room = max(0, top ? r.minY - gap : proxy.size.height - r.maxY - gap)
+        let across = max(0, end ? r.maxX : proxy.size.width - r.minX)
+        item.view
+            .frame(width: item.matchWidth ? r.width : nil)
+            .frame(maxHeight: room, alignment: top ? .bottom : .top)
+            .fixedSize(horizontal: !item.matchWidth, vertical: false)
+            .frame(width: across, height: room,
+                   alignment: top ? (end ? .bottomTrailing : .bottomLeading) : (end ? .topTrailing : .topLeading))
+            .offset(x: end ? 0 : r.minX, y: top ? 0 : r.maxY + gap)
+    }
+}
+
+extension View {
+    /// `anchor:` (I-9457): [panel] floats against this view instead of taking room after it.
+    func specAnchoredPanel<P: View>(placement: String, matchWidth: Bool, @ViewBuilder panel: @escaping () -> P) -> some View {
+        modifier(SpecAnchoredPanelModifier(placement: placement, matchWidth: matchWidth, panel: panel))
+    }
+
+    /// Draws the `anchor:` panels this subtree holds over it (see SpecAnchoredPanelHost).
+    func specAnchoredPanelHost(root: Bool = false) -> some View {
+        modifier(SpecAnchoredPanelHost(root: root))
+    }
+}

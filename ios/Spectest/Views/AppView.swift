@@ -571,6 +571,7 @@ struct AppView: View {
     .accessibilityLabel(specString("Main content"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
+    .specAnchoredPanelHost()
     .task { await vm.loadSources() }
     .onAppear { vm.onDispatch = onDispatch }
   }

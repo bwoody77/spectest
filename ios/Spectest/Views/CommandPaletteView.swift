@@ -200,6 +200,7 @@ struct CommandPaletteView: View {
         }
         .specFormFieldScroll()
         .background(ThemeManager.shared.color("background").ignoresSafeArea())
+        .specAnchoredPanelHost(root: true)
       }
     }
     .foregroundStyle(ThemeManager.shared.color("text-primary"))

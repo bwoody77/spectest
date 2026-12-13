@@ -205,6 +205,7 @@ struct TeamDirectoryView: View {
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
+    .specAnchoredPanelHost()
     .task { await vm.loadSources() }
     .onAppear { vm.onDispatch = onDispatch }
   }
