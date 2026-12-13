@@ -555,6 +555,7 @@ struct AppView: View {
             }
           })
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .frame(maxHeight: .infinity, alignment: .topLeading)
         .background(ThemeManager.shared.color("surface"))
         .clipped()
