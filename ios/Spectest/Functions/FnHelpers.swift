@@ -3069,11 +3069,14 @@ func downscaleToDataUrl(_ srcDataUrl: Any? = nil, _ maxDim: Any? = nil, _ qualit
 /// - A paged horizontal ScrollView, each slide as wide as the carousel, so one
 ///   swipe moves exactly one slide. Not a paged TabView: a TabView does not
 ///   size to its content, and inside a ScrollView it collapses or fills the
-///   space. A horizontal ScrollView is as tall as its tallest slide.
-/// - Dots 12pt from the bottom, 6pt apart: the active one 20x8 in the accent,
-///   the rest 8x8 in 50% white. None with `showDots` false or under 2 slides.
-///   A tap moves to that slide; each dot's tap cell is 44pt tall and takes
-///   the gap beside it, since an 8x8 target never won the touch (I-7016).
+///   space. A horizontal ScrollView is as tall as its tallest slide; the dot
+///   row adds 18pt under it when dots show.
+/// - Dots in their own row under the slides, 8pt below them and 6pt apart:
+///   the active one 20x8 in the accent, the rest 8x8 in `border-strong`
+///   (discgolf#140). None, and no row, with `showDots` false or under 2
+///   slides. A tap moves to that slide; each dot's tap cell is 44pt tall and
+///   takes the gap beside it, since an 8x8 target never won the touch
+///   (I-7016), but the row lays out only 18pt.
 /// - `onSlideChange` runs once per new index, never on first appearance. A
 ///   jump across several slides reports its target once, up front, and not
 ///   the slides the scroll passes on the way (`pending`, the wire's rule).
@@ -3108,6 +3111,8 @@ struct SpecCarousel: View {
     /// The space between two dots, and the height of a dot's tap cell.
     static let dotGap: CGFloat = 6
     static let dotHitHeight: CGFloat = 44
+    /// The dot row's layout height: 8pt above a dot, the dot, 2pt below.
+    static let dotRowHeight: CGFloat = 18
 
     private var count: Int { items.count }
 
@@ -3117,22 +3122,22 @@ struct SpecCarousel: View {
     }
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(alignment: .top, spacing: 0) {
-                ForEach(0..<count, id: \.self) { i in
-                    slide(i, items[i])
-                        .containerRelativeFrame(.horizontal, alignment: .topLeading)
-                        .id(i)
+        VStack(spacing: 0) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(alignment: .top, spacing: 0) {
+                    ForEach(0..<count, id: \.self) { i in
+                        slide(i, items[i])
+                            .containerRelativeFrame(.horizontal, alignment: .topLeading)
+                            .id(i)
+                    }
                 }
+                .scrollTargetLayout()
             }
-            .scrollTargetLayout()
-        }
-        .scrollTargetBehavior(.paging)
-        .scrollPosition(id: $position)
-        .simultaneousGesture(
-            DragGesture(minimumDistance: 0).updating($touching) { _, held, _ in held = true }
-        )
-        .overlay(alignment: .bottom) {
+            .scrollTargetBehavior(.paging)
+            .scrollPosition(id: $position)
+            .simultaneousGesture(
+                DragGesture(minimumDistance: 0).updating($touching) { _, held, _ in held = true }
+            )
             if showDots && count > 1 { dots }
         }
         .modifier(SpecOnScreen(onScreen: $onScreen))
@@ -3172,19 +3177,22 @@ struct SpecCarousel: View {
     private var dots: some View {
         // Each dot taps through a 44pt-tall cell that takes the 6pt gap (3pt a
         // side), not the 8x8 capsule (I-7016). SwiftUI weighs a touch by its
-        // area, so an 8x8 target loses to the ScrollView behind it even with the
-        // touch's center on the dot: a tap on a dot never ran. The cell keeps
-        // the look: dots 6pt apart, a dot's bottom edge 12pt above the
-        // carousel's (its center 16pt up, the cell's center too, so the cell
-        // hangs 6pt below the carousel: the -6 padding).
-        HStack(spacing: 0) {
+        // area, so an 8x8 target loses to the ScrollView even with the touch's
+        // center on the dot: a tap on a dot never ran. The row sits under the
+        // slides (discgolf#140): each cell starts at their bottom edge, so it
+        // never covers a slide, holds the dot 8pt down, and reaches 44pt.
+        // The row lays out only 18pt (8 above the dot, 2 below); the rest of
+        // the cell hangs past it, under whatever follows, which is drawn
+        // later and keeps its own taps.
+        HStack(alignment: .top, spacing: 0) {
             ForEach(0..<count, id: \.self) { i in
                 let active = i == current
                 let width: CGFloat = active ? 20 : 8
                 Capsule()
-                    .fill(active ? specThemeColor("accent", .accentColor) : Color.white.opacity(0.5))
+                    .fill(active ? specThemeColor("accent", .accentColor) : specThemeColor("border-strong", Color(.systemGray3)))
                     .frame(width: width, height: 8)
-                    .frame(width: width + Self.dotGap, height: Self.dotHitHeight)
+                    .padding(.top, 8)
+                    .frame(width: width + Self.dotGap, height: Self.dotHitHeight, alignment: .top)
                     .contentShape(Rectangle())
                     .onTapGesture { goTo(i, manual: true) }
                     .accessibilityElement()
@@ -3194,7 +3202,7 @@ struct SpecCarousel: View {
             }
         }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: current)
-        .padding(.bottom, 12 + 4 - Self.dotHitHeight / 2)
+        .frame(height: Self.dotRowHeight, alignment: .top)
     }
 
     private func report(_ i: Int) {
