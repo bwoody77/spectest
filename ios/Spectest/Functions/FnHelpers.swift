@@ -1592,6 +1592,10 @@ struct SpecTextField: View {
     let onBlur: (() -> Void)?
     let onCommit: ((String) -> Void)?
     let maxLength: Int?
+    /// `enterKeyHint: "next"` (bwoody77/discgolf#116): the bar over the keyboard
+    /// shows Next beside Done, and a text keyboard's return key says Next.
+    /// Either moves the cursor to the next text field (SpecKeyboardDone.focusNext).
+    let nextKey: Bool
     @State private var local: String = ""
     @State private var seeded = false
     @State private var pending: Task<Void, Never>? = nil
@@ -1604,7 +1608,7 @@ struct SpecTextField: View {
     @State private var echo = SpecFieldEcho()
     @FocusState private var focused: Bool
 
-    init(_ placeholder: String, text: Binding<String>, autofocus: Bool = false, selectTail: Bool = false, maxLength: Int? = nil, onBlur: (() -> Void)? = nil, onCommit: ((String) -> Void)? = nil) {
+    init(_ placeholder: String, text: Binding<String>, autofocus: Bool = false, selectTail: Bool = false, maxLength: Int? = nil, onBlur: (() -> Void)? = nil, onCommit: ((String) -> Void)? = nil, nextKey: Bool = false) {
         self.placeholder = placeholder
         self._text = text
         self.autofocus = autofocus
@@ -1612,6 +1616,7 @@ struct SpecTextField: View {
         self.maxLength = maxLength
         self.onBlur = onBlur
         self.onCommit = onCommit
+        self.nextKey = nextKey
     }
 
     // `maxLength:` (Vector #1441): the web input refuses the 11th character of
@@ -1669,19 +1674,21 @@ struct SpecTextField: View {
             commitBase = local
             blurRan = false
             SpecFocusedField.focused(focusId) { blurForTap() }
+            SpecKeyboardDone.fieldFocused(focusId, next: nextKey)
             if selectTail { SpecTailSelect.arm() }
             return
         }
         SpecFocusedField.blurred(focusId)
         flush(); commit()
         if blurRan { blurRan = false } else { blurred() }
+        SpecKeyboardDone.fieldBlurred(focusId)
     }
 
     var body: some View {
         TextField(placeholder, text: $local)
             .focused($focused)
             .onAppear { if !seeded { local = text; commitBase = text; seeded = true }; SpecKeyboardDone.install(); if autofocus { focused = true } }
-            .onSubmit { commit() }
+            .onSubmit { commit(); if nextKey { SpecKeyboardDone.focusNext() } }
             // While focused, a change to `text` is usually the echo of this
             // field's own deferred write and must not stomp newer keystrokes.
             // But one that arrives with NO write in flight came from somewhere
@@ -1707,11 +1714,13 @@ struct SpecTextField: View {
             }
             .onChange(of: focused) { f in focusMoved(f) }
             .onChange(of: autofocus) { f in if f { focused = true } }
+            .onChange(of: nextKey) { n in if focused { SpecKeyboardDone.fieldFocused(focusId, next: n) } }
             // A field that goes away focused (its sheet closed) is no one's to
             // blur, but its last keystrokes, still in the write's 150 ms
             // debounce, are written: a sheet swiped away a beat after typing
             // keeps what was typed (Vector #2755).
             .onDisappear { if pending != nil { flush() }; SpecFocusedField.blurred(focusId) }
+            .onDisappear { SpecKeyboardDone.fieldBlurred(focusId) }
             // The box around it (`data-field:`) focuses it for focusFormField (spec#427).
             .specFormFieldControl { focused = true }
     }
@@ -1900,6 +1909,15 @@ enum SpecKeyboardDone {
     private static var installed = false
     private static weak var current: UIResponder?
     private static var floating: UIWindow?
+    /// The field focused now, and whether it asked for Next (`enterKeyHint:
+    /// "next"`, bwoody77/discgolf#116). SwiftUI's focus edge and UIKit's
+    /// editing notification arrive in either order, so both read this and the
+    /// bar is redrawn from whichever comes last.
+    private static var nextOwner: UUID? = nil
+    private static var nextWanted = false
+    /// The view that last began editing: a return key's submit may already have
+    /// resigned it when Next asks where it was.
+    private static weak var lastEditing: UIView?
     private static let log = Logger(subsystem: "spec.runtime", category: "keyboard")
 
     static func install() {
@@ -1943,12 +1961,91 @@ enum SpecKeyboardDone {
 
     private static func makeBar(width: CGFloat) -> SpecDoneBar {
         let bar = SpecDoneBar(frame: CGRect(x: 0, y: 0, width: width, height: 44))
-        bar.items = [
-            UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil),
-            UIBarButtonItem(title: "Done", image: nil, primaryAction: UIAction { _ in dismiss() }),
-        ]
+        fill(bar)
         bar.sizeToFit()
         return bar
+    }
+
+    /// Done, and Next before it while the focused field asked for Next. A
+    /// field that did not ask gets the bar it always had: Done alone.
+    private static func fill(_ bar: SpecDoneBar) {
+        if bar.showsNext == nextWanted && bar.items?.isEmpty == false { return }
+        bar.showsNext = nextWanted
+        var items = [UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)]
+        if nextWanted { items.append(UIBarButtonItem(title: "Next", image: nil, primaryAction: UIAction { _ in focusNext() })) }
+        items.append(UIBarButtonItem(title: "Done", image: nil, primaryAction: UIAction { _ in dismiss() }))
+        bar.setItems(items, animated: false)
+    }
+
+    /// A SpecTextField took the focus; [next] is its `enterKeyHint == "next"`.
+    static func fieldFocused(_ id: UUID, next: Bool) {
+        nextOwner = id
+        nextWanted = next
+        refreshBar()
+    }
+
+    /// A SpecTextField lost the focus. Only the owner's leaving clears Next:
+    /// the next field's focus edge may already have arrived.
+    static func fieldBlurred(_ id: UUID) {
+        guard nextOwner == id else { return }
+        nextOwner = nil
+        nextWanted = false
+        refreshBar()
+    }
+
+    /// Redraws the bar on whatever holds the keyboard, and the floating one.
+    private static func refreshBar() {
+        if let v = firstResponder() as? UIView {
+            if let tf = v as? UITextField, let bar = tf.inputAccessoryView as? SpecDoneBar { fill(bar) }
+            if let tv = v as? UITextView, let bar = tv.inputAccessoryView as? SpecDoneBar { fill(bar) }
+        }
+        if let host = floating?.rootViewController?.view {
+            for case let bar as SpecDoneBar in host.subviews { fill(bar) }
+        }
+    }
+
+    /// Next: the cursor moves to the text field after this one in the view
+    /// tree's order, which is the page's own order, as the web's is document
+    /// order (a two-column list reads down the first column, then the
+    /// second), skipping buttons, chips and any field that is hidden or
+    /// disabled, and the keyboard stays up. With none after it the keyboard
+    /// closes, as Done. Only fields in the same window count, so a sheet's
+    /// field never moves to the page behind it.
+    static func focusNext() {
+        guard let from = (firstResponder() as? UIView) ?? lastEditing, let window = from.window else { dismiss(); return }
+        var fields: [UIView] = []
+        collectFields(window, into: &fields)
+        var best: (view: UIView, at: CGRect)? = nil
+        if let i = fields.firstIndex(where: { $0 === from }) {
+            if i + 1 < fields.count { best = (fields[i + 1], .zero) }
+        } else {
+            // A field no longer in the tree's walk (hidden as it resigned): the
+            // nearest after it on screen.
+            let here = from.convert(from.bounds, to: window)
+            for f in fields {
+                let r = f.convert(f.bounds, to: window)
+                if !specReadsBefore(here, r) { continue }
+                if best == nil || specReadsBefore(r, best!.at) { best = (f, r) }
+            }
+        }
+        guard let next = best?.view else { dismiss(); return }
+        next.becomeFirstResponder()
+        // Into view above the keyboard: the nearest scroll view brings the
+        // box, with a little room around it, inside its visible part.
+        DispatchQueue.main.async {
+            var sv: UIView? = next.superview
+            while let s = sv, !(s is UIScrollView) { sv = s.superview }
+            guard let scroll = sv as? UIScrollView else { return }
+            scroll.scrollRectToVisible(next.convert(next.bounds.insetBy(dx: 0, dy: -24), to: scroll), animated: true)
+        }
+    }
+
+    /// The text fields in [v] a person can type into, in the tree's order.
+    private static func collectFields(_ v: UIView, into out: inout [UIView]) {
+        if v.isHidden || v.alpha < 0.01 || !v.isUserInteractionEnabled { return }
+        if let tf = v as? UITextField { if tf.isEnabled { out.append(tf) }; return }
+        if let tv = v as? UITextView { if tv.isEditable { out.append(tv) }; return }
+        for s in v.subviews { collectFields(s, into: &out) }
     }
 
     private static func describe(_ r: UIResponder) -> String {
@@ -1963,13 +2060,16 @@ enum SpecKeyboardDone {
     @discardableResult
     private static func hang(on r: UIResponder) -> Bool {
         let width = (r as? UIView)?.window?.bounds.width ?? UIScreen.main.bounds.width
+        if let v = r as? UIView { lastEditing = v }
         if let tf = r as? UITextField {
-            if !(tf.inputAccessoryView is SpecDoneBar) { tf.inputAccessoryView = makeBar(width: width); tf.reloadInputViews() }
+            if let bar = tf.inputAccessoryView as? SpecDoneBar { fill(bar) }
+            else { tf.inputAccessoryView = makeBar(width: width); tf.reloadInputViews() }
             floating?.isHidden = true
             return true
         }
         if let tv = r as? UITextView {
-            if !(tv.inputAccessoryView is SpecDoneBar) { tv.inputAccessoryView = makeBar(width: width); tv.reloadInputViews() }
+            if let bar = tv.inputAccessoryView as? SpecDoneBar { fill(bar) }
+            else { tv.inputAccessoryView = makeBar(width: width); tv.reloadInputViews() }
             floating?.isHidden = true
             return true
         }
@@ -2034,11 +2134,24 @@ enum SpecKeyboardDone {
 /// hitTest is what makes UIKit try the next window down. Also how `attach`
 /// tells its own bar from one somebody else installed.
 final class SpecDoneBar: UIToolbar {
+    /// Whether Next is among its items (SpecKeyboardDone.fill).
+    var showsNext = false
     override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
         guard let hit = super.hitTest(point, with: event) else { return nil }
         return specTouchesControl(hit, within: self) ? hit : nil
     }
 }
+
+/// True when [a] comes before [b] in reading order: top to bottom, and start
+/// to end for two tops within 8 pt of each other (one row).
+func specReadsBefore(_ a: CGRect, _ b: CGRect) -> Bool {
+    abs(a.minY - b.minY) <= 8 ? a.minX < b.minX : a.minY < b.minY
+}
+
+/// TextInput's `focusNextField(e)` @extern (web: @spec/components/field-next.js).
+/// The registry TextInput is lowered to SpecTextField here, whose Next moves
+/// the focus itself, so a call that reaches iOS does nothing.
+func specFocusNextField(_ e: Any? = nil) {}
 
 /// True when `v`, or a view between it and `root`, is a control: the button
 /// inside a bar, not the bar's own background.
