@@ -5,6 +5,7 @@
 import Foundation
 import SwiftUI
 import PhotosUI
+import UniformTypeIdentifiers
 import os
 @_exported import SpecRuntime
 
@@ -3598,6 +3599,25 @@ struct SpecAvatarPicker: View {
     }
 }
 
+/// `autoFocus` / `focus:` for a field that has no `autofocus:` of its own:
+/// SecureField, a password (spec#517). It takes the cursor, and the keyboard,
+/// when it appears or when the flag turns true, as SpecTextField does.
+struct SpecAutofocus: ViewModifier {
+    let on: Bool
+    @FocusState private var focused: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .focused($focused)
+            .onAppear { if on { focused = true } }
+            .onChange(of: on) { f in if f { focused = true } }
+    }
+}
+
+extension View {
+    func specAutofocus(_ on: Bool) -> some View { modifier(SpecAutofocus(on: on)) }
+}
+
 /// SpecTextField's multi-line twin (the `textarea` primitive).
 struct SpecTextEditor: View {
     @Binding var text: String
@@ -3886,6 +3906,7 @@ func specIconName(_ lucide: String) -> String {
         // Content & documents
         "file-text": "doc.text.fill",
         "file": "doc.fill",
+        "paperclip": "paperclip",
         "image": "photo.fill",
         "copy": "doc.on.doc.fill",
         "save": "square.and.arrow.down.fill",
@@ -5388,6 +5409,13 @@ func specTextInputMaxLength(_ v: Any?) -> Int? {
 // can explain.
 func specNowMs() -> Double {
     return (Date().timeIntervalSince1970 * 1000).rounded(.down)
+}
+
+// Spec's `localOffsetMin(ms)`: the device's offset from UTC at that instant,
+// in minutes east, as the web reads `0 - new Date(ms).getTimezoneOffset()`.
+func specLocalOffsetMin(_ ms: Double) -> Double {
+    let at = Date(timeIntervalSince1970: ms / 1000)
+    return Double(TimeZone.current.secondsFromGMT(for: at) / 60)
 }
 
 // Spec's `uniqueId(prefix)`: "<prefix>-<n>", a fresh n per call. On the web
@@ -7262,7 +7290,8 @@ struct AutocompleteView: View {
     // reasonable time", not as a missing argument (Vector I-7013: emptyText).
     // emptyText is the sheet's no-match line; clearable (nil reads as true,
     // the registry default) offers Clear; testId names the one control
-    // (Vector I-7025).
+    // (Vector I-7025). touch (autocomplete 0.14.0) forces the web's phone
+    // layout; a phone always draws that, so it is accepted and unread.
     var ariaLabel: Any? = nil
     var clearable: Any? = nil
     var disabled: Any? = nil
@@ -7275,6 +7304,7 @@ struct AutocompleteView: View {
     var options: Any? = nil
     var placeholder: Any? = nil
     var testId: Any? = nil
+    var touch: Any? = nil
     var value: Any? = nil
     var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil
     @State private var typed = ""
@@ -7790,6 +7820,76 @@ private struct SpecEditableGridCell: View {
 /// a screen that asks shows its plain-text version (SendEmailDialog's preview).
 func specCanFrameHtml(_ unused: Any? = nil) -> Bool { false }
 func specWireHtmlFrame(_ id: Any?) -> Bool { false }
+
+/// file-pick.js's `@extern { pickFiles }` on iOS (SWIFT_RUNTIME_EXTERNS): one
+/// file through the document picker, as the web's hidden input answers it:
+/// `[{ name, type, size, uri }]`, `[]` when the person backed out. The picker
+/// copies the file into the app's tmp, so `uri` stays readable after it closes.
+/// SendEmailDialog's "Attach a file" is the first caller.
+#if canImport(UIKit)
+func specPickFiles(_ accept: Any? = nil) async -> Any? {
+    await withCheckedContinuation { (k: CheckedContinuation<Any?, Never>) in
+        Task { @MainActor in
+            guard let host = specAvatarTopViewController() else { k.resume(returning: [Any?]()); return }
+            let picker = UIDocumentPickerViewController(forOpeningContentTypes: specAcceptContentTypes(specString(_unwrapOptional(accept) ?? "")), asCopy: true)
+            picker.allowsMultipleSelection = false
+            let delegate = SpecFilePickDelegate { files in k.resume(returning: files) }
+            picker.delegate = delegate
+            host.present(picker, animated: true)
+            // A swipe down closes it without a cancel: that answers nothing too.
+            picker.presentationController?.delegate = delegate
+        }
+    }
+}
+
+/// An `accept` string (".pdf,image/*") as the types the picker shows; '' or
+/// nothing it knows is any file, as the browser's picker shows everything.
+func specAcceptContentTypes(_ accept: String) -> [UTType] {
+    let types: [UTType] = accept.split(separator: ",").compactMap { raw in
+        let t = raw.trimmingCharacters(in: .whitespaces).lowercased()
+        if t.hasPrefix(".") { return UTType(filenameExtension: String(t.dropFirst())) }
+        if t.hasSuffix("/*") {
+            switch t.dropLast(2) {
+            case "image": return .image
+            case "video": return .movie
+            case "audio": return .audio
+            case "text": return .text
+            default: return nil
+            }
+        }
+        return t.isEmpty ? nil : UTType(mimeType: t)
+    }
+    return types.isEmpty ? [.item] : types
+}
+
+/// A picked file as a handler reads it, the web's File fields plus `uri`.
+func specPickedFile(_ url: URL) -> [String: Any?] {
+    let values = try? url.resourceValues(forKeys: [.fileSizeKey, .contentTypeKey])
+    let type = values?.contentType?.preferredMIMEType ?? UTType(filenameExtension: url.pathExtension)?.preferredMIMEType ?? ""
+    return ["name": url.lastPathComponent, "type": type, "size": Double(values?.fileSize ?? 0), "uri": url.absoluteString]
+}
+
+@MainActor
+private final class SpecFilePickDelegate: NSObject, UIDocumentPickerDelegate, UIAdaptivePresentationControllerDelegate {
+    private var retain: SpecFilePickDelegate?
+    private let done: ([Any?]) -> Void
+    init(done: @escaping ([Any?]) -> Void) { self.done = done; super.init(); retain = self }
+
+    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+        finish(urls.prefix(1).map { specPickedFile($0) as Any? })
+    }
+    func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) { finish([]) }
+    func presentationControllerDidDismiss(_ presentationController: UIPresentationController) { finish([]) }
+    // Once: the await resumes one time, whichever way the picker closed.
+    private func finish(_ files: [Any?]) {
+        guard retain != nil else { return }
+        done(files)
+        retain = nil
+    }
+}
+#else
+func specPickFiles(_ accept: Any? = nil) async -> Any? { [Any?]() }
+#endif
 
 struct FormErrorSummaryView: View {
     var firstField: Any? = nil
