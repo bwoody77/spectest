@@ -2493,7 +2493,15 @@ struct SpecPercentPlaced<Content: View>: View {
 ///
 /// Measured on the SCREEN (`.global`), not in the block: a block its own drag
 /// moves would otherwise move under the finger and shake.
+///
+/// `first` (spec#503): the block holds a button, which SwiftUI would give the
+/// finger before the block's own gesture, so a Gantt bar dragged sideways was
+/// a tap that selected it. Its drag is then a high-priority gesture: a finger
+/// that moves 4 pt drags the block, and one that lifts where it landed still
+/// taps the button. Without it the gesture keeps its normal priority, so a
+/// scroller inside a block that wraps content (PullToRefresh) still scrolls.
 private struct SpecDragModifier: ViewModifier {
+    let first: Bool
     let onDrag: ((Any) -> Void)?
     let onEnd: ((Any) -> Void)?
     @State private var travel: CGSize? = nil
@@ -2505,21 +2513,24 @@ private struct SpecDragModifier: ViewModifier {
     }
 
     func body(content: Content) -> some View {
-        content
-            .contentShape(Rectangle())
-            .gesture(
-                DragGesture(minimumDistance: 4, coordinateSpace: .global)
-                    .updating($held) { _, now, _ in now = true }
-                    .onChanged { g in
-                        travel = g.translation
-                        onDrag?(delta(g.translation, g.velocity))
-                    }
-                    .onEnded { g in
-                        if travel == nil { return }
-                        travel = nil
-                        onEnd?(delta(g.translation, g.velocity))
-                    }
-            )
+        let drag = DragGesture(minimumDistance: 4, coordinateSpace: .global)
+            .updating($held) { _, now, _ in now = true }
+            .onChanged { g in
+                travel = g.translation
+                onDrag?(delta(g.translation, g.velocity))
+            }
+            .onEnded { g in
+                if travel == nil { return }
+                travel = nil
+                onEnd?(delta(g.translation, g.velocity))
+            }
+        Group {
+            if first {
+                content.contentShape(Rectangle()).highPriorityGesture(drag)
+            } else {
+                content.contentShape(Rectangle()).gesture(drag)
+            }
+        }
             .onChange(of: held) { _, now in
                 // Let go with no onEnded: the system took the touch.
                 guard !now, let t = travel else { return }
@@ -2530,8 +2541,8 @@ private struct SpecDragModifier: ViewModifier {
 }
 
 extension View {
-    func specDrag(onDrag: ((Any) -> Void)? = nil, onEnd: ((Any) -> Void)? = nil) -> some View {
-        modifier(SpecDragModifier(onDrag: onDrag, onEnd: onEnd))
+    func specDrag(first: Bool = false, onDrag: ((Any) -> Void)? = nil, onEnd: ((Any) -> Void)? = nil) -> some View {
+        modifier(SpecDragModifier(first: first, onDrag: onDrag, onEnd: onEnd))
     }
 }
 
