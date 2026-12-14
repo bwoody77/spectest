@@ -1116,6 +1116,9 @@ struct SpecBusyConfirmDialog: View {
     let loadingLabel: String
     let destructive: Bool
     let loading: Bool
+    /// Cancel and the confirm side by side at equal width (I-9542), as the
+    /// web's `largeButtons` row; off, the confirm stacks over Cancel.
+    var largeButtons: Bool = false
     let isLoading: @MainActor () -> Bool
     let onConfirm: @MainActor () -> Void
     let onCancel: @MainActor () -> Void
@@ -1131,6 +1134,7 @@ struct SpecBusyConfirmDialog: View {
                 SpecBusyConfirmPanel(title: title, message: message, confirmLabel: confirmLabel,
                                      cancelLabel: cancelLabel, loadingLabel: loadingLabel,
                                      destructive: destructive, loading: loading,
+                                     largeButtons: largeButtons,
                                      confirm: confirm, cancel: cancel)
             }
             .onChange(of: isPresented) { _, now in if !now { hidden = false } }
@@ -1158,8 +1162,10 @@ struct SpecBusyConfirmDialog: View {
 }
 
 /// The sheet's body: title, message, a full-width confirm over a full-width
-/// Cancel, sized to its content. The confirm is filled as the web's primary
-/// Button (`semantic.interactive`), or its destructive one.
+/// Cancel, sized to its content; with `largeButtons`, Cancel on the left and
+/// the confirm on the right in two equal halves of one row, as the web draws
+/// them. The confirm is filled as the web's primary Button
+/// (`semantic.interactive`), or its destructive one.
 struct SpecBusyConfirmPanel: View {
     let title: String
     let message: String
@@ -1168,6 +1174,7 @@ struct SpecBusyConfirmPanel: View {
     let loadingLabel: String
     let destructive: Bool
     let loading: Bool
+    var largeButtons: Bool = false
     let confirm: @MainActor () -> Void
     let cancel: @MainActor () -> Void
     @State private var height: CGFloat = 0
@@ -1182,29 +1189,18 @@ struct SpecBusyConfirmPanel: View {
                 Text(verbatim: message).font(.subheadline).foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }
-            VStack(spacing: 8) {
-                Button(action: { confirm() }) {
+            Group {
+                if largeButtons {
                     HStack(spacing: 8) {
-                        if loading { ProgressView().tint(.white) }
-                        Text(verbatim: confirmText).fontWeight(.semibold)
+                        cancelButton
+                        confirmButton
                     }
-                    .foregroundStyle(Color.white)
-                    .frame(maxWidth: .infinity, minHeight: 30)
+                } else {
+                    VStack(spacing: 8) {
+                        confirmButton
+                        cancelButton
+                    }
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(destructive ? specThemeColor("destructive", .red) : specThemeColor("interactive", .accentColor))
-                // Busy, not disabled: a disabled prominent button is drawn
-                // nearly blank (iOS 26), and "Saving…" must stay readable.
-                // It takes no taps while loading, and confirm() refuses one.
-                .allowsHitTesting(!loading)
-                .opacity(loading ? 0.85 : 1)
-                .accessibilityLabel(Text(verbatim: confirmText))
-                .accessibilityAddTraits(loading ? .updatesFrequently : [])
-                Button(action: { cancel() }) {
-                    Text(verbatim: cancelLabel).frame(maxWidth: .infinity, minHeight: 30)
-                }
-                .buttonStyle(.bordered)
-                .disabled(loading)
             }
             .controlSize(.large)
             .padding(.top, 4)
@@ -1220,6 +1216,34 @@ struct SpecBusyConfirmPanel: View {
         .presentationDetents(height > 0 ? [.height(height)] : [.medium])
         .presentationDragIndicator(.visible)
         .interactiveDismissDisabled(loading)
+    }
+
+    private var confirmButton: some View {
+        Button(action: { confirm() }) {
+            HStack(spacing: 8) {
+                if loading { ProgressView().tint(.white) }
+                Text(verbatim: confirmText).fontWeight(.semibold)
+            }
+            .foregroundStyle(Color.white)
+            .frame(maxWidth: .infinity, minHeight: 30)
+        }
+        .buttonStyle(.borderedProminent)
+        .tint(destructive ? specThemeColor("destructive", .red) : specThemeColor("interactive", .accentColor))
+        // Busy, not disabled: a disabled prominent button is drawn
+        // nearly blank (iOS 26), and "Saving…" must stay readable.
+        // It takes no taps while loading, and confirm() refuses one.
+        .allowsHitTesting(!loading)
+        .opacity(loading ? 0.85 : 1)
+        .accessibilityLabel(Text(verbatim: confirmText))
+        .accessibilityAddTraits(loading ? .updatesFrequently : [])
+    }
+
+    private var cancelButton: some View {
+        Button(action: { cancel() }) {
+            Text(verbatim: cancelLabel).frame(maxWidth: .infinity, minHeight: 30)
+        }
+        .buttonStyle(.bordered)
+        .disabled(loading)
     }
 }
 
