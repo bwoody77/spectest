@@ -5534,6 +5534,63 @@ func specLocalOffsetMin(_ ms: Double) -> Double {
     return Double(TimeZone.current.secondsFromGMT(for: at) / 60)
 }
 
+// Spec's `localHour(at)` / `localWeekday(at)` (spec#519): the instant on the
+// device's clock, as epoch ms plus the device's offset at that instant, or
+// nil when `at` is not an instant. `at` is epoch ms or the ISO form the web's
+// localMsJS and SendEmailDialog's sedIsoMs read (Z, ±HH:MM, ±HHMM or nothing,
+// which is UTC), by Hinnant's days-from-civil: no DateFormatter, which reads
+// a zoneless time in the device's zone.
+private let specIsoInstantRegex = try! NSRegularExpression(
+    pattern: "^([0-9]{4})-([0-9]{2})-([0-9]{2})[T ]([0-9]{2}):([0-9]{2})(?::([0-9]{2}))?(?:[.]([0-9]+))?(Z|[+-][0-9]{2}:?[0-9]{2})?$")
+
+private func specLocalMs(_ v: Any?) -> Double? {
+    guard let u = _unwrapOptional(v), !(u is NSNull) else { return nil }
+    var t: Double
+    if u is Bool { return nil }
+    if let d = u as? Double { t = d }
+    else if let i = u as? Int { t = Double(i) }
+    else if let s = u as? String {
+        let str = s.trimmingCharacters(in: .whitespacesAndNewlines)
+        let ns = str as NSString
+        guard let m = specIsoInstantRegex.firstMatch(in: str, range: NSRange(location: 0, length: ns.length)) else { return nil }
+        func g(_ i: Int) -> String {
+            let r = m.range(at: i)
+            return r.location == NSNotFound ? "" : ns.substring(with: r)
+        }
+        func n(_ i: Int) -> Double { Double(g(i)) ?? 0 }
+        let mo = n(2)
+        let y = mo <= 2 ? n(1) - 1 : n(1)
+        let era = (y / 400).rounded(.down)
+        let yoe = y - era * 400
+        let doy = ((153 * (mo + 9).truncatingRemainder(dividingBy: 12) + 2) / 5).rounded(.down) + n(3) - 1
+        let days = era * 146097 + yoe * 365 + (yoe / 4).rounded(.down) - (yoe / 100).rounded(.down) + doy - 719468
+        let frac = Double(String((g(7) + "000").prefix(3))) ?? 0
+        t = days * 86_400_000 + n(4) * 3_600_000 + n(5) * 60_000 + n(6) * 1000 + frac
+        let z = g(8).replacingOccurrences(of: ":", with: "")
+        if z.count > 1 {
+            let digits = Array(z.dropFirst())
+            let mins = (Double(String(digits[0..<2])) ?? 0) * 60 + (Double(String(digits[2..<4])) ?? 0)
+            t -= (z.hasPrefix("-") ? -mins : mins) * 60_000
+        }
+    } else { return nil }
+    guard t.isFinite else { return nil }
+    let off = TimeZone.current.secondsFromGMT(for: Date(timeIntervalSince1970: t / 1000))
+    return t + Double(off) * 1000
+}
+
+func specLocalHour(_ at: Any?) -> Double {
+    guard let l = specLocalMs(at) else { return -1 }
+    let r = l.truncatingRemainder(dividingBy: 86_400_000)
+    return ((r < 0 ? r + 86_400_000 : r) / 3_600_000).rounded(.down)
+}
+
+// 0 Sunday to 6 Saturday; 1970-01-01 was a Thursday.
+func specLocalWeekday(_ at: Any?) -> Double {
+    guard let l = specLocalMs(at) else { return -1 }
+    let w = ((l / 86_400_000).rounded(.down) + 4).truncatingRemainder(dividingBy: 7)
+    return w < 0 ? w + 7 : w
+}
+
 // Spec's `uniqueId(prefix)`: "<prefix>-<n>", a fresh n per call. On the web
 // it is the id an aria-describedby names; iOS has no element ids, so nothing
 // reads it here. It exists so a component that mints one in @state builds.
