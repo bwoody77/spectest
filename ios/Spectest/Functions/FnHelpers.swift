@@ -1223,7 +1223,10 @@ struct SpecBusyConfirmPanel: View {
         Button(action: { confirm() }) {
             HStack(spacing: 8) {
                 if loading { ProgressView().tint(.white) }
+                // One line, shrunk to fit: beside Cancel at half width
+                // (largeButtons), the spinner pushed "Deleting…" onto two.
                 Text(verbatim: confirmText).fontWeight(.semibold)
+                    .lineLimit(1).minimumScaleFactor(0.7)
             }
             .foregroundStyle(Color.white)
             .frame(maxWidth: .infinity, minHeight: 30)
