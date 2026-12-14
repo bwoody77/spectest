@@ -153,7 +153,8 @@ struct ChartDemoView: View {
                 yMin: nil, yMax: nil,
                 connectNulls: false as? Bool ?? false,
                 colorKey: specString(""),
-                formatX: specString(""), formatY: specString("")
+                formatX: specString(""), formatY: specString(""),
+                xLabelEvery: Int(specChartNumber(0) ?? 0), yTicks: specString("")
               )
               Text(verbatim: specString("Single-series area chart with filled region. Good for trends over time."))
                 .font(.footnote)
@@ -198,7 +199,8 @@ struct ChartDemoView: View {
                 yMin: nil, yMax: nil,
                 connectNulls: false as? Bool ?? false,
                 colorKey: specString(""),
-                formatX: specString(""), formatY: specString("")
+                formatX: specString(""), formatY: specString(""),
+                xLabelEvery: Int(specChartNumber(0) ?? 0), yTicks: specString("")
               )
               Text(verbatim: specString("Donut chart — total shown in center ring. Good for part-to-whole relationships."))
                 .font(.footnote)
@@ -263,7 +265,8 @@ struct ChartDemoView: View {
                 yMin: nil, yMax: nil,
                 connectNulls: false as? Bool ?? false,
                 colorKey: specString(""),
-                formatX: specString(""), formatY: specString("")
+                formatX: specString(""), formatY: specString(""),
+                xLabelEvery: Int(specChartNumber(0) ?? 0), yTicks: specString("")
               )
               Text(verbatim: specString("Monthly revenue vs target. Multi-series line chart with legend."))
                 .font(.footnote)
@@ -319,7 +322,8 @@ struct ChartDemoView: View {
                 yMin: nil, yMax: nil,
                 connectNulls: false as? Bool ?? false,
                 colorKey: specString(""),
-                formatX: specString(""), formatY: specString("")
+                formatX: specString(""), formatY: specString(""),
+                xLabelEvery: Int(specChartNumber(0) ?? 0), yTicks: specString("")
               )
               Text(verbatim: specString("Grouped bar chart — quarterly sales per region. Toggle Values for labels."))
                 .font(.footnote)
@@ -375,7 +379,8 @@ struct ChartDemoView: View {
                 yMin: nil, yMax: nil,
                 connectNulls: false as? Bool ?? false,
                 colorKey: specString(""),
-                formatX: specString(""), formatY: specString("")
+                formatX: specString(""), formatY: specString(""),
+                xLabelEvery: Int(specChartNumber(0) ?? 0), yTicks: specString("")
               )
               Text(verbatim: specString("Pie chart with legend. Toggle Values to show amounts inside segments."))
                 .font(.footnote)

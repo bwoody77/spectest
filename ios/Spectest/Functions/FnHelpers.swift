@@ -194,7 +194,13 @@ struct SpecChartView: View {
     let colorKey: String
     let formatX: String
     let formatY: String
+    /// N > 0 names exactly categories 0, N, 2N…: no thinning, no forced last (chart.spec's xLabelEvery).
+    var xLabelEvery: Int = 0
+    /// "ends" marks the y axis only at the bottom and top of the data's domain (chart.spec's yTicks).
+    var yTicks: String = ""
     @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var yEnds: Bool { yTicks == "ends" }
 
     private var rows: [[String: Any]] { data as? [[String: Any]] ?? [] }
     private var colorList: [String] {
@@ -306,7 +312,7 @@ struct SpecChartView: View {
         let yWidth = [domain.lowerBound, domain.upperBound]
             .map { specChartLabelWidth(specChartFormat(formatY, $0), typeSize) }.max() ?? 0
         let widths = categories.map { specChartLabelWidth($0.label, typeSize) }
-        let labels = specChartXLabels(widths, plotWidth: width - yWidth - 5, chartWidth: width)
+        let labels = specChartXLabels(widths, plotWidth: width - yWidth - 5, chartWidth: width, every: xLabelEvery)
         return Dictionary(uniqueKeysWithValues: labels.map { (categories[$0.index].value, $0) })
     }
 
@@ -319,7 +325,8 @@ struct SpecChartView: View {
         let categories = xCategories
         let labels = xLabels(categories, width: width)
         // Every label its own value, in its own place: Swift Charts' own label.
-        let plain = formatX.isEmpty && labels.count == categories.count && labels.values.allSatisfy { $0.shift == 0 }
+        // With xLabelEvery every picked label is drawn, so Swift Charts may not drop one.
+        let plain = xLabelEvery <= 0 && formatX.isEmpty && labels.count == categories.count && labels.values.allSatisfy { $0.shift == 0 }
         return Chart {
             ForEach(Array(rows.enumerated()), id: \.offset) { idx, row in
                 let xVal = specString(row[xKey])
@@ -370,7 +377,7 @@ struct SpecChartView: View {
                 if plain {
                     AxisValueLabel()
                 } else if let x = value.as(String.self), let label = labels[x] {
-                    AxisValueLabel {
+                    AxisValueLabel(collisionResolution: xLabelEvery > 0 ? .disabled : .automatic) {
                         Text(categories[label.index].label)
                             .lineLimit(1)
                             .frame(width: label.width)
@@ -381,16 +388,28 @@ struct SpecChartView: View {
             }
         }
         .chartYAxis {
-            AxisMarks { value in
-                if !formatY.isEmpty, let d = value.as(Double.self) {
-                    AxisValueLabel { Text(specChartFormat(formatY, d)) }
-                } else {
-                    AxisValueLabel()
+            if yEnds {
+                // The axis is exactly the data's (the scale below), so the top label is the tallest value.
+                AxisMarks(values: [effectiveYDomain.lowerBound, effectiveYDomain.upperBound]) { value in
+                    if !formatY.isEmpty, let d = value.as(Double.self) {
+                        AxisValueLabel { Text(specChartFormat(formatY, d)) }
+                    } else {
+                        AxisValueLabel()
+                    }
+                    if showGrid { AxisGridLine() }
                 }
-                if showGrid { AxisGridLine() }
+            } else {
+                AxisMarks { value in
+                    if !formatY.isEmpty, let d = value.as(Double.self) {
+                        AxisValueLabel { Text(specChartFormat(formatY, d)) }
+                    } else {
+                        AxisValueLabel()
+                    }
+                    if showGrid { AxisGridLine() }
+                }
             }
         }
-        .modifier(SpecChartYScaleModifier(domain: hasExplicitYDomain ? effectiveYDomain : nil))
+        .modifier(SpecChartYScaleModifier(domain: hasExplicitYDomain || yEnds ? effectiveYDomain : nil))
         .modifier(SpecChartAxesModifier(show: showAxes))
     }
 
@@ -478,7 +497,7 @@ struct SpecChartXLabel {
 /// touch. Else as the web and Android's chartXLabels: one per 55pt at most and
 /// always the last, the one before it dropped when the two touch. Wider labels
 /// (a full date) thin further, until none do.
-func specChartXLabels(_ widths: [CGFloat], plotWidth: CGFloat, chartWidth: CGFloat) -> [SpecChartXLabel] {
+func specChartXLabels(_ widths: [CGFloat], plotWidth: CGFloat, chartWidth: CGFloat, every: Int = 0) -> [SpecChartXLabel] {
     let count = widths.count
     guard count > 0, plotWidth > 0 else { return [] }
     let labels = widths.enumerated().map { i, full in
@@ -486,6 +505,8 @@ func specChartXLabels(_ widths: [CGFloat], plotWidth: CGFloat, chartWidth: CGFlo
         let middle = plotWidth / CGFloat(count) * (CGFloat(i) + 0.5)
         return SpecChartXLabel(index: i, width: w, shift: min(max(middle, w / 2), chartWidth - w / 2) - middle)
     }
+    // xLabelEvery: exactly 0, every, 2 * every…, as the web's and Android's.
+    if every > 0 { return labels.filter { $0.index % every == 0 } }
     func touch(_ a: Int, _ b: Int) -> Bool {
         let apart = plotWidth / CGFloat(count) * CGFloat(b - a) + labels[b].shift - labels[a].shift
         return apart < (labels[a].width + labels[b].width) / 2 + 4

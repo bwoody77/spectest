@@ -566,7 +566,8 @@ struct FeatureTestView: View {
             yMin: nil, yMax: nil,
             connectNulls: false as? Bool ?? false,
             colorKey: specString(""),
-            formatX: specString(""), formatY: specString("")
+            formatX: specString(""), formatY: specString(""),
+            xLabelEvery: Int(specChartNumber(0) ?? 0), yTicks: specString("")
           )
           Text(verbatim: specString("Supported types: line · bar · area · pie · donut"))
             .font(.footnote)
