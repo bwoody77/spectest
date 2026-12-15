@@ -1381,7 +1381,7 @@ struct SpecSnackbar: View {
     #if canImport(UIKit)
     private func publish() {
         if closed { return }
-        SpecSnackbarPresenter.show(token, bar, centered: centered, lift: lift)
+        SpecSnackbarPresenter.show(token, AnyView(bar), announce: message, align: centered ? .center : .leading, lift: lift)
     }
     private var lift: CGFloat { CGFloat(specDouble(above)) }
     #endif
@@ -1389,14 +1389,20 @@ struct SpecSnackbar: View {
 
 #if canImport(UIKit)
 /// The Snackbar's window: exactly the bar's frame, above the app's window
-/// (sheets included), so the screen around it keeps its taps.
+/// (sheets included), so the screen around it keeps its taps. A ToastHost's
+/// cards use it too (bwoody77/menu#5).
 @MainActor
 enum SpecSnackbarPresenter {
+    /// Where the bar sits across the screen.
+    enum Align { case leading, center, trailing }
+
     private static var window: UIWindow?
-    private static var host: UIHostingController<SpecSnackbarBar>?
+    private static var host: UIHostingController<AnyView>?
     private static var owner: UUID?
 
-    static func show(_ id: UUID, _ bar: SpecSnackbarBar, centered: Bool, lift: CGFloat) {
+    /// `maxWidth`: the bar's widest (the Snackbar's 560 pt; nil, the screen's
+    /// width less 16 pt each side).
+    static func show(_ id: UUID, _ bar: AnyView, announce: String, align: Align, lift: CGFloat, maxWidth: CGFloat? = 560) {
         guard let scene = UIApplication.shared.connectedScenes
             .compactMap({ $0 as? UIWindowScene })
             .first(where: { $0.activationState == .foregroundActive })
@@ -1422,14 +1428,14 @@ enum SpecSnackbarPresenter {
             host = h
             w.rootViewController = h
         }
-        place(w, in: scene, centered: centered, lift: lift)
+        place(w, in: scene, align: align, lift: lift, maxWidth: maxWidth)
         w.isHidden = false
         if fresh {
             let reduce = UIAccessibility.isReduceMotionEnabled
             w.alpha = 0
             w.transform = reduce ? .identity : CGAffineTransform(translationX: 0, y: 24)
             UIView.animate(withDuration: 0.22) { w.alpha = 1; w.transform = .identity }
-            UIAccessibility.post(notification: .announcement, argument: bar.message)
+            UIAccessibility.post(notification: .announcement, argument: announce)
         }
     }
 
@@ -1443,7 +1449,7 @@ enum SpecSnackbarPresenter {
 
     /// 16 pt in from each side and 16 pt above whatever the bottom edge
     /// holds: a visible tab bar's top, else the safe area's bottom.
-    private static func place(_ w: UIWindow, in scene: UIWindowScene, centered: Bool, lift: CGFloat) {
+    private static func place(_ w: UIWindow, in scene: UIWindowScene, align: Align, lift: CGFloat, maxWidth: CGFloat?) {
         guard let h = host else { return }
         let appWindow = scene.windows.first(where: { $0.isKeyWindow && $0 !== w })
             ?? scene.windows.first(where: { $0 !== w && !$0.isHidden && $0.windowLevel == .normal })
@@ -1452,10 +1458,16 @@ enum SpecSnackbarPresenter {
         if let root = appWindow, let bar = visibleTabBar(in: root) {
             floor = min(floor, bar.convert(bar.bounds, to: root).minY)
         }
-        let width = min(screen.width - 32, 560)
+        let width = min(screen.width - 32, maxWidth ?? .greatestFiniteMagnitude)
         let size = h.sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude))
         let height = max(ceil(size.height), 44)
-        w.frame = CGRect(x: centered ? screen.midX - width / 2 : screen.minX + 16, y: floor - 16 - lift - height, width: width, height: height)
+        let x: CGFloat
+        switch align {
+        case .leading: x = screen.minX + 16
+        case .center: x = screen.midX - width / 2
+        case .trailing: x = screen.maxX - 16 - width
+        }
+        w.frame = CGRect(x: x, y: floor - 16 - lift - height, width: width, height: height)
     }
 
     private static func visibleTabBar(in v: UIView) -> UITabBar? {
@@ -1469,6 +1481,154 @@ enum SpecSnackbarPresenter {
     }
 }
 #endif
+
+/// A ToastHost's card (toast.spec's ToastCard): the tone's icon, the message
+/// and its detail line, the action and a ✕, on the tone's tint.
+struct SpecToastCard: View {
+    let message: String
+    let detail: String
+    let severity: String
+    let actionLabel: String
+    let onAction: @MainActor () -> Void
+    let onDismiss: @MainActor () -> Void
+
+    /// The web's semantic colours: background, border and text.
+    private var tone: (bg: Color, border: Color, fg: Color, icon: String) {
+        switch severity {
+        case "success": return (Color(hex: "#ecfdf5"), Color(hex: "#10b981"), Color(hex: "#047857"), "checkmark")
+        case "error": return (Color(hex: "#fef2f2"), Color(hex: "#dc2626"), Color(hex: "#b91c1c"), "exclamationmark.triangle")
+        case "warning": return (Color(hex: "#fffbeb"), Color(hex: "#f59e0b"), Color(hex: "#b45309"), "exclamationmark.triangle")
+        default: return (Color(hex: "#eff6ff"), Color(hex: "#3fa1ff"), Color(hex: "#1d4ed8"), "info.circle")
+        }
+    }
+
+    var body: some View {
+        let t = tone
+        HStack(spacing: 12) {
+            Image(systemName: t.icon).font(.subheadline.weight(.semibold)).foregroundStyle(t.fg)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: message).font(.subheadline.weight(.semibold)).foregroundStyle(t.fg)
+                    .fixedSize(horizontal: false, vertical: true)
+                if !detail.isEmpty {
+                    Text(verbatim: detail).font(.caption).foregroundStyle(t.fg)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if !actionLabel.isEmpty {
+                Button(action: { onAction() }) {
+                    Text(verbatim: actionLabel).font(.subheadline.weight(.semibold)).foregroundStyle(Color.primary)
+                        .padding(.horizontal, 12)
+                        .frame(minHeight: 32)
+                        .background(Color.white, in: RoundedRectangle(cornerRadius: 8))
+                        .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Color.black.opacity(0.15), lineWidth: 1))
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.borderless)
+            }
+            Button(action: { onDismiss() }) {
+                Image(systemName: "xmark").font(.footnote.weight(.semibold)).foregroundStyle(t.fg.opacity(0.8))
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel(Text(verbatim: "Dismiss"))
+        }
+        .padding(.leading, 16)
+        .padding(.trailing, 4)
+        .padding(.vertical, 4)
+        .background(t.bg, in: RoundedRectangle(cornerRadius: 10))
+        .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(t.border, lineWidth: 1))
+        .shadow(color: Color(red: 14 / 255, green: 22 / 255, blue: 38 / 255).opacity(0.16), radius: 12, y: 8)
+        .environment(\.colorScheme, .light)
+    }
+}
+
+/// A ToastHost's cards, newest last, 8 pt apart.
+struct SpecToastStack: View {
+    let items: [[String: Any]]
+    let onAction: @MainActor (String) -> Void
+    let onDismiss: @MainActor (String) -> Void
+
+    var body: some View {
+        VStack(spacing: 8) {
+            ForEach(Array(items.enumerated()), id: \.offset) { _, t in
+                let id = specString(t["id"] ?? "")
+                SpecToastCard(message: specString(t["message"] ?? ""), detail: specString(t["detail"] ?? ""),
+                              severity: specString(t["severity"] ?? "info"), actionLabel: specString(t["actionLabel"] ?? ""),
+                              onAction: { onAction(id) }, onDismiss: { onDismiss(id) })
+            }
+        }
+    }
+}
+
+/// ToastHost (toast.spec) on iOS (bwoody77/menu#5). The web's host is a
+/// `position: fixed` stack at the bottom of the window; mounted inside a page
+/// here, its body drew the cards in the page's flow. This draws nothing where
+/// it is mounted and puts the cards in the Snackbar's window, above the tab
+/// bar or the home indicator, `liftAbove` higher: across the screen for
+/// 'wide', else at most 400 pt at the right (or the left). As on the web,
+/// `message` is one card with id 'single', else `toasts` ({ id, message,
+/// detail, severity, actionLabel }); the action and the ✕ raise `action` and
+/// `dismiss` with the card's id, and the page clears the message.
+struct SpecToastHost: View {
+    var message: Any? = ""
+    var detail: Any? = ""
+    var severity: Any? = "info"
+    var toasts: Any? = nil
+    var liftAbove: Any? = 0
+    var anchor: Any? = "right"
+    var actionLabel: Any? = ""
+    var onDispatch: ((Any?, Any?) -> Void)? = nil
+    @State private var token = UUID()
+
+    private var items: [[String: Any]] {
+        let m = specString(_unwrapOptional(message) ?? "")
+        if !m.isEmpty {
+            return [["id": "single", "message": m, "detail": specString(_unwrapOptional(detail) ?? ""),
+                     "severity": specString(_unwrapOptional(severity) ?? "info"),
+                     "actionLabel": specString(_unwrapOptional(actionLabel) ?? "")]]
+        }
+        return specArr(toasts).compactMap { $0 as? [String: Any] }
+    }
+
+    /// What a redraw is keyed on: the cards' words, the anchor and the lift.
+    private var key: String {
+        items.map { t in ["id", "message", "detail", "severity", "actionLabel"].map { specString(t[$0] ?? "") }.joined(separator: "\u{1F}") }
+            .joined(separator: "\u{1E}") + "|" + specString(_unwrapOptional(anchor) ?? "") + "|" + specString(_unwrapOptional(liftAbove) ?? 0)
+    }
+
+    private var stack: SpecToastStack {
+        SpecToastStack(items: items,
+                       onAction: { id in onDispatch?("action", [id] as [Any]) },
+                       onDismiss: { id in onDispatch?("dismiss", [id] as [Any]) })
+    }
+
+    var body: some View {
+        #if canImport(UIKit)
+        Color.clear.frame(width: 0, height: 0)
+            .accessibilityHidden(true)
+            .onAppear { publish() }
+            .onChange(of: key) { _, _ in publish() }
+            .onDisappear { SpecSnackbarPresenter.hide(token) }
+        #else
+        stack
+        #endif
+    }
+
+    #if canImport(UIKit)
+    private func publish() {
+        let shown = items
+        if shown.isEmpty { SpecSnackbarPresenter.hide(token); return }
+        let a = specString(_unwrapOptional(anchor) ?? "right")
+        SpecSnackbarPresenter.show(token, AnyView(stack), announce: specString(shown[0]["message"] ?? ""),
+                                   align: a == "left" || a == "wide" ? .leading : .trailing,
+                                   lift: CGFloat(specDouble(liftAbove)), maxWidth: a == "wide" ? nil : 400)
+    }
+    #endif
+}
 
 // MARK: - Native Status/Priority Pills
 
@@ -2980,6 +3140,11 @@ private func specAvatarDevPick() -> String? {
     if v != "1", let ui = UIImage(contentsOfFile: v), let up = specAvatarUpright(ui, maxEdge: 4096) {
         return specAvatarJpegDataUrl(up, 0.92)
     }
+    return specAvatarJpegDataUrl(specDevTestCard(), 0.92)
+}
+
+/// SPEC_DEV_PICK_IMAGE=1's picture: a 1200 x 800 card with a marker in each corner.
+func specDevTestCard() -> UIImage {
     let size = CGSize(width: 1200, height: 800)
     let fmt = UIGraphicsImageRendererFormat()
     fmt.scale = 1
@@ -2996,7 +3161,7 @@ private func specAvatarDevPick() -> String? {
         UIColor(red: 0.95, green: 0.79, blue: 0.65, alpha: 1).setFill()
         ctx.cgContext.fillEllipse(in: CGRect(x: 500, y: 250, width: 200, height: 200))
     }
-    return specAvatarJpegDataUrl(ui, 0.92)
+    return ui
 }
 #endif
 
@@ -8117,12 +8282,18 @@ func specWireVideoClip(_ id: Any?) -> Bool { false }
 /// SendEmailDialog's "Attach a file" is the first caller.
 #if canImport(UIKit)
 func specPickFiles(_ accept: Any? = nil) async -> Any? {
-    await withCheckedContinuation { (k: CheckedContinuation<Any?, Never>) in
+    await specPickDocuments(specString(_unwrapOptional(accept) ?? ""), 1)
+}
+
+/// The document picker: up to `limit` files (0: no limit), each as
+/// specPickedFile answers it, `[]` when the person backed out.
+func specPickDocuments(_ accept: String, _ limit: Int) async -> [Any?] {
+    await withCheckedContinuation { (k: CheckedContinuation<[Any?], Never>) in
         Task { @MainActor in
-            guard let host = specAvatarTopViewController() else { k.resume(returning: [Any?]()); return }
-            let picker = UIDocumentPickerViewController(forOpeningContentTypes: specAcceptContentTypes(specString(_unwrapOptional(accept) ?? "")), asCopy: true)
-            picker.allowsMultipleSelection = false
-            let delegate = SpecFilePickDelegate { files in k.resume(returning: files) }
+            guard let host = specAvatarTopViewController() else { k.resume(returning: []); return }
+            let picker = UIDocumentPickerViewController(forOpeningContentTypes: specAcceptContentTypes(accept), asCopy: true)
+            picker.allowsMultipleSelection = limit != 1
+            let delegate = SpecFilePickDelegate(limit: limit) { files in k.resume(returning: files) }
             picker.delegate = delegate
             host.present(picker, animated: true)
             // A swipe down closes it without a cancel: that answers nothing too.
@@ -8151,6 +8322,18 @@ func specAcceptContentTypes(_ accept: String) -> [UTType] {
     return types.isEmpty ? [.item] : types
 }
 
+/// Does `accept` take pictures and nothing else ("image/*", "image/png,.jpg")?
+/// Then FileUpload opens the photo library rather than the document picker.
+func specAcceptIsImagesOnly(_ accept: String) -> Bool {
+    let rules = accept.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces).lowercased() }.filter { !$0.isEmpty }
+    if rules.isEmpty { return false }
+    return rules.allSatisfy { r in
+        if r.hasPrefix("image/") { return true }
+        if r.hasPrefix("."), let t = UTType(filenameExtension: String(r.dropFirst())) { return t.conforms(to: .image) }
+        return false
+    }
+}
+
 /// A picked file as a handler reads it, the web's File fields plus `uri`.
 func specPickedFile(_ url: URL) -> [String: Any?] {
     let values = try? url.resourceValues(forKeys: [.fileSizeKey, .contentTypeKey])
@@ -8161,11 +8344,13 @@ func specPickedFile(_ url: URL) -> [String: Any?] {
 @MainActor
 private final class SpecFilePickDelegate: NSObject, UIDocumentPickerDelegate, UIAdaptivePresentationControllerDelegate {
     private var retain: SpecFilePickDelegate?
+    private let limit: Int
     private let done: ([Any?]) -> Void
-    init(done: @escaping ([Any?]) -> Void) { self.done = done; super.init(); retain = self }
+    init(limit: Int, done: @escaping ([Any?]) -> Void) { self.limit = limit; self.done = done; super.init(); retain = self }
 
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-        finish(urls.prefix(1).map { specPickedFile($0) as Any? })
+        let kept = limit > 0 ? Array(urls.prefix(limit)) : urls
+        finish(kept.map { specPickedFile($0) as Any? })
     }
     func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) { finish([]) }
     func presentationControllerDidDismiss(_ presentationController: UIPresentationController) { finish([]) }
@@ -8176,9 +8361,191 @@ private final class SpecFilePickDelegate: NSObject, UIDocumentPickerDelegate, UI
         retain = nil
     }
 }
+
+/// The photo library (PHPicker), up to `limit` pictures at once (0: no limit),
+/// in the order they were tapped. PHPicker runs outside the app, so it needs no
+/// photo permission and asks for none; only the chosen pictures reach the app.
+/// Each comes back upright, at most 2048 px on its longer side, as a JPEG in
+/// the app's tmp (`{ name, type: 'image/jpeg', size, uri }`), so a 48 MP photo
+/// or a HEIC goes up as a JPEG of a few hundred KB (bwoody77/menu#5). `[]` when
+/// the person cancels.
+func specPickPhotos(_ limit: Int) async -> [Any?] {
+    #if DEBUG
+    if let dev = specDevPickPhotos(limit) { return dev }
+    #endif
+    return await withCheckedContinuation { (k: CheckedContinuation<[Any?], Never>) in
+        Task { @MainActor in
+            guard let host = specAvatarTopViewController() else { k.resume(returning: []); return }
+            var config = PHPickerConfiguration()
+            config.filter = .images
+            config.selectionLimit = limit
+            config.selection = .ordered
+            let picker = PHPickerViewController(configuration: config)
+            let delegate = SpecPhotosPickDelegate { files in k.resume(returning: files) }
+            picker.delegate = delegate
+            host.present(picker, animated: true)
+            picker.presentationController?.delegate = delegate
+        }
+    }
+}
+
+/// A picked picture as the JPEG file FileUpload hands on (specPickPhotos).
+func specPhotoJpegFile(_ ui: UIImage, name: String) -> [String: Any]? {
+    guard let up = specAvatarUpright(ui, maxEdge: 2048), let data = up.jpegData(compressionQuality: 0.85) else { return nil }
+    let dir = FileManager.default.temporaryDirectory.appendingPathComponent("spec-picked", isDirectory: true)
+    try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+    let url = dir.appendingPathComponent(UUID().uuidString + ".jpg")
+    do { try data.write(to: url) } catch { return nil }
+    let stem = (name as NSString).deletingPathExtension
+    return ["name": (stem.isEmpty ? "photo" : stem) + ".jpg", "type": "image/jpeg", "size": Double(data.count), "uri": url.absoluteString]
+}
+
+@MainActor
+private final class SpecPhotosPickDelegate: NSObject, PHPickerViewControllerDelegate, UIAdaptivePresentationControllerDelegate {
+    private var retain: SpecPhotosPickDelegate?
+    private let done: ([Any?]) -> Void
+    init(done: @escaping ([Any?]) -> Void) { self.done = done; super.init(); retain = self }
+
+    func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
+        picker.dismiss(animated: true)
+        let items = results.map(\.itemProvider)
+        Task { @MainActor in
+            var files: [Any?] = []
+            for (i, item) in items.enumerated() {
+                if let f = await Self.load(item, i) { files.append(f) }
+            }
+            self.finish(files)
+        }
+    }
+    func presentationControllerDidDismiss(_ presentationController: UIPresentationController) { finish([]) }
+
+    private static func load(_ item: NSItemProvider, _ index: Int) async -> [String: Any]? {
+        guard item.canLoadObject(ofClass: UIImage.self) else { return nil }
+        let ui: UIImage? = await withCheckedContinuation { (k: CheckedContinuation<UIImage?, Never>) in
+            item.loadObject(ofClass: UIImage.self) { obj, _ in k.resume(returning: obj as? UIImage) }
+        }
+        guard let ui else { return nil }
+        let name = item.suggestedName ?? ""
+        return specPhotoJpegFile(ui, name: name.isEmpty ? "photo-\(index + 1)" : name)
+    }
+
+    // Once: the await resumes one time, whichever way the picker closed.
+    private func finish(_ files: [Any?]) {
+        guard retain != nil else { return }
+        done(files)
+        retain = nil
+    }
+}
+
+#if DEBUG
+/// A headless run cannot tap a photo in PHPicker. SPEC_DEV_PICK_IMAGE answers
+/// for it, as for AvatarPicker: "1" is the test card, else image paths split by
+/// commas, each one picture.
+private func specDevPickPhotos(_ limit: Int) -> [Any?]? {
+    guard let v = ProcessInfo.processInfo.environment["SPEC_DEV_PICK_IMAGE"], !v.isEmpty else { return nil }
+    let images: [(UIImage, String)] = v == "1"
+        ? [(specDevTestCard(), "test-card")]
+        : v.split(separator: ",").compactMap { p in
+            let path = String(p).trimmingCharacters(in: .whitespaces)
+            return UIImage(contentsOfFile: path).map { ($0, (path as NSString).lastPathComponent) }
+        }
+    let files = images.compactMap { specPhotoJpegFile($0.0, name: $0.1) as Any? }
+    return limit > 0 ? Array(files.prefix(limit)) : files
+}
+#endif
+
+/// What FileUpload's row opens on iOS: the photo library when `accept` takes
+/// only pictures, else the document picker. One file unless `multiple`, and
+/// then at most `maxFiles` (none given: no limit).
+func specPickUploadFiles(_ accept: Any?, _ multiple: Any?, _ maxFiles: Any?) async -> [Any?] {
+    let rule = specString(_unwrapOptional(accept) ?? "")
+    let most = specNum(maxFiles)
+    let limit = !specTruthy(multiple) ? 1 : (most.isFinite && most >= 1 ? Int(most) : 0)
+    if specAcceptIsImagesOnly(rule) { return await specPickPhotos(limit) }
+    return await specPickDocuments(rule, limit)
+}
 #else
 func specPickFiles(_ accept: Any? = nil) async -> Any? { [Any?]() }
+func specPickUploadFiles(_ accept: Any?, _ multiple: Any?, _ maxFiles: Any?) async -> [Any?] { [] }
 #endif
+
+/// The web's FileUpload (file-upload.ts) on iOS (bwoody77/menu#5): its row,
+/// a dashed box with the label (and in `compact` a picture glyph beside it),
+/// as a button that opens specPickUploadFiles. A pick sends `filesSelected`,
+/// `change` and `filesAdded` with the files that fit `maxSize`, each
+/// `{ name, type, size, uri }`; nothing is sent when none was picked. It keeps
+/// no list of its own (the page shows what it does with them), so
+/// `filesSelected` carries only this pick, where the web's carries its list.
+/// `maxFiles` is the photo library's limit; the browser's picker has none.
+struct SpecFileUpload: View {
+    var accept: Any? = ""
+    var multiple: Any? = false
+    var maxSize: Any? = nil
+    var label: Any? = nil
+    var disabled: Any? = false
+    var compact: Any? = false
+    var maxFiles: Any? = nil
+    var onDispatch: ((Any?, Any?) -> Void)? = nil
+
+    @State private var busy = false
+
+    private var isCompact: Bool { specTruthy(compact) }
+    private var isDisabled: Bool { specTruthy(disabled) }
+    private var words: String {
+        let l = specString(_unwrapOptional(label) ?? "")
+        return l.isEmpty ? "Choose files" : l
+    }
+    /// file-upload.ts's zone border: rgba(128,138,153,0.55), dashed while it can be used.
+    private var edge: some View {
+        RoundedRectangle(cornerRadius: 10).strokeBorder(
+            Color(red: 128 / 255, green: 138 / 255, blue: 153 / 255).opacity(0.55),
+            style: StrokeStyle(lineWidth: isCompact ? 1 : 2, dash: isDisabled ? [] : [5, 4]))
+    }
+
+    var body: some View {
+        Button { Task { await pick() } } label: {
+            Group {
+                if isCompact {
+                    HStack(spacing: 10) {
+                        Image(systemName: "photo").font(.system(size: 17)).opacity(0.7)
+                        Text(words).font(.system(size: 13, weight: .semibold)).multilineTextAlignment(.leading)
+                        Spacer(minLength: 0)
+                        if busy { ProgressView().controlSize(.small) }
+                    }
+                    .padding(.vertical, 12).padding(.horizontal, 14)
+                } else {
+                    VStack(spacing: 6) {
+                        Image(systemName: "folder").font(.system(size: 20))
+                        Text(words).font(.system(size: 13, weight: .semibold)).multilineTextAlignment(.center)
+                        if busy { ProgressView().controlSize(.small) }
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 22).padding(.horizontal, 16)
+                }
+            }
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
+            .overlay(edge)
+        }
+        .buttonStyle(.plain)
+        .disabled(isDisabled || busy)
+        .opacity(isDisabled ? 0.55 : 1)
+        .accessibilityLabel(words)
+    }
+
+    @MainActor private func pick() async {
+        if busy || isDisabled { return }
+        busy = true
+        let picked = await specPickUploadFiles(accept, multiple, maxFiles)
+        busy = false
+        let cap = specNum(maxSize)
+        let fits = picked.filter { f in !(cap.isFinite && cap > 0) || specNum(specGet(f, "size")) <= cap }
+        if fits.isEmpty { return }
+        onDispatch?("filesSelected", [fits] as [Any])
+        onDispatch?("change", [fits] as [Any])
+        onDispatch?("filesAdded", [fits] as [Any])
+    }
+}
 
 struct FormErrorSummaryView: View {
     var firstField: Any? = nil
