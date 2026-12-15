@@ -53,7 +53,7 @@ struct FABView: View {
               if !specString(vm.icon).trimmingCharacters(in: .whitespaces).isEmpty {
                 Image(systemName: specIconName(specString(vm.icon)))
                   .font(.system(size: specPx(vm.iconSize)))
-                  .foregroundStyle(Color(hex: "white" as? String ?? "transparent"))
+                  .foregroundStyle(ThemeManager.shared.color("on-interactive"))
                   .frame(minHeight: specPx(vm.iconSize))
               }
             }
@@ -61,7 +61,7 @@ struct FABView: View {
             Text(verbatim: specString(vm.label))
               .font(.body)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-md-strong-fontWeight")))
-              .foregroundStyle(Color.white)
+              .foregroundStyle(ThemeManager.shared.color("on-interactive"))
             }
           }
           .padding(specBorderWidth("none"))
@@ -70,7 +70,7 @@ struct FABView: View {
           .specFrameWidth((specNeq(vm.label, "") ? "auto" : vm.btnSize), alignment: .center)
           .specFrameHeight(specPx(vm.btnSize), alignment: .center)
           .frame(minWidth: specPx(vm.btnSize), alignment: .center)
-          .background(ThemeManager.shared.color("accent"), in: RoundedRectangle(cornerRadius: specPx((specNeq(vm.label, "") ? "28px" : "50%"))))
+          .background(ThemeManager.shared.color("interactive"), in: RoundedRectangle(cornerRadius: specPx((specNeq(vm.label, "") ? "28px" : "50%"))))
           .specBorderAll("none", radius: specPx((specNeq(vm.label, "") ? "28px" : "50%")))
           .specBoxShadow(ThemeManager.shared.rawToken("elevation-raised"), radius: specPx((specNeq(vm.label, "") ? "28px" : "50%")))
           .hoverEffect(.highlight)
