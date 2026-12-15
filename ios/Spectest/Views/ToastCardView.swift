@@ -102,7 +102,6 @@ struct ToastCardView: View {
                 .fixedSize(horizontal: true, vertical: false)
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(ThemeManager.shared.color("interactive"))
-                .frame(maxWidth: .infinity)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
                 .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
