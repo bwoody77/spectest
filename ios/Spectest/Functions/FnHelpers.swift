@@ -4711,8 +4711,7 @@ func cancelBuilderPreview(_ args: Any...) {}
 func saveBuilderAsTheme(_ args: Any...) {}
 /// theme-builder.js's builderField(name) reads the web theme registry, which
 /// iOS lacks, so each ThemeBuilder field starts at its default here, as
-/// BUILDER_FIELD_DEFAULTS in packages/theme-builder/theme-fields.js lists them
-/// (spectest's copy adds motionPreset and shadowPreset).
+/// BUILDER_FIELD_DEFAULTS in packages/theme-builder/theme-fields.js lists them.
 func builderField(_ args: Any...) -> Any {
     switch args.first as? String ?? "" {
     case "primaryHex": return "#1677ff"
