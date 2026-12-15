@@ -1277,8 +1277,10 @@ struct SpecBusyConfirmPanel: View {
 
 /// The web Snackbar's bar: rgb(30, 30, 30), 8 pt corners, the message in
 /// white, `actionLabel` in white at semibold (the theme's accent may not read
-/// on that ground), and a × at 70% white unless `dismissible` is false. Both
-/// have a 44 pt touch box inside a bar no taller than its text asks. No
+/// on that ground) inside a 32 pt outline of 50% white with 8 pt corners, so
+/// it reads as a button (spec#550), and a × at 70% white, with no outline,
+/// unless `dismissible` is false. Both have a 44 pt touch box inside a bar no
+/// taller than its text asks. No
 /// severity icon: that is the Toast's look, which iOS drew here before.
 struct SpecSnackbarBar: View {
     let message: String
@@ -1295,7 +1297,9 @@ struct SpecSnackbarBar: View {
             if !actionLabel.isEmpty {
                 Button(action: { onAction() }) {
                     Text(verbatim: actionLabel).font(.subheadline.weight(.semibold)).foregroundStyle(Color.white)
-                        .padding(.horizontal, 8)
+                        .padding(.horizontal, 12)
+                        .frame(minHeight: 32)
+                        .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Color.white.opacity(0.5), lineWidth: 1))
                         .frame(minWidth: 44, minHeight: 44)
                         .contentShape(Rectangle())
                 }
