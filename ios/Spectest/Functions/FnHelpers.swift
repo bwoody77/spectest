@@ -8984,6 +8984,8 @@ func specButtonStroke(_ variant: String) -> Color {
     case "destructive-outline": return ThemeManager.shared.color("destructive")
     case "outline": return ThemeManager.shared.color("interactive").opacity(0.35)
     case "primary-outline": return ThemeManager.shared.color("interactive")
+    // The web's borders.default edge (spec#554), as the static secondary draws.
+    case "secondary": return ThemeManager.shared.color("border")
     default: return .clear
     }
 }

@@ -100,12 +100,13 @@ struct ToastCardView: View {
               }
                 .lineLimit(1)
                 .fixedSize(horizontal: true, vertical: false)
-                .font(.subheadline.weight(.medium))
+                .font(.footnote.weight(.medium))
                 .foregroundStyle(ThemeManager.shared.color("interactive"))
-                .padding(.horizontal, 16)
-                .padding(.vertical, 8)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 4)
                 .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
                 .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
+                .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("border"), lineWidth: 1))
             }
           }
         }
@@ -114,7 +115,7 @@ struct ToastCardView: View {
         Button(action: { specClick { Task { @MainActor in await vm.dispatch("dismiss") } } }) {
           Image(systemName: specIconName(specString("x")))
             .accessibilityLabel(specString("Dismiss"))
-            .font(.subheadline.weight(.medium))
+            .font(.footnote.weight(.medium))
             .foregroundStyle(ThemeManager.shared.color("interactive"))
             .padding(.horizontal, 9)
             .padding(.vertical, 9)

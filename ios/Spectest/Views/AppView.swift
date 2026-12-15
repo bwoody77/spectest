@@ -223,6 +223,7 @@ struct AppView: View {
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
                   .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
+                  .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("border"), lineWidth: 1))
               }
               Button(action: { specClick { Task { @MainActor in await vm.openThemeBuilder() } } }) {
                 Text(specString("Build Theme"))
@@ -234,6 +235,7 @@ struct AppView: View {
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
                   .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
+                  .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("border"), lineWidth: 1))
               }
               Text(verbatim: specString("en"))
                 .fixedSize(horizontal: false, vertical: true)
@@ -743,6 +745,7 @@ struct AppView: View {
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
                   .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
+                  .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("border"), lineWidth: 1))
               }
             }
             .padding(.top, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))

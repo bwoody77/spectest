@@ -265,10 +265,10 @@ struct ThemePreviewView: View {
               Text(specString(specAdd("Mode: ", vm.treeExpandMode)))
                 .lineLimit(1)
                 .fixedSize(horizontal: true, vertical: false)
-                .font(.subheadline.weight(.medium))
+                .font(.footnote.weight(.medium))
                 .foregroundStyle(ThemeManager.shared.color("interactive"))
-                .padding(.horizontal, 16)
-                .padding(.vertical, 8)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 4)
                 .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("interactive").opacity(0.35), lineWidth: 1))
             }
             if specNeq(vm.treeSelectedName, "") {
@@ -343,6 +343,7 @@ struct ThemePreviewView: View {
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
                   .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
+                  .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("border"), lineWidth: 1))
               }
             }
           }
@@ -425,6 +426,7 @@ struct ThemePreviewView: View {
                       .padding(.vertical, 8)
                       .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
                       .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
+                      .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("border"), lineWidth: 1))
                   }
                   Button(action: {  }) {
                     Text(specString("Ghost"))
@@ -1315,6 +1317,7 @@ struct ThemePreviewView: View {
                       .padding(.vertical, 8)
                       .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
                       .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
+                      .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("border"), lineWidth: 1))
                   }
                 }
               }
@@ -1384,6 +1387,7 @@ struct ThemePreviewView: View {
                     .padding(.vertical, 8)
                     .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
                     .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
+                    .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("border"), lineWidth: 1))
                 }
               }
 
@@ -1567,6 +1571,7 @@ struct ThemePreviewView: View {
                 .padding(.vertical, 8)
                 .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
                 .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
+                .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("border"), lineWidth: 1))
             }
             Button(action: { specClick { Task { @MainActor in await vm.nextStepper2() } } }) {
               Text(specString("Next Step"))
@@ -1672,6 +1677,7 @@ struct ThemePreviewView: View {
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
                   .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
+                  .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("border"), lineWidth: 1))
               }
             }
             .help(specString("Top tooltip"))
@@ -1687,6 +1693,7 @@ struct ThemePreviewView: View {
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
                   .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
+                  .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("border"), lineWidth: 1))
               }
             }
             .help(specString("Bottom tooltip"))
@@ -1702,6 +1709,7 @@ struct ThemePreviewView: View {
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
                   .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
+                  .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("border"), lineWidth: 1))
               }
             }
             .help(specString("Left tooltip"))
@@ -1717,6 +1725,7 @@ struct ThemePreviewView: View {
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
                   .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
+                  .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("border"), lineWidth: 1))
               }
             }
             .help(specString("Right tooltip"))
@@ -1749,6 +1758,7 @@ struct ThemePreviewView: View {
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
                   .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
+                  .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("border"), lineWidth: 1))
               }
             }, content: {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
@@ -1776,6 +1786,7 @@ struct ThemePreviewView: View {
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
                   .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
+                  .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("border"), lineWidth: 1))
               }
             }, content: {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
@@ -1819,6 +1830,7 @@ struct ThemePreviewView: View {
               .padding(.vertical, 8)
               .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
               .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
+              .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("border"), lineWidth: 1))
           }
           CommandPaletteView(commands: [["id": "new" as Any, "label": "New File" as Any, "shortcut": "Ctrl+N" as Any] as [String: Any], ["id": "open" as Any, "label": "Open File" as Any, "shortcut": "Ctrl+O" as Any] as [String: Any], ["id": "save" as Any, "label": "Save" as Any, "shortcut": "Ctrl+S" as Any] as [String: Any], ["id": "settings" as Any, "label": "Open Settings" as Any, "description": "Configure preferences" as Any] as [String: Any], ["id": "theme" as Any, "label": "Change Theme" as Any, "description": "Switch color theme" as Any] as [String: Any]] as [Any], open: vm.cmdPaletteOpen, onDispatch: { specEvent, specPayload in
             _ = specPayload

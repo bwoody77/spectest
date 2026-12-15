@@ -455,6 +455,7 @@ struct LayoutsDemoView: View {
                   .padding(.vertical, 8)
                   .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
                   .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
+                  .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("border"), lineWidth: 1))
               }
             }
 
@@ -683,6 +684,7 @@ struct LayoutsDemoView: View {
                           .padding(.vertical, 8)
                           .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 8))
                           .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
+                          .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("border"), lineWidth: 1))
                       }
                     }
                     .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
