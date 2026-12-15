@@ -4015,6 +4015,8 @@ func specIconName(_ lucide: String) -> String {
         "eye-off": "eye.slash.fill",
         "eye-closed": "eye.slash",
         "star": "star.fill",
+        "bookmark": "bookmark",
+        "bookmark-check": "bookmark.fill",
         "user": "person.fill",
         "globe": "globe",
         "info": "info.circle.fill",
@@ -8048,6 +8050,41 @@ func specWireHtmlFrame(_ id: Any?) -> Bool { false }
 /// and the alarm with it.
 func specCountdownBeep(_ unused: Any? = nil) { AudioServicesPlayAlertSound(SystemSoundID(1005)) }
 func specCountdownArm(_ unused: Any? = nil) {}
+
+/// date-utils.js's `parseDateInput`, `formatDateOutput` and `toISODate` on iOS
+/// (SWIFT_RUNTIME_EXTERNS, bwoody77/menu#25), the conversions a date field
+/// keeps an ISO day through. As the web: the format's YYYY / MM / DD say where
+/// each part is; the month is 0-based in the parts; a value that does not parse
+/// is nil (parseDateInput) or '' (toISODate). A part reads its leading digits,
+/// as JavaScript's parseInt does.
+fileprivate func specDatePart(_ chars: [Character], _ at: String.Index?, _ format: String, _ len: Int) -> Int? {
+    guard let at else { return nil }
+    let start = format.distance(from: format.startIndex, to: at)
+    guard start < chars.count else { return nil }
+    let digits = chars[start..<min(start + len, chars.count)].prefix { $0.isASCII && $0.isNumber }
+    return digits.isEmpty ? nil : Int(String(digits))
+}
+func specParseDateInput(_ str: Any?, _ format: Any?) -> Any? {
+    let s = specString(str), f = specString(format)
+    if s.isEmpty || f.isEmpty { return nil }
+    let chars = Array(s)
+    guard let y = specDatePart(chars, f.range(of: "YYYY")?.lowerBound, f, 4),
+          let m = specDatePart(chars, f.range(of: "MM")?.lowerBound, f, 2),
+          let d = specDatePart(chars, f.range(of: "DD")?.lowerBound, f, 2),
+          (1...12).contains(m), (1...31).contains(d) else { return nil }
+    return ["year": Double(y), "month": Double(m - 1), "day": Double(d)] as [String: Any]
+}
+func specFormatDateOutput(_ year: Any?, _ month: Any?, _ day: Any?, _ format: Any?) -> String {
+    let y = Int(specNum(year)), m = Int(specNum(month)) + 1, d = Int(specNum(day))
+    return specString(format)
+        .replacingOccurrences(of: "YYYY", with: String(format: "%04d", y))
+        .replacingOccurrences(of: "MM", with: String(format: "%02d", m))
+        .replacingOccurrences(of: "DD", with: String(format: "%02d", d))
+}
+func specToISODate(_ str: Any?, _ format: Any?) -> String {
+    guard let parts = specParseDateInput(str, format) else { return "" }
+    return specFormatDateOutput(specGet(parts, "year"), specGet(parts, "month"), specGet(parts, "day"), "YYYY-MM-DD")
+}
 
 /// VideoClip's `@extern { canPlayVideoClip, wireVideoClip }` from
 /// "@spec/components/video-clip.js" on iOS: there is no embedded web player, so
