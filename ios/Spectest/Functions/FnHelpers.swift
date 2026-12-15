@@ -4156,6 +4156,19 @@ func specIconName(_ lucide: String) -> String {
         // handle, and three columns side by side.
         "grip-vertical": "line.3.horizontal",
         "columns-3": "rectangle.split.3x1",
+        // Menu's Recipes and cooking pages (bwoody77/menu#25): a recipe with no
+        // picture, Sort, Start cooking, a step's timers and its voice line.
+        "arrow-up-down": "arrow.up.arrow.down",
+        "bell-ring": "bell.and.waves.left.and.right",
+        "chef-hat": "frying.pan",
+        "image-plus": "photo.badge.plus",
+        "mic-off": "mic.slash",
+        "music": "music.note",
+        "square-play": "play.rectangle",
+        "table": "tablecells",
+        "triangle-alert": "exclamationmark.triangle",
+        "utensils": "fork.knife",
+        "volume-2": "speaker.wave.2",
     ]
     // An unmapped name used to be returned verbatim. A lucide name is not an
     // SF Symbol, so Image(systemName:) drew NOTHING — the charter login's icon
