@@ -6,6 +6,7 @@ import Foundation
 import SwiftUI
 import PhotosUI
 import UniformTypeIdentifiers
+import AudioToolbox
 import os
 @_exported import SpecRuntime
 
@@ -8033,6 +8034,16 @@ private struct SpecEditableGridCell: View {
 /// a screen that asks shows its plain-text version (SendEmailDialog's preview).
 func specCanFrameHtml(_ unused: Any? = nil) -> Bool { false }
 func specWireHtmlFrame(_ id: Any?) -> Bool { false }
+
+/// CountdownTimer's `@extern { countdownBeep, countdownArm }` from
+/// "@spec/components/countdown-wire.js" on iOS (SWIFT_RUNTIME_EXTERNS,
+/// bwoody77/menu#17). The component calls countdownBeep every other second
+/// while its timer is up; here that is the system alert sound, which also
+/// vibrates an iPhone. iOS needs no unlock for it, so countdownArm does nothing.
+/// The tick stops when the timer's view disappears (its `_timers` are cleared),
+/// and the alarm with it.
+func specCountdownBeep(_ unused: Any? = nil) { AudioServicesPlayAlertSound(SystemSoundID(1005)) }
+func specCountdownArm(_ unused: Any? = nil) {}
 
 /// VideoClip's `@extern { canPlayVideoClip, wireVideoClip }` from
 /// "@spec/components/video-clip.js" on iOS: there is no embedded web player, so

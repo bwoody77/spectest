@@ -147,6 +147,7 @@ struct ToastHostView: View {
     }
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
+    .onDisappear { vm._timers.clearAll() }
     .onChange(of: specChangeKey(vm.assertiveText)) { _, _ in Task { @MainActor in await vm._specWatch_assertiveText() } }
     .task { await vm._specWatch_assertiveText() }
     .onChange(of: specChangeKey(vm.politeText)) { _, _ in Task { @MainActor in await vm._specWatch_politeText() } }
