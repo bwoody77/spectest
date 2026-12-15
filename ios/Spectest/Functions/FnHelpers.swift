@@ -8051,6 +8051,11 @@ func specWireHtmlFrame(_ id: Any?) -> Bool { false }
 func specCountdownBeep(_ unused: Any? = nil) { AudioServicesPlayAlertSound(SystemSoundID(1005)) }
 func specCountdownArm(_ unused: Any? = nil) {}
 
+/// anchored-menu.js's `@extern { menuFocusTrigger }` on iOS (SWIFT_RUNTIME_EXTERNS,
+/// bwoody77/menu#25): ListPanel hands the focus back to its trigger button when
+/// its panel closes, a DOM query. iOS has no DOM focus to move back.
+func specMenuFocusTrigger(_ unused: Any? = nil) {}
+
 /// date-utils.js's `parseDateInput`, `formatDateOutput` and `toISODate` on iOS
 /// (SWIFT_RUNTIME_EXTERNS, bwoody77/menu#25), the conversions a date field
 /// keeps an ISO day through. As the web: the format's YYYY / MM / DD say where
