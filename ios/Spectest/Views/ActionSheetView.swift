@@ -89,7 +89,7 @@ struct ActionSheetView: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .foregroundStyle(({ () -> Color in switch specString(specGet(action, "destructive")) {
 case specString(true): return Color(hex: "rgb(239, 68, 68)" as? String ?? "transparent")
-default: return ThemeManager.shared.color("accent")
+default: return ThemeManager.shared.color("interactive")
 } })())
                       Spacer(minLength: 0)
                     }
@@ -114,7 +114,7 @@ default: return ThemeManager.shared.color("accent")
                     .font(.body)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-strong-fontWeight")))
                     .fixedSize(horizontal: false, vertical: true)
-                    .foregroundStyle(ThemeManager.shared.color("accent"))
+                    .foregroundStyle(ThemeManager.shared.color("interactive"))
                   Spacer(minLength: 0)
                 }
                 .frame(maxWidth: .infinity)

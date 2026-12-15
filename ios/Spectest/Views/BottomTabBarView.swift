@@ -65,7 +65,7 @@ struct BottomTabBarView: View {
               .padding(specBorderWidth(specAdd("3px solid ", ThemeManager.shared.rawToken("surface"))))
               .frame(width: CGFloat(56), alignment: .center)
               .specFrameHeight(CGFloat(56), alignment: .center)
-              .background((specEq(vm.activeTab, specGet(tab, "id")) ? ThemeManager.shared.color("accent") : ThemeManager.shared.color("surface-hover")), in: RoundedRectangle(cornerRadius: CGFloat(999)))
+              .background((specEq(vm.activeTab, specGet(tab, "id")) ? ThemeManager.shared.color("interactive") : ThemeManager.shared.color("surface-hover")), in: RoundedRectangle(cornerRadius: CGFloat(999)))
               .clipShape(RoundedRectangle(cornerRadius: CGFloat(999)))
               .specBorderAll(specAdd("3px solid ", ThemeManager.shared.rawToken("surface")), radius: CGFloat(999))
               .specBoxShadow((specEq(vm.activeTab, specGet(tab, "id")) ? ThemeManager.shared.rawToken("elevation-floating") : ThemeManager.shared.rawToken("elevation-raised")), radius: CGFloat(999))
@@ -77,7 +77,7 @@ struct BottomTabBarView: View {
                   if !specString(specGet(tab, "icon")).trimmingCharacters(in: .whitespaces).isEmpty {
                     Image(systemName: specIconName(specString(specGet(tab, "icon"))))
                       .font(.system(size: specPx("22px")))
-                      .foregroundStyle((specEq(vm.activeTab, specGet(tab, "id")) ? ThemeManager.shared.color("accent") : ThemeManager.shared.color("text-tertiary")))
+                      .foregroundStyle((specEq(vm.activeTab, specGet(tab, "id")) ? ThemeManager.shared.color("interactive") : ThemeManager.shared.color("text-tertiary")))
                       .frame(minHeight: specPx("22px"))
                   }
                 }
@@ -102,7 +102,7 @@ struct BottomTabBarView: View {
                 .font(.caption2)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
                 .fixedSize(horizontal: false, vertical: true)
-                .foregroundStyle((specEq(vm.activeTab, specGet(tab, "id")) ? ThemeManager.shared.color("accent") : ThemeManager.shared.color("text-tertiary")))
+                .foregroundStyle((specEq(vm.activeTab, specGet(tab, "id")) ? ThemeManager.shared.color("interactive") : ThemeManager.shared.color("text-tertiary")))
               }
             }
             .padding(.top, specPx(ThemeManager.shared.rawToken("spacing-2")))
@@ -119,7 +119,7 @@ struct BottomTabBarView: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .frame(maxHeight: .infinity, alignment: .top)
-                    .background(ThemeManager.shared.color("accent"), in: RoundedRectangle(cornerRadius: CGFloat(1)))
+                    .background(ThemeManager.shared.color("interactive"), in: RoundedRectangle(cornerRadius: CGFloat(1)))
                     .clipShape(RoundedRectangle(cornerRadius: CGFloat(1)))
                     .specFullBasis()
                     }

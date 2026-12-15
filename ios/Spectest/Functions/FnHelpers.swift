@@ -3374,7 +3374,7 @@ struct SpecCarousel: View {
                 let active = i == current
                 let width: CGFloat = active ? 20 : 8
                 Capsule()
-                    .fill(active ? specThemeColor("accent", .accentColor) : specThemeColor("border-strong", Color(.systemGray3)))
+                    .fill(active ? specThemeColor("interactive", .accentColor) : specThemeColor("border-strong", Color(.systemGray3)))
                     .frame(width: width, height: 8)
                     .padding(.top, 8)
                     .frame(width: width + Self.dotGap, height: Self.dotHitHeight, alignment: .top)
@@ -4709,6 +4709,26 @@ func getTextSuggestion(_ args: Any...) -> Any { return "#333333" }
 func startBuilderPreview(_ args: Any...) {}
 func cancelBuilderPreview(_ args: Any...) {}
 func saveBuilderAsTheme(_ args: Any...) {}
+/// theme-builder.js's builderField(name) reads the web theme registry, which
+/// iOS lacks, so each ThemeBuilder field starts at its default here, as
+/// BUILDER_FIELD_DEFAULTS in packages/theme-builder/theme-fields.js lists them
+/// (spectest's copy adds motionPreset and shadowPreset).
+func builderField(_ args: Any...) -> Any {
+    switch args.first as? String ?? "" {
+    case "primaryHex": return "#1677ff"
+    case "bgHex": return "#ffffff"
+    case "surfaceHex": return "#f7f7f8"
+    case "surfaceRaisedHex": return "#ffffff"
+    case "borderHex": return "#dce0e5"
+    case "textPrimaryHex": return "#202732"
+    case "textSecondaryHex": return "#496183"
+    case "radiusPreset": return "default"
+    case "fontPreset": return "system"
+    case "motionPreset": return "normal"
+    case "shadowPreset": return "default"
+    default: return ""
+    }
+}
 func strangerThingsTransition(_ args: Any...) {}
 
 /// Safely convert Any/Optional to a display string, unwrapping optionals.
