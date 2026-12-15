@@ -76,7 +76,7 @@ export function startBuilderPreview(themeName) {
 }
 
 /**
- * One ThemeBuilder field's starting value ('primaryHex', 'radiusPreset', …),
+ * One ThemeBuilder field's starting value ('primaryHex', 'radiusPreset', ...),
  * read from the '__builder__' theme startBuilderPreview() copied, so the
  * builder opens on the theme it edits. Missing theme or token: the default.
  * ThemeBuilder's @state calls it, so it runs each time the builder mounts
