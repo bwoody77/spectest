@@ -1,6 +1,7 @@
 import Foundation
 
-func _tpTyped(_ raw: Any = Optional<Any>.none as Any) -> Any? {
+func _tpTyped(_ raw: Any = Optional<Any>.none as Any, _ tzOffset: Any = Optional<Any>.none as Any) -> Any? {
+  let tzOffset = specString(tzOffset)
   if specIsNil(raw) {
     return nil
   }
@@ -10,7 +11,7 @@ func _tpTyped(_ raw: Any = Optional<Any>.none as Any) -> Any? {
   }
   var m: Any = regexMatch(s, "^(\\d{1,2})(?::?(\\d{2}))?\\s*(a|am|p|pm)?\\.?$")
   if specIsNil(m) {
-    var legacy: Any = _tpNormalize(s)
+    var legacy: Any = _tpNormalize(s, tzOffset)
     if specEq(legacy, "") {
       return nil
     }

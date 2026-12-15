@@ -1,18 +1,22 @@
 import Foundation
 
-func _tpReadings(_ raw: Any = Optional<Any>.none as Any, _ twelve: Any = Optional<Any>.none as Any, _ am: Any = Optional<Any>.none as Any, _ pm: Any = Optional<Any>.none as Any) -> Any? {
+func _tpReadings(_ raw: Any = Optional<Any>.none as Any, _ twelve: Any = Optional<Any>.none as Any, _ relative: Any = Optional<Any>.none as Any, _ dayStart: Any = Optional<Any>.none as Any, _ dayEnd: Any = Optional<Any>.none as Any, _ tzOffset: Any = Optional<Any>.none as Any, _ am: Any = Optional<Any>.none as Any, _ pm: Any = Optional<Any>.none as Any) -> Any? {
   let twelve = (twelve as? Bool) ?? false
+  let relative = specString(relative)
+  let dayStart = specDouble(dayStart)
+  let dayEnd = specDouble(dayEnd)
+  let tzOffset = specString(tzOffset)
   let am = specString(am)
   let pm = specString(pm)
   var s: Any = _tpReadingText(raw)
   if specEq(s, "") {
     return ([] as [Any])
   }
-  var p: Any = _tpTyped(s)
+  var p: Any = _tpTyped(s, tzOffset)
   if specIsNil(p) {
     return ([] as [Any])
   }
-  var r: Any = _tpResolve(s, twelve)
+  var r: Any = _tpResolve(s, twelve, relative, dayStart, dayEnd, tzOffset)
   if !(specTruthy(specGet(r, "ok"))) {
     return ([] as [Any])
   }

@@ -1,6 +1,7 @@
 import Foundation
 
-func _tpNormalize(_ raw: Any = Optional<Any>.none as Any) -> Any? {
+func _tpNormalize(_ raw: Any = Optional<Any>.none as Any, _ tzOffset: Any = Optional<Any>.none as Any) -> Any? {
+  let tzOffset = specString(tzOffset)
   if specIsNil(raw) {
     return ""
   }
@@ -13,6 +14,9 @@ func _tpNormalize(_ raw: Any = Optional<Any>.none as Any) -> Any? {
   }
   if specEq(s, "midnight") {
     return "00:00"
+  }
+  if specEq(s, "now") {
+    return _tpNow(tzOffset)
   }
   var mer: Any = ("" as Any)
   var sfx: Any = regexMatch(s, "^([0-9:]+)\\s*(a|am|p|pm)\\.?$")
