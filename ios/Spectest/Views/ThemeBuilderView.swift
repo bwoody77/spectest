@@ -4,17 +4,17 @@ import SpecRuntime
 @Observable
 @MainActor
 final class ThemeBuilderViewModel {
-  var primaryHex: Any = "#1677ff"
-  var bgHex: Any = "#ffffff"
-  var surfaceHex: Any = "#f7f7f8"
-  var surfaceRaisedHex: Any = "#ffffff"
-  var borderHex: Any = "#dce0e5"
-  var textPrimaryHex: Any = "#202732"
-  var textSecondaryHex: Any = "#496183"
-  var radiusPreset: Any = "default"
-  var fontPreset: Any = "system"
-  var motionPreset: Any = "normal"
-  var shadowPreset: Any = "default"
+  var primaryHex: Any = builderField("primaryHex")
+  var bgHex: Any = builderField("bgHex")
+  var surfaceHex: Any = builderField("surfaceHex")
+  var surfaceRaisedHex: Any = builderField("surfaceRaisedHex")
+  var borderHex: Any = builderField("borderHex")
+  var textPrimaryHex: Any = builderField("textPrimaryHex")
+  var textSecondaryHex: Any = builderField("textSecondaryHex")
+  var radiusPreset: Any = builderField("radiusPreset")
+  var fontPreset: Any = builderField("fontPreset")
+  var motionPreset: Any = builderField("motionPreset")
+  var shadowPreset: Any = builderField("shadowPreset")
   var activeSection: Any = "primary"
   var motionToggle: Any = false
   var surfaceTint: Any = 10

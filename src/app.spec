@@ -126,7 +126,7 @@
 
 surface App {
   @state {
-    themePreset: "default" @persist
+    themePreset: "default" @persist @theme-signal
     view: "dashboard" @route
     selectedTask: null
     sidebarCollapsed: false
@@ -234,9 +234,11 @@ surface App {
 
   @actions {
     openThemeBuilder() {
+      // Copy the theme first: the panel's ThemeBuilder mounts when
+      // themeBuilderOpen turns true and reads its fields from that copy.
+      startBuilderPreview(themePreset)
       themeBuilderOpen = true
       themeDrawerOpen = false
-      startBuilderPreview(themePreset)
     }
     cancelThemeBuilder() {
       themeBuilderOpen = false
@@ -508,7 +510,12 @@ surface App {
       grow: true
       overflow: hidden
       layout: vertical
-      ThemeBuilder()
+      // Built only while open (`destroy`), so each Build Theme mounts a fresh
+      // ThemeBuilder that reads the theme it opened on; a hidden, kept one
+      // showed its first opening's fields.
+      match themeBuilderOpen destroy {
+        true -> { ThemeBuilder() }
+      }
     }
 
     // Panel footer: save name + actions

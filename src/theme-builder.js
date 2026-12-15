@@ -6,6 +6,7 @@
  */
 
 import { registerThemes, applyTheme, getThemeRegistry } from '@spec/runtime';
+import { builderFieldsFrom } from './theme-fields.js';
 
 let _prevTheme = 'default';
 let _builderTokens = {};
@@ -72,6 +73,17 @@ export function startBuilderPreview(themeName) {
   _builderTokens = { ...(registry[_prevTheme] || {}) };
   registerThemes({ '__builder__': { ..._builderTokens } });
   applyTheme('__builder__');
+}
+
+/**
+ * One ThemeBuilder field's starting value ('primaryHex', 'radiusPreset', …),
+ * read from the '__builder__' theme startBuilderPreview() copied, so the
+ * builder opens on the theme it edits. Missing theme or token: the default.
+ * ThemeBuilder's @state calls it, so it runs each time the builder mounts
+ * (App mounts it only while the panel is open).
+ */
+export function builderField(name) {
+  return builderFieldsFrom(getThemeRegistry()['__builder__'])[name];
 }
 
 /**

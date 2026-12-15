@@ -117,9 +117,9 @@ default: return "Overview"
   var statsErrorBody: Any? { statsSource.errorBody }
   var statsErrorStatus: Any? { statsSource.errorStatus }
   func openThemeBuilder() {
+    startBuilderPreview(themePreset)
     themeBuilderOpen = true
     themeDrawerOpen = false
-    startBuilderPreview(themePreset)
   }
   func cancelThemeBuilder() {
     themeBuilderOpen = false
@@ -711,7 +711,9 @@ struct AppView: View {
             .frame(maxWidth: .infinity, alignment: .center)
             .background { Color.clear.specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0)) }
             VStack(alignment: .leading, spacing: 0) {
-              ThemeBuilderView()
+              if specString(vm.themeBuilderOpen) == specString(true) {
+                ThemeBuilderView()
+              }
             }
             .frame(maxHeight: .infinity, alignment: .topLeading)
             .clipped()

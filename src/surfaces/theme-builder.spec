@@ -3,21 +3,24 @@
 // Parent (App) controls open/close and save/cancel via actions — this surface owns
 // only the editing state and the per-section UIs.
 
-@extern { applyPrimaryColor, applySurfaceColors, applyTextColors, applyRadiusPreset, applyFontFamily, applyMotionPreset, applyElevationPreset, getSurfaceSuggestion, getSurfaceTint, getTextSuggestion } from "../theme-builder.js"
+@extern { applyPrimaryColor, applySurfaceColors, applyTextColors, applyRadiusPreset, applyFontFamily, applyMotionPreset, applyElevationPreset, getSurfaceSuggestion, getSurfaceTint, getTextSuggestion, builderField } from "../theme-builder.js"
 
 surface ThemeBuilder {
+  // The fields start from the theme startBuilderPreview() copied into
+  // '__builder__' (each field's default when there is none), read when the
+  // builder mounts: Build Theme from Nord shows Nord's colors and presets.
   @state {
-    primaryHex:      '#1677ff'
-    bgHex:           '#ffffff'
-    surfaceHex:      '#f7f7f8'
-    surfaceRaisedHex:'#ffffff'
-    borderHex:       '#dce0e5'
-    textPrimaryHex:  '#202732'
-    textSecondaryHex:'#496183'
-    radiusPreset:    'default'
-    fontPreset:      'system'
-    motionPreset:    'normal'
-    shadowPreset:    'default'
+    primaryHex:      builderField('primaryHex')
+    bgHex:           builderField('bgHex')
+    surfaceHex:      builderField('surfaceHex')
+    surfaceRaisedHex:builderField('surfaceRaisedHex')
+    borderHex:       builderField('borderHex')
+    textPrimaryHex:  builderField('textPrimaryHex')
+    textSecondaryHex:builderField('textSecondaryHex')
+    radiusPreset:    builderField('radiusPreset')
+    fontPreset:      builderField('fontPreset')
+    motionPreset:    builderField('motionPreset')
+    shadowPreset:    builderField('shadowPreset')
     activeSection:   'primary'
     motionToggle:    false
     surfaceTint:     10
