@@ -2342,6 +2342,10 @@ func specReadsBefore(_ a: CGRect, _ b: CGRect) -> Bool {
 /// the focus itself, so a call that reaches iOS does nothing.
 func specFocusNextField(_ e: Any? = nil) {}
 
+/// TimePicker's `selectFocusedText()` @extern (web: field-next.js selects the
+/// focused box's text so typing replaces it). Nothing to select here.
+func specSelectFocusedText(_ e: Any? = nil) {}
+
 /// True when `v`, or a view between it and `root`, is a control: the button
 /// inside a bar, not the bar's own background.
 func specTouchesControl(_ v: UIView, within root: UIView) -> Bool {
