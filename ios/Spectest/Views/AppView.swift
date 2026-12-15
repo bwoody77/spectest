@@ -4,7 +4,8 @@ import SpecRuntime
 @Observable
 @MainActor
 final class AppViewModel {
-  var themePreset: Any = "default"
+  var _persist_themePreset: Any = SpecPersist.load("App.themePreset", default: "default")
+  var themePreset: Any { get { _persist_themePreset } set { _persist_themePreset = newValue; SpecPersist.save("App.themePreset", newValue) } }
   var view: Any = "dashboard"
   var selectedTask: Any? = Optional<Any>.none as Any
   var sidebarCollapsed: Any = false
