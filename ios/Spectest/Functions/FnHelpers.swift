@@ -8200,6 +8200,41 @@ struct SkeletonCardView: View {
     }
 }
 
+/// `touch` on Button, Toggle and Checkbox (spec#547): the control takes taps in
+/// a box at least 44pt each way, centered on it, at every width, and draws and
+/// lays out as before, as Android's TouchArea.kt does (spec#541). The box is a
+/// clear layer BEHIND the control, so a tap on the control itself is the
+/// control's own (it runs once) and the layer takes only the rest. It is not a
+/// `.contentShape` on the label: that clips touches to the label's frame, and a
+/// negative padding inside the label shrinks it (spec#469). It goes before the
+/// control's `.disabled`, whose environment turns the layer's tap off too, so a
+/// disabled or loading control does nothing anywhere in the box.
+struct SpecTouchArea: ViewModifier {
+    var on: Bool
+    var action: () -> Void
+    func body(content: Content) -> some View {
+        content.background {
+            if on {
+                GeometryReader { g in
+                    Color.clear
+                        .frame(width: max(g.size.width, 44), height: max(g.size.height, 44))
+                        .contentShape(Rectangle())
+                        .onTapGesture(perform: action)
+                        .position(x: g.size.width / 2, y: g.size.height / 2)
+                }
+                .accessibilityHidden(true)
+            }
+        }
+    }
+}
+
+extension View {
+    /// The `touch` tap box (SpecTouchArea); `action` is what a tap on the control runs.
+    func specTouchArea(_ on: Bool, perform action: @escaping () -> Void) -> some View {
+        modifier(SpecTouchArea(on: on, action: action))
+    }
+}
+
 /// The registry Toggle's `appearance: "check"` (Vector #1295): a round tick
 /// at the leading edge, then the label, the whole row the target. iOS has no
 /// checkbox, and a switch in a list row reads as a setting; this is the
