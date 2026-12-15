@@ -129,12 +129,14 @@ struct CommandPaletteView: View {
                         Text(verbatim: specString(specGet(specGet(row, "cmd"), "label")))
                           .font(.body)
                           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
+                          .fixedSize(horizontal: false, vertical: true)
                           .foregroundStyle(ThemeManager.shared.color("text-primary"))
                         if (!specIsNil(specGet(specGet(row, "cmd"), "description")) && specNeq(specGet(specGet(row, "cmd"), "description"), "")) {
                         VStack(alignment: .leading, spacing: 0) {
                           Text(verbatim: specString(specGet(specGet(row, "cmd"), "description")))
                             .font(.caption2)
                             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
+                            .fixedSize(horizontal: false, vertical: true)
                             .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                         }
 
@@ -147,6 +149,7 @@ struct CommandPaletteView: View {
                         Text(verbatim: specString(specGet(specGet(row, "cmd"), "shortcut")))
                           .font(.caption2)
                           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
+                          .fixedSize(horizontal: false, vertical: true)
                           .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                       }
                       .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -175,6 +178,7 @@ struct CommandPaletteView: View {
                   Text(verbatim: specString("No matching commands"))
                     .font(.body)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                   Spacer(minLength: 0)
                 }

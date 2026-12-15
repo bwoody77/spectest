@@ -207,6 +207,7 @@ struct AppView: View {
                 .tracking(-0.02 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
                 .font(.largeTitle)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
             }
 
@@ -235,6 +236,7 @@ struct AppView: View {
                   .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: 8))
               }
               Text(verbatim: specString("en"))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
               Button(action: { specClick { Task { @MainActor in await vm.openCommandPalette() } } }) {
                 Text(specString("⌘K"))
@@ -585,6 +587,7 @@ struct AppView: View {
               Text(verbatim: specString("Themes"))
                 .font(.title2)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               Spacer(minLength: 0)
               Button(action: { specClick { Task { @MainActor in await vm.closeThemeDrawer() } } }) {
@@ -685,6 +688,7 @@ struct AppView: View {
                 Text(verbatim: specString("Theme Builder"))
                   .font(.title2)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
               }
 

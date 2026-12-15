@@ -35,6 +35,7 @@ struct UserAvatarView: View {
         Text(verbatim: specString(vm.name))
           .font(.body)
           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-md-fontWeight")))
+          .fixedSize(horizontal: false, vertical: true)
           .foregroundStyle(ThemeManager.shared.color("background"))
       }
       .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))

@@ -54,6 +54,7 @@ struct ReactivityPerfView: View {
             Text(verbatim: specString(vm.chars))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("interactive"))
           }
           .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -65,6 +66,7 @@ struct ReactivityPerfView: View {
             Text(verbatim: specString(vm.words))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("interactive"))
           }
           .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -83,11 +85,13 @@ struct ReactivityPerfView: View {
             Text(verbatim: specString("UPPER:"))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               .frame(width: CGFloat(80), alignment: .leading)
             Text(verbatim: specString(vm.upper))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
           }
 
@@ -95,11 +99,13 @@ struct ReactivityPerfView: View {
             Text(verbatim: specString("lower:"))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               .frame(width: CGFloat(80), alignment: .leading)
             Text(verbatim: specString(vm.lower))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
           }
 
@@ -107,11 +113,13 @@ struct ReactivityPerfView: View {
             Text(verbatim: specString("Reversed:"))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               .frame(width: CGFloat(80), alignment: .leading)
             Text(verbatim: specString(vm.reversed))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
           }
 
@@ -119,11 +127,13 @@ struct ReactivityPerfView: View {
             Text(verbatim: specString("Trimmed:"))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               .frame(width: CGFloat(80), alignment: .leading)
             Text(verbatim: specString(vm.trimmed))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
           }
 
@@ -131,11 +141,13 @@ struct ReactivityPerfView: View {
             Text(verbatim: specString("First 5:"))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               .frame(width: CGFloat(80), alignment: .leading)
             Text(verbatim: specString(vm.first5))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
           }
 
@@ -143,11 +155,13 @@ struct ReactivityPerfView: View {
             Text(verbatim: specString("Last 5:"))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               .frame(width: CGFloat(80), alignment: .leading)
             Text(verbatim: specString(vm.last5))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
           }
 

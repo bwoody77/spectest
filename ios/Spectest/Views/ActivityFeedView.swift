@@ -47,6 +47,7 @@ struct ActivityFeedView: View {
           .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
           .font(.largeTitle)
           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
+          .fixedSize(horizontal: false, vertical: true)
       }
 
       VStack(alignment: .leading) {
@@ -153,6 +154,7 @@ struct ActivityFeedView: View {
               HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(verbatim: specString(specGet(item, "user")))
                   .font(.body.weight(.semibold))
+                  .fixedSize(horizontal: false, vertical: true)
                 Text(specString(specGet(item, "type")))
                   .font(.caption.weight(.medium))
                   .padding(.horizontal, 8)
@@ -164,9 +166,11 @@ struct ActivityFeedView: View {
               Text(verbatim: specString(specGet(item, "detail")))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
               Text(verbatim: specString(specGet(item, "timestamp")))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-mono-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .monospacedDigit()
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }

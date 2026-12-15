@@ -81,6 +81,7 @@ struct TaskFormView: View {
           .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
           .font(.largeTitle)
           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
+          .fixedSize(horizontal: false, vertical: true)
           .foregroundStyle(ThemeManager.shared.color("text-primary"))
         SpecPopoverHost(trigger: {
           Image(systemName: specIconName(specString("info")))
@@ -91,6 +92,7 @@ struct TaskFormView: View {
           Text(verbatim: specString("Fill in the required fields (Title and Assignee) then click Create Task."))
             .font(.body)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
         })
       }

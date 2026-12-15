@@ -45,6 +45,7 @@ struct ChartDemoView: View {
         Button(action: { specClick { vm.setChart("line") } }) {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString("Line"))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isLine) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -59,6 +60,7 @@ struct ChartDemoView: View {
         Button(action: { specClick { vm.setChart("bar") } }) {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString("Bar"))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isBar) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -73,6 +75,7 @@ struct ChartDemoView: View {
         Button(action: { specClick { vm.setChart("area") } }) {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString("Area"))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isArea) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -87,6 +90,7 @@ struct ChartDemoView: View {
         Button(action: { specClick { vm.setChart("pie") } }) {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString("Pie"))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isPie) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -101,6 +105,7 @@ struct ChartDemoView: View {
         Button(action: { specClick { vm.setChart("donut") } }) {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString("Donut"))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isDonut) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -230,6 +235,7 @@ struct ChartDemoView: View {
                 Text(verbatim: specString("Monthly Revenue"))
                   .font(.title2)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 Spacer(minLength: 0)
                 Button(action: { specClick { vm.toggleGrid() } }) {
@@ -237,6 +243,7 @@ struct ChartDemoView: View {
                   Text(verbatim: specString("Grid"))
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(((vm.showGrid) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-secondary")))
                 }
                 .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -287,6 +294,7 @@ struct ChartDemoView: View {
                 Text(verbatim: specString("Sales by Region"))
                   .font(.title2)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 Spacer(minLength: 0)
                 Button(action: { specClick { vm.toggleValues() } }) {
@@ -294,6 +302,7 @@ struct ChartDemoView: View {
                   Text(verbatim: specString("Values"))
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(((vm.showValues) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-secondary")))
                 }
                 .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -344,6 +353,7 @@ struct ChartDemoView: View {
                 Text(verbatim: specString("Revenue by Category"))
                   .font(.title2)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 Spacer(minLength: 0)
                 Button(action: { specClick { vm.toggleValues() } }) {
@@ -351,6 +361,7 @@ struct ChartDemoView: View {
                   Text(verbatim: specString("Values"))
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(((vm.showValues) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-secondary")))
                 }
                 .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))

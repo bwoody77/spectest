@@ -71,6 +71,7 @@ struct ActionSheetView: View {
                       .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-caption-fontSize")))
                       .font(.caption2)
                       .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
+                      .fixedSize(horizontal: false, vertical: true)
                       .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                       .textCase(.uppercase)
                     Spacer(minLength: 0)
@@ -85,6 +86,7 @@ struct ActionSheetView: View {
                       Text(verbatim: specString(specGet(action, "label")))
                         .font(.body)
                         .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
+                        .fixedSize(horizontal: false, vertical: true)
                         .foregroundStyle(({ () -> Color in switch specString(specGet(action, "destructive")) {
 case specString(true): return Color(hex: "rgb(239, 68, 68)" as? String ?? "transparent")
 default: return ThemeManager.shared.color("accent")
@@ -111,6 +113,7 @@ default: return ThemeManager.shared.color("accent")
                   Text(verbatim: specString("Cancel"))
                     .font(.body)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-strong-fontWeight")))
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(ThemeManager.shared.color("accent"))
                   Spacer(minLength: 0)
                 }

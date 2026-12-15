@@ -91,6 +91,7 @@ struct ListView: View {
               Text(verbatim: specString(specGet(item, "label")))
                 .font(.body)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle((specIncludes(vm.selectedIds, specGet(item, "id")) ? ThemeManager.shared.color("interactive") : ThemeManager.shared.color("text-primary")))
             }
             .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
@@ -112,6 +113,7 @@ struct ListView: View {
           Text(verbatim: specString("No items"))
             .font(.body)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
           Spacer(minLength: 0)
         }

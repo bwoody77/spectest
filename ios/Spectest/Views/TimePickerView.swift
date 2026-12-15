@@ -117,6 +117,7 @@ struct TimePickerView: View {
             Text(verbatim: specString("Hr"))
               .font(.caption2)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
             HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
               Button(action: { specClick { if specEq(vm.disabled, false) {
@@ -126,6 +127,7 @@ struct TimePickerView: View {
                 Text(verbatim: specString("▼"))
                   .font(.caption2)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
               .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
@@ -139,6 +141,7 @@ struct TimePickerView: View {
                 Text(verbatim: specString(vm.formattedH))
                   .font(.body)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
               }
               .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -154,6 +157,7 @@ struct TimePickerView: View {
                 Text(verbatim: specString("▲"))
                   .font(.caption2)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
               .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
@@ -170,11 +174,13 @@ struct TimePickerView: View {
           Text(verbatim: specString(":"))
             .font(.title2)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
             Text(verbatim: specString("Min"))
               .font(.caption2)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
             HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
               Button(action: { specClick { if specEq(vm.disabled, false) {
@@ -184,6 +190,7 @@ struct TimePickerView: View {
                 Text(verbatim: specString("▼"))
                   .font(.caption2)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
               .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
@@ -197,6 +204,7 @@ struct TimePickerView: View {
                 Text(verbatim: specString(vm.formattedM))
                   .font(.body)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
               }
               .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -212,6 +220,7 @@ struct TimePickerView: View {
                 Text(verbatim: specString("▲"))
                   .font(.caption2)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
               .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
@@ -230,6 +239,7 @@ struct TimePickerView: View {
             Text(verbatim: specString(" "))
               .font(.caption2)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(Color.clear)
             Button(action: { specClick { if specEq(vm.disabled, false) {
   vm.toggleAmPm()
@@ -244,6 +254,7 @@ struct TimePickerView: View {
         })())
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
               Spacer(minLength: 0)
             }

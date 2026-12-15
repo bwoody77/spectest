@@ -48,6 +48,7 @@ struct TreeDemoView: View {
           .tracking(-0.02 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
           .font(.largeTitle)
           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
+          .fixedSize(horizontal: false, vertical: true)
           .foregroundStyle(ThemeManager.shared.color("text-primary"))
       }
       .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-section-accent")))
@@ -124,6 +125,7 @@ struct TreeDemoView: View {
               .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
               .font(.largeTitle)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
               HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
@@ -131,11 +133,13 @@ struct TreeDemoView: View {
                   .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
                   .font(.footnote)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   .textCase(.uppercase)
                 Text(verbatim: specString(vm.selectedId))
                   .font(.body)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-mono-md-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .monospacedDigit()
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
               }
@@ -145,10 +149,12 @@ struct TreeDemoView: View {
                   .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
                   .font(.footnote)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   .textCase(.uppercase)
                 Text(verbatim: specString(vm.selectedLabel))
                   .font(.body.weight(.semibold))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
               }
 

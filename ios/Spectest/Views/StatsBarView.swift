@@ -47,6 +47,7 @@ struct StatsBarView: View {
             .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
             .font(.footnote)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             .textCase(.uppercase)
         }
@@ -82,6 +83,7 @@ struct StatsBarView: View {
             .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
             .font(.footnote)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             .textCase(.uppercase)
         }
@@ -120,6 +122,7 @@ struct StatsBarView: View {
             .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
             .font(.footnote)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             .textCase(.uppercase)
         }
@@ -158,6 +161,7 @@ struct StatsBarView: View {
             .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
             .font(.footnote)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             .textCase(.uppercase)
         }

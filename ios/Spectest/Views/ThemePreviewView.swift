@@ -232,6 +232,7 @@ struct ThemePreviewView: View {
               Text(verbatim: specString("Spec"))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("interactive"))
               ListView(items: [["id": "1" as Any, "label": "Dashboard" as Any] as [String: Any], ["id": "2" as Any, "label": "Analytics" as Any] as [String: Any], ["id": "3" as Any, "label": "Settings" as Any] as [String: Any], ["id": "4" as Any, "label": "Profile" as Any] as [String: Any], ["id": "5" as Any, "label": "Logout" as Any] as [String: Any]] as [Any], searchable: true, selection: "single")
             }
@@ -241,6 +242,7 @@ struct ThemePreviewView: View {
               Text(verbatim: specString("TS"))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("warning"))
               ListTSView(items: [["id": "1" as Any, "label": "Dashboard" as Any] as [String: Any], ["id": "2" as Any, "label": "Analytics" as Any] as [String: Any], ["id": "3" as Any, "label": "Settings" as Any] as [String: Any], ["id": "4" as Any, "label": "Profile" as Any] as [String: Any], ["id": "5" as Any, "label": "Logout" as Any] as [String: Any]] as [Any], searchable: true, selection: "single")
             }
@@ -275,6 +277,7 @@ struct ThemePreviewView: View {
                 Text(verbatim: specString("Selected:"))
                   .font(.footnote)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                 Text(specString(vm.treeSelectedName))
                   .font(.caption.weight(.medium))
@@ -364,6 +367,7 @@ struct ThemePreviewView: View {
               Text(verbatim: specString("Spec"))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("interactive"))
               EditableGridView(activation: "click", columns: [["key": "name" as Any, "header": "Name" as Any, "sortable": true as Any] as [String: Any], ["key": "role" as Any, "header": "Role" as Any, "sortable": true as Any, "type": "select" as Any, "options": [["value": "Engineer" as Any, "label": "Engineer" as Any] as [String: Any], ["value": "Designer" as Any, "label": "Designer" as Any] as [String: Any], ["value": "PM" as Any, "label": "PM" as Any] as [String: Any], ["value": "Manager" as Any, "label": "Manager" as Any] as [String: Any]] as [Any] as Any] as [String: Any], ["key": "status" as Any, "header": "Status" as Any] as [String: Any]] as [Any], height: "220px", rows: vm.cmpGridRows)
             }
@@ -373,6 +377,7 @@ struct ThemePreviewView: View {
               Text(verbatim: specString("TS"))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("warning"))
               EditableGridTSView(activation: "click", columns: [["key": "name" as Any, "header": "Name" as Any, "sortable": true as Any] as [String: Any], ["key": "role" as Any, "header": "Role" as Any, "sortable": true as Any, "type": "select" as Any, "options": [["value": "Engineer" as Any, "label": "Engineer" as Any] as [String: Any], ["value": "Designer" as Any, "label": "Designer" as Any] as [String: Any], ["value": "PM" as Any, "label": "PM" as Any] as [String: Any], ["value": "Manager" as Any, "label": "Manager" as Any] as [String: Any]] as [Any] as Any] as [String: Any], ["key": "status" as Any, "header": "Status" as Any] as [String: Any]] as [Any], height: "220px", rows: vm.cmpGridRows)
             }
@@ -541,6 +546,7 @@ struct ThemePreviewView: View {
                 Text(verbatim: specString("Accordion (Spec Component)"))
                   .font(.title2)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 Spacer(minLength: 0)
                 Toggle(specString("Allow multiple"), isOn: Binding(get: { specTruthy(vm.accordionMultiple) }, set: { newValue in let v: Any = newValue; vm.setAccordionMultiple(v) }))
@@ -562,6 +568,7 @@ struct ThemePreviewView: View {
                 Text(verbatim: specString("maxVisible:"))
                   .font(.footnote)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                 Button(action: { specClick { Task { @MainActor in await vm.setBreadcrumbMax(0) } } }) {
                   Text(specString("0 (off)"))
@@ -784,6 +791,7 @@ struct ThemePreviewView: View {
                   Text(verbatim: specString("65%"))
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   VStack(alignment: .leading, spacing: 0) {
                     ProgressView(value: specProgressValue(specDouble(vm.progressValue), 0, 100), total: 100)
@@ -797,6 +805,7 @@ struct ThemePreviewView: View {
                   Text(verbatim: specString("40%"))
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   VStack(alignment: .leading, spacing: 0) {
                     ProgressView(value: specProgressValue(specDouble(vm.progressHalf), 0, 100), total: 100)
@@ -1019,6 +1028,7 @@ struct ThemePreviewView: View {
                     Text(verbatim: specString("display:"))
                       .font(.footnote)
                       .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+                      .fixedSize(horizontal: false, vertical: true)
                       .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                     Picker("", selection: Binding(get: { specString(vm.msDisplay) }, set: { vm.msDisplay = $0 })) {
                       Text("chips").tag("chips")
@@ -1031,6 +1041,7 @@ struct ThemePreviewView: View {
                     Text(verbatim: specString("mode:"))
                       .font(.footnote)
                       .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+                      .fixedSize(horizontal: false, vertical: true)
                       .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                     Picker("", selection: Binding(get: { specString(vm.msMode) }, set: { vm.msMode = $0 })) {
                       Text("dropdown").tag("dropdown")
@@ -1744,10 +1755,12 @@ struct ThemePreviewView: View {
                 Text(verbatim: specString("Popover Content"))
                   .font(.body)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-md-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 Text(verbatim: specString("Click the trigger to open. Click outside to close."))
                   .font(.body)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
 
@@ -1769,10 +1782,12 @@ struct ThemePreviewView: View {
                 Text(verbatim: specString("Right Popover"))
                   .font(.body)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-md-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 Text(verbatim: specString("Positioned to the right of the trigger."))
                   .font(.body)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
 

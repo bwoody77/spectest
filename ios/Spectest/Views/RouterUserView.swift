@@ -49,6 +49,7 @@ struct RouterUserView: View {
         })())
               .font(.title2)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(Color(hex: "#fff"))
           }
           .frame(width: CGFloat(40), alignment: .center)
@@ -59,10 +60,12 @@ struct RouterUserView: View {
             Text(verbatim: specString("User #\(specString(vm.userId))"))
               .font(.body)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             Text(verbatim: specString("user\(specString(vm.userId))@example.com"))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
 

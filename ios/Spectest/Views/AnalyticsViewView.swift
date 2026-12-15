@@ -55,6 +55,7 @@ struct AnalyticsViewView: View {
           .tracking(-0.02 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
           .font(.largeTitle)
           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
+          .fixedSize(horizontal: false, vertical: true)
       }
 
       if (vm.statsLoading) as? Bool ?? false {
@@ -201,11 +202,13 @@ struct AnalyticsViewView: View {
                     .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(ThemeManager.shared.color("success-text"))
                     .textCase(.uppercase)
                   Spacer(minLength: 0)
                   Text(verbatim: specString("\(specString(vm.done))"))
                     .font(.body.weight(.bold))
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(ThemeManager.shared.color("success"))
                 }
                 .frame(maxWidth: .infinity)
@@ -221,11 +224,13 @@ struct AnalyticsViewView: View {
                     .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(ThemeManager.shared.color("warning-text"))
                     .textCase(.uppercase)
                   Spacer(minLength: 0)
                   Text(verbatim: specString("\(specString(vm.inProgress))"))
                     .font(.body.weight(.bold))
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(ThemeManager.shared.color("warning"))
                 }
                 .frame(maxWidth: .infinity)
@@ -241,11 +246,13 @@ struct AnalyticsViewView: View {
                     .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(ThemeManager.shared.color("text-strong"))
                     .textCase(.uppercase)
                   Spacer(minLength: 0)
                   Text(verbatim: specString("\(specString(vm.todo))"))
                     .font(.body.weight(.bold))
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(ThemeManager.shared.color("text-muted"))
                 }
                 .frame(maxWidth: .infinity)
@@ -276,6 +283,7 @@ struct AnalyticsViewView: View {
                     .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-sm")))
                   Text(verbatim: specString("High Priority"))
                     .font(.body.weight(.medium))
+                    .fixedSize(horizontal: false, vertical: true)
                 }
 
                 Spacer(minLength: 0)
@@ -302,6 +310,7 @@ struct AnalyticsViewView: View {
                     .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-sm")))
                   Text(verbatim: specString("Medium Priority"))
                     .font(.body.weight(.medium))
+                    .fixedSize(horizontal: false, vertical: true)
                 }
 
                 Spacer(minLength: 0)
@@ -328,6 +337,7 @@ struct AnalyticsViewView: View {
                     .frame(minHeight: specPx(ThemeManager.shared.rawToken("icon-sm")))
                   Text(verbatim: specString("Low Priority"))
                     .font(.body.weight(.medium))
+                    .fixedSize(horizontal: false, vertical: true)
                 }
 
                 Spacer(minLength: 0)

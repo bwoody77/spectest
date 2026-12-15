@@ -95,6 +95,7 @@ struct TabsItemView: View {
             Text(verbatim: specString(vm.countText))
               .font(.caption2)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-xs-strong-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(Color(hex: vm.countFg as? String ?? "transparent"))
           }
           .padding(.leading, CGFloat(6))

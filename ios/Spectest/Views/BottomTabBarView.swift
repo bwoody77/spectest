@@ -101,6 +101,7 @@ struct BottomTabBarView: View {
               Text(verbatim: specString(specGet(tab, "label")))
                 .font(.caption2)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle((specEq(vm.activeTab, specGet(tab, "id")) ? ThemeManager.shared.color("accent") : ThemeManager.shared.color("text-tertiary")))
               }
             }

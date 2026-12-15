@@ -93,6 +93,7 @@ struct SettingsPanelView: View {
           .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
           .font(.largeTitle)
           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
+          .fixedSize(horizontal: false, vertical: true)
       }
 
       Text(verbatim: specString(vm.settingsSummary))
@@ -128,6 +129,7 @@ struct SettingsPanelView: View {
               .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-md-fontSize")))
               .font(.title)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
           }
 
           SpecGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
@@ -190,6 +192,7 @@ struct SettingsPanelView: View {
               .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-md-fontSize")))
               .font(.title)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
           }
 
           SpecGrid(columns: [GridItem(.adaptive(minimum: 200), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
@@ -306,6 +309,7 @@ struct SettingsPanelView: View {
               .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-md-fontSize")))
               .font(.title)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
           }
 
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
@@ -329,6 +333,7 @@ struct SettingsPanelView: View {
               .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-md-fontSize")))
               .font(.title)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
           }
 
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {

@@ -97,10 +97,12 @@ struct MobileDemoView: View {
                   Text(verbatim: specString(specGet(item, "title")))
                     .font(.title2)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(Color.white)
                   Text(verbatim: specString(specGet(item, "subtitle")))
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.8))
                 }
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
@@ -124,6 +126,7 @@ struct MobileDemoView: View {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString("Bottom Sheet"))
                   .font(.body)
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(Color.white)
               }
               .padding(.leading, specPx(ThemeManager.shared.rawToken("spacing-4")))
@@ -139,6 +142,7 @@ struct MobileDemoView: View {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString("Action Sheet"))
                   .font(.body)
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(Color.white)
               }
               .padding(.leading, specPx(ThemeManager.shared.rawToken("spacing-4")))
@@ -154,6 +158,7 @@ struct MobileDemoView: View {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString("Snackbar"))
                   .font(.body)
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(Color.white)
               }
               .padding(.leading, specPx(ThemeManager.shared.rawToken("spacing-4")))

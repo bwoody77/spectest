@@ -71,6 +71,7 @@ struct StepperView: View {
                 Text(verbatim: specString(_stepMark(step, i, vm.activeStep)))
                   .font(.footnote)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(({ () -> Color in switch specString(_stepState(step, i, vm.activeStep)) {
 case specString("upcoming"): return ThemeManager.shared.color("text-secondary")
 case specString("skipped"): return ThemeManager.shared.color("text-secondary")
@@ -105,6 +106,7 @@ default: return "2px solid transparent"
               Text(verbatim: specString(specGet(step, "label")))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(({ () -> Color in switch specString(_stepState(step, i, vm.activeStep)) {
 case specString("current"): return ThemeManager.shared.color("text-primary")
 case specString("complete"): return Color(hex: "#22c55e")
@@ -150,6 +152,7 @@ default: return ThemeManager.shared.color("text-tertiary")
                 Text(verbatim: specString(_stepMark(step, i, vm.activeStep)))
                   .font(.footnote)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(({ () -> Color in switch specString(_stepState(step, i, vm.activeStep)) {
 case specString("upcoming"): return ThemeManager.shared.color("text-secondary")
 case specString("skipped"): return ThemeManager.shared.color("text-secondary")
@@ -200,6 +203,7 @@ default: return "2px solid transparent"
               Text(verbatim: specString(specGet(step, "label")))
                 .font(.body)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(({ () -> Color in switch specString(_stepState(step, i, vm.activeStep)) {
 case specString("current"): return ThemeManager.shared.color("text-primary")
 case specString("complete"): return Color(hex: "#22c55e")
@@ -211,6 +215,7 @@ default: return ThemeManager.shared.color("text-tertiary")
                 Text(verbatim: specString(specGet(step, "description")))
                   .font(.caption2)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-caption-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
               }
 

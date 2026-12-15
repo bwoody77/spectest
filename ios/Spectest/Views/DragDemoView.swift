@@ -45,6 +45,7 @@ struct DragDemoView: View {
         Button(action: { specClick { vm.setActiveDemo("sortable") } }) {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString("Sortable List"))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isSortable) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -59,6 +60,7 @@ struct DragDemoView: View {
         Button(action: { specClick { vm.setActiveDemo("kanban") } }) {
         VStack(alignment: .leading, spacing: 0) {
           Text(verbatim: specString("Kanban Board"))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isKanban) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -97,11 +99,13 @@ struct DragDemoView: View {
                   Text(verbatim: specString("Task Priority Queue"))
                     .font(.title2)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(ThemeManager.shared.color("text-primary"))
                   Spacer(minLength: 0)
                   Text(verbatim: specString("Drag to reorder"))
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 }
                 .frame(maxWidth: .infinity)
@@ -120,16 +124,19 @@ struct DragDemoView: View {
                 Text(verbatim: specString("How it works"))
                   .font(.title2)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 Text(verbatim: specString("Drag any row by its handle icon to change the order. The onReorder callback fires with the updated array."))
                   .font(.footnote)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                 if specNeq(vm.lastReorder, "") {
                 VStack(alignment: .leading, spacing: 0) {
                   Text(verbatim: specString(vm.lastReorder))
                     .font(.footnote)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(Color(hex: "#166534"))
                 }
                 .padding(specBorderWidth("1px solid #bbf7d0"))
@@ -142,6 +149,7 @@ struct DragDemoView: View {
                 Text(verbatim: specString("Items: \(specString(specLength(vm.sortableItems)))"))
                   .font(.footnote)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
               }
               .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
@@ -163,18 +171,21 @@ struct DragDemoView: View {
           Text(verbatim: specString("Project Board"))
             .font(.title2)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-sm-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           Spacer(minLength: 0)
           HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
             Text(verbatim: specString("Drag cards between columns. The In Progress column has a WIP limit of 3."))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             if specNeq(vm.lastMove, "") {
             VStack(alignment: .leading, spacing: 0) {
               Text(verbatim: specString(vm.lastMove))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(Color(hex: "#166534"))
             }
             .padding(specBorderWidth("1px solid #bbf7d0"))

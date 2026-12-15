@@ -46,6 +46,7 @@ struct NotificationsPanelView: View {
           .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
           .font(.largeTitle)
           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
+          .fixedSize(horizontal: false, vertical: true)
         if (vm.hasUnread) as? Bool ?? false {
         VStack(alignment: .leading, spacing: 0) {
           if (vm.hasUnread) as? Bool ?? false {
@@ -85,6 +86,7 @@ struct NotificationsPanelView: View {
             .tracking(0.05 * specPx(ThemeManager.shared.rawToken("type-label-sm-fontSize")))
             .font(.footnote)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             .textCase(.uppercase)
           Picker("", selection: Binding(get: { specString(vm.severityFilter) }, set: { vm.severityFilter = $0 })) {
@@ -171,11 +173,13 @@ default: return ThemeManager.shared.color("interactive")
             Text(verbatim: specString(specGet(notif, "title")))
               .font(.body)
               .fontWeight(specFontWeight(((specGet(notif, "read")) as? Bool ?? false ? 400 : 600)))
+              .fixedSize(horizontal: false, vertical: true)
             HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               SeverityBadgeView(severity: specGet(notif, "severity"))
               Text(verbatim: specString(specGet(notif, "createdAt")))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-mono-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .monospacedDigit()
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }

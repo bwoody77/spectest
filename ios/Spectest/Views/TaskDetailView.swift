@@ -64,6 +64,7 @@ struct TaskDetailView: View {
           .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
           .font(.largeTitle)
           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
+          .fixedSize(horizontal: false, vertical: true)
           .foregroundStyle(ThemeManager.shared.color("text-primary"))
       }
 

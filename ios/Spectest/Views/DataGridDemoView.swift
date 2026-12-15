@@ -65,6 +65,7 @@ struct DataGridDemoView: View {
             .tracking(-0.02 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
             .font(.largeTitle)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
         }
 
@@ -253,10 +254,12 @@ struct DataGridDemoView: View {
                 Text(verbatim: specString("SKU"))
                   .font(.footnote)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                 Text(verbatim: specString(vm.selectedSku))
                   .font(.body)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-mono-md-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .monospacedDigit()
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
               }

@@ -52,6 +52,7 @@ default: return "0.05em"
 } })(), fontSize: specPx(ThemeManager.shared.rawToken("type-label-sm-strong-fontSize"))))
                   .font(.footnote)
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-strong-fontWeight")))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                   .textCase(specTextCase(({ () -> Any in switch specString(vm.header) {
 case specString("plain"): return "none"
@@ -82,6 +83,7 @@ default: return "uppercase"
                   (specSlot_cell ?? AnyView(EmptyView()))
                   Text(verbatim: specString(specGet(row, specGet(col, "key"))))
                     .font(({ () -> Font? in switch specString((specEq(specGet(row, vm.emphasisKey), true) ? "body-md-strong" : "body-md")) { case "display-lg": return Font.largeTitle.weight(.bold); case "display-md": return Font.largeTitle.weight(.bold); case "heading-xl": return Font.largeTitle.weight(.bold); case "heading-lg": return Font.largeTitle.weight(.bold); case "heading-md": return Font.title.weight(.semibold); case "heading-sm": return Font.title2.weight(.semibold); case "heading-xs": return Font.title3.weight(.semibold); case "body-lg": return Font.title3; case "body-md": return Font.body; case "body-sm": return Font.footnote; case "caption": return Font.caption2; case "label-lg": return Font.title3.weight(.medium); case "label-md": return Font.body.weight(.medium); case "label-sm": return Font.footnote.weight(.medium); case "label-xs": return Font.caption2.weight(.medium); case "button-sm": return Font.subheadline.weight(.medium); case "mono-lg": return Font.title3; case "mono-md": return Font.body; case "mono-sm": return Font.footnote; case "body-lg-strong": return Font.title3.weight(.semibold); case "body-md-strong": return Font.body.weight(.semibold); case "body-sm-strong": return Font.footnote.weight(.semibold); case "caption-strong": return Font.caption2.weight(.semibold); case "label-lg-strong": return Font.title3.weight(.semibold); case "label-md-strong": return Font.body.weight(.semibold); case "label-sm-strong": return Font.footnote.weight(.semibold); case "label-xs-strong": return Font.caption2.weight(.semibold); case "mono-lg-strong": return Font.title3.weight(.semibold); case "mono-md-strong": return Font.body.weight(.semibold); case "mono-sm-strong": return Font.footnote.weight(.semibold); default: return nil } })())
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 }
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))

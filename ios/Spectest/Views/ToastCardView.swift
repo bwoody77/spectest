@@ -76,11 +76,13 @@ struct ToastCardView: View {
           Text(verbatim: specString(vm.message))
             .font(.footnote)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-strong-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(Color(hex: vm.toneFg as? String ?? "transparent"))
           if (vm.hasDetail) as? Bool ?? false {
           Text(verbatim: specString(vm.detail))
             .font(.caption2)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-xs-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(Color(hex: vm.toneFg as? String ?? "transparent"))
           }
         }

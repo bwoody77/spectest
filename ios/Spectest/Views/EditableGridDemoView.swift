@@ -68,6 +68,7 @@ struct EditableGridDemoView: View {
               .tracking(-0.02 * specPx(ThemeManager.shared.rawToken("type-heading-lg-fontSize")))
               .font(.largeTitle)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-lg-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
           }
 
@@ -135,6 +136,7 @@ struct EditableGridDemoView: View {
           Text(verbatim: specString("Changes saved successfully!"))
             .font(.body)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(ThemeManager.shared.color("success-text"))
           Button(action: { specClick { Task { @MainActor in await vm.dismissSaved() } } }) {
             Text(specString("Dismiss"))
@@ -214,6 +216,7 @@ struct EditableGridDemoView: View {
               Text(verbatim: specString("Click any editable cell to start editing"))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -225,6 +228,7 @@ struct EditableGridDemoView: View {
               Text(verbatim: specString("Use Tab/Arrow keys to navigate between cells"))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -236,6 +240,7 @@ struct EditableGridDemoView: View {
               Text(verbatim: specString("Modified cells show a yellow indicator"))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -247,6 +252,7 @@ struct EditableGridDemoView: View {
               Text(verbatim: specString("Ctrl+Z to undo, Ctrl+Y to redo"))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -258,6 +264,7 @@ struct EditableGridDemoView: View {
               Text(verbatim: specString("Ctrl+C to copy, Ctrl+V to paste, Ctrl+D to fill down"))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 

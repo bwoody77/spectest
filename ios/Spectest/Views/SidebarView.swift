@@ -45,6 +45,7 @@ struct SidebarView: View {
             Text(verbatim: specString("»"))
               .font(.body)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
           .frame(width: CGFloat(32), alignment: .center)
@@ -67,6 +68,7 @@ struct SidebarView: View {
             Text(verbatim: specString("«"))
               .font(.body)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
           .frame(width: CGFloat(32), alignment: .center)
@@ -116,6 +118,7 @@ struct SidebarView: View {
                   Text(verbatim: specString(specGet(item, "label")))
                     .font(.body)
                     .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle((specEq(specGet(item, "id"), vm.activeItem) ? ThemeManager.shared.color("text-primary") : ThemeManager.shared.color("text-secondary")))
                 }
                 .opacity(specPx((specEq(vm.collapsed, false) ? 1 : 0)))

@@ -67,6 +67,7 @@ struct FeatureTestView: View {
           Text(verbatim: specString("P1 · Slots"))
             .font(.footnote)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isP1) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -83,6 +84,7 @@ struct FeatureTestView: View {
           Text(verbatim: specString("P2 · Router"))
             .font(.footnote)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isP2) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -99,6 +101,7 @@ struct FeatureTestView: View {
           Text(verbatim: specString("P3 · Icons"))
             .font(.footnote)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isP3) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -115,6 +118,7 @@ struct FeatureTestView: View {
           Text(verbatim: specString("P4 · Charts"))
             .font(.footnote)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isP4) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -131,6 +135,7 @@ struct FeatureTestView: View {
           Text(verbatim: specString("P6 · @form"))
             .font(.footnote)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isP6) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -147,6 +152,7 @@ struct FeatureTestView: View {
           Text(verbatim: specString("P7 · Drag"))
             .font(.footnote)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isP7) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -163,6 +169,7 @@ struct FeatureTestView: View {
           Text(verbatim: specString("P8 · match"))
             .font(.footnote)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isP8) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -319,6 +326,7 @@ struct FeatureTestView: View {
               Button(action: { specClick { vm.increment() } }) {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString("Increment (\(specString(vm.counter)))"))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(Color(hex: "#fff"))
               }
               .padding(.vertical, CGFloat(8))
@@ -331,6 +339,7 @@ struct FeatureTestView: View {
               Button(action: { specClick { vm.resetCounter() } }) {
               VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: specString("Reset"))
+                  .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
               }
               .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -434,6 +443,7 @@ struct FeatureTestView: View {
               Text(verbatim: specString("home"))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -445,6 +455,7 @@ struct FeatureTestView: View {
               Text(verbatim: specString("settings"))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -456,6 +467,7 @@ struct FeatureTestView: View {
               Text(verbatim: specString("user"))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -467,6 +479,7 @@ struct FeatureTestView: View {
               Text(verbatim: specString("bell"))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -478,6 +491,7 @@ struct FeatureTestView: View {
               Text(verbatim: specString("star"))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -489,6 +503,7 @@ struct FeatureTestView: View {
               Text(verbatim: specString("zap"))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
@@ -604,14 +619,17 @@ struct FeatureTestView: View {
             Text(verbatim: specString("Per-field signals (e.g. for field 'email'):"))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             Text(verbatim: specString("_fld_email_touched — bool, true after blur or submit attempt"))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             Text(verbatim: specString("_fld_email_error — null | error string (first failing validator)"))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
           .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -625,22 +643,27 @@ struct FeatureTestView: View {
             Text(verbatim: specString("Surface-wide signals and actions:"))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             Text(verbatim: specString("_form_valid — true when all fields pass"))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             Text(verbatim: specString("_form_dirty — true when any field changed from initial"))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             Text(verbatim: specString("_form_submit_attempted — set by _submitForm()"))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             Text(verbatim: specString("_touchField(name), _submitForm(), _resetForm(), _formData()"))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
           .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -707,6 +730,7 @@ struct FeatureTestView: View {
               Text(verbatim: specString("A"))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle((specEq(vm.matchValue, "A") ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
             }
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -723,6 +747,7 @@ struct FeatureTestView: View {
               Text(verbatim: specString("B"))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle((specEq(vm.matchValue, "B") ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
             }
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -739,6 +764,7 @@ struct FeatureTestView: View {
               Text(verbatim: specString("C"))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle((specEq(vm.matchValue, "C") ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
             }
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -755,6 +781,7 @@ struct FeatureTestView: View {
               Text(verbatim: specString("D"))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle((specEq(vm.matchValue, "D") ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
             }
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -795,6 +822,7 @@ struct FeatureTestView: View {
             Button(action: { specClick { vm.increment() } }) {
             VStack(alignment: .leading, spacing: 0) {
               Text(verbatim: specString("Count up"))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(Color(hex: "#fff"))
             }
             .padding(.vertical, CGFloat(8))
@@ -807,6 +835,7 @@ struct FeatureTestView: View {
             Button(action: { specClick { vm.resetCounter() } }) {
             VStack(alignment: .leading, spacing: 0) {
               Text(verbatim: specString("Reset to 0"))
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
             }
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))

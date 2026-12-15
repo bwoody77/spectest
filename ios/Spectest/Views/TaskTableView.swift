@@ -59,6 +59,7 @@ struct TaskTableView: View {
         Text(verbatim: specString("Tasks"))
           .font(.title)
           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
+          .fixedSize(horizontal: false, vertical: true)
           .foregroundStyle(ThemeManager.shared.color("text-primary"))
       }
 
@@ -66,6 +67,7 @@ struct TaskTableView: View {
         Text(verbatim: specString(vm.taskCount))
           .font(.footnote)
           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+          .fixedSize(horizontal: false, vertical: true)
           .foregroundStyle(ThemeManager.shared.color("text-secondary"))
         Picker("", selection: Binding(get: { specString(vm.filter) }, set: { vm.filter = $0 })) {
           Text("All").tag("all")
@@ -136,15 +138,18 @@ struct TaskTableView: View {
           Text(verbatim: specString("\(specString(index))"))
             .font(.footnote)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-mono-sm-fontWeight")))
+            .fixedSize(horizontal: false, vertical: true)
             .monospacedDigit()
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
             Text(verbatim: specString(specGet(task, "title")))
               .font(.body.weight(.medium))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
             Text(verbatim: specString(specGet(task, "assignee")))
               .font(.footnote)
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+              .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
 
