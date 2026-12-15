@@ -8034,6 +8034,12 @@ private struct SpecEditableGridCell: View {
 func specCanFrameHtml(_ unused: Any? = nil) -> Bool { false }
 func specWireHtmlFrame(_ id: Any?) -> Bool { false }
 
+/// VideoClip's `@extern { canPlayVideoClip, wireVideoClip }` from
+/// "@spec/components/video-clip.js" on iOS: there is no embedded web player, so
+/// VideoClip draws nothing and a screen that asks shows its own link instead.
+func specCanPlayVideoClip(_ unused: Any? = nil) -> Bool { false }
+func specWireVideoClip(_ id: Any?) -> Bool { false }
+
 /// file-pick.js's `@extern { pickFiles }` on iOS (SWIFT_RUNTIME_EXTERNS): one
 /// file through the document picker, as the web's hidden input answers it:
 /// `[{ name, type, size, uri }]`, `[]` when the person backed out. The picker
