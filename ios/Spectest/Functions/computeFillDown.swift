@@ -14,11 +14,11 @@ func computeFillDown(_ activeRow: Any = Optional<Any>.none as Any, _ activeCol: 
   if ((activeRow < 0.0) || (activeRow >= Double(rows.count))) {
     return ["editedValues": editedValues as Any, "dirtyCells": dirtyCells as Any, "undoChanges": ([] as [Any]) as Any]
   }
-  var col: Any = visibleColumns[Int(activeCol)]
+  var col: Any = specGet(visibleColumns, activeCol)
   if specEq(specGet(col, "editable"), false) {
     return ["editedValues": editedValues as Any, "dirtyCells": dirtyCells as Any, "undoChanges": ([] as [Any]) as Any]
   }
-  var sourceRow: Any = rows[Int(activeRow)]
+  var sourceRow: Any = specGet(rows, activeRow)
   var sourceRowId: Any = (specString(specGet(sourceRow, rowIdField)) as Any)
   var sourceCk: Any = _buildCellKey(sourceRowId, specGet(col, "key"))
   var sourceEdited: Any = editedValues.first(where: { specTruthy({ (e) in specEq(specGet(e, "key"), sourceCk) }($0)) })

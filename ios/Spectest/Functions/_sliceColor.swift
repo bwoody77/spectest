@@ -10,5 +10,5 @@ func _sliceColor(_ d: Any = Optional<Any>.none as Any, _ i: Any = Optional<Any>.
       return specString(fromDatum)
     }
   }
-  return specCoalesce(colors[Int(i)], _defaultColor(i))
+  return specCoalesce(specGet(colors, i), _defaultColor(i))
 }

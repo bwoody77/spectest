@@ -16,7 +16,7 @@ func selectTypeAheadIndex(_ options: Any = Optional<Any>.none as Any, _ buffer: 
       repeated = (false as Any)
     }
   }
-  if specTruthy(specAnd(specAnd(specAnd(repeated, (current >= 0.0)), specLt(current, n)), selTypeAheadHit(options[Int(current)], one))) {
+  if specTruthy(specAnd(specAnd(specAnd(repeated, (current >= 0.0)), specLt(current, n)), selTypeAheadHit(specGet(options, current), one))) {
     for k in specRange(1.0, specNum(n)) {
       var j: Any = (specNum(specAdd(current, k)).truncatingRemainder(dividingBy: specNum(n)) as Any)
       if specTruthy(selTypeAheadHit(specGet(options, j), one)) {

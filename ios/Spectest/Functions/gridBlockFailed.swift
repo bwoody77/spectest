@@ -9,5 +9,5 @@ func gridBlockFailed(_ failed: Any = Optional<Any>.none as Any, _ idx: Any = Opt
   if (idx >= Double(failed.count)) {
     return false
   }
-  return specEq(failed[Int(idx)], true)
+  return specEq(specGet(failed, idx), true)
 }

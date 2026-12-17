@@ -7,7 +7,7 @@ func gridFocusedRow(_ isWindowed: Any = Optional<Any>.none as Any, _ rendered: A
   let start = specDouble(start)
   let idx = specDouble(idx)
   if !(isWindowed) {
-    return shown[Int(idx)]
+    return specGet(shown, idx)
   }
   var rel: Any = ((idx - start) as Any)
   if specLt(rel, 0.0) {

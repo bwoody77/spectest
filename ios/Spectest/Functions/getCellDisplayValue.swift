@@ -13,8 +13,8 @@ func getCellDisplayValue(_ rowIdx: Any = Optional<Any>.none as Any, _ colIdx: An
   if ((colIdx < 0.0) || (colIdx >= Double(visibleColumns.count))) {
     return ""
   }
-  var row: Any = rows[Int(rowIdx)]
-  var col: Any = visibleColumns[Int(colIdx)]
+  var row: Any = specGet(rows, rowIdx)
+  var col: Any = specGet(visibleColumns, colIdx)
   var ck: Any = _buildCellKey(specGet(row, rowIdField), specGet(col, "key"))
   var edited: Any = editedValues.first(where: { specTruthy({ (e) in specEq(specGet(e, "key"), ck) }($0)) })
   if !specIsNil(edited) {
