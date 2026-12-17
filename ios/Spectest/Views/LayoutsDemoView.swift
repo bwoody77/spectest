@@ -268,7 +268,7 @@ struct LayoutsDemoView: View {
                 Button(action: { specClick { vm.setDashNav(specGet(item, "id")) } }) {
                 HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                   Group {
-                    if !specString(specGet(item, "icon")).trimmingCharacters(in: .whitespaces).isEmpty {
+                    if !(specString(specGet(item, "icon")).trimmingCharacters(in: .whitespaces).isEmpty || specString(specGet(item, "icon")) == "none") {
                       Image(systemName: specIconName(specString(specGet(item, "icon"))))
                         .font(.system(size: specPx(18)))
                         .foregroundStyle((specEq(specGet(item, "id"), vm.dashNav) ? ThemeManager.shared.color("interactive") : ThemeManager.shared.color("text-secondary")))
@@ -576,7 +576,7 @@ struct LayoutsDemoView: View {
                 Button(action: { specClick { vm.setSettingsSection(specGet(sec, "id")) } }) {
                 HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
                   Group {
-                    if !specString(specGet(sec, "icon")).trimmingCharacters(in: .whitespaces).isEmpty {
+                    if !(specString(specGet(sec, "icon")).trimmingCharacters(in: .whitespaces).isEmpty || specString(specGet(sec, "icon")) == "none") {
                       Image(systemName: specIconName(specString(specGet(sec, "icon"))))
                         .font(.system(size: specPx(18)))
                         .foregroundStyle((specEq(specGet(sec, "id"), vm.settingsSection) ? ThemeManager.shared.color("interactive") : ThemeManager.shared.color("text-secondary")))

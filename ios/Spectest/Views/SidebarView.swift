@@ -102,7 +102,7 @@ struct SidebarView: View {
               HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 HStack(alignment: .center, spacing: 0) {
                   Group {
-                    if !specString((!specIsNil(specGet(item, "icon")) ? specGet(item, "icon") : "circle")).trimmingCharacters(in: .whitespaces).isEmpty {
+                    if !(specString((!specIsNil(specGet(item, "icon")) ? specGet(item, "icon") : "circle")).trimmingCharacters(in: .whitespaces).isEmpty || specString((!specIsNil(specGet(item, "icon")) ? specGet(item, "icon") : "circle")) == "none") {
                       Image(systemName: specIconName(specString((!specIsNil(specGet(item, "icon")) ? specGet(item, "icon") : "circle"))))
                         .font(.system(size: specPx(18)))
                         .foregroundStyle((specEq(specGet(item, "id"), vm.activeItem) ? ThemeManager.shared.color("interactive") : ThemeManager.shared.color("text-secondary")))

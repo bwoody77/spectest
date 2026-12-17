@@ -76,7 +76,7 @@ struct TabsItemView: View {
           VStack(alignment: .leading, spacing: 0) {
             if !specIsNil(specGet(vm.tab, "icon")) {
               Group {
-                if !specString(specGet(vm.tab, "icon")).trimmingCharacters(in: .whitespaces).isEmpty {
+                if !(specString(specGet(vm.tab, "icon")).trimmingCharacters(in: .whitespaces).isEmpty || specString(specGet(vm.tab, "icon")) == "none") {
                   Image(systemName: specIconName(specString(specGet(vm.tab, "icon"))))
                     .font(.system(size: specPx(14)))
                     .foregroundStyle(Color(hex: vm.iconFg as? String ?? "transparent"))

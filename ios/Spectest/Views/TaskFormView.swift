@@ -110,6 +110,16 @@ struct TaskFormView: View {
             VStack(alignment: .leading, spacing: 4) {
               Text(specString("Task created!")).font(.subheadline.weight(.semibold))
               Text(specString("Your new task has been added to the backlog.")).font(.subheadline)
+              Button(action: { specClick { Task { @MainActor in await vm.dismissSuccess() } } }) {
+                Text(specString("Dismiss"))
+                  .lineLimit(1)
+                  .fixedSize(horizontal: true, vertical: false)
+                  .font(.caption.weight(.medium))
+                  .foregroundStyle(ThemeManager.shared.color("text-secondary"))
+                  .frame(maxWidth: .infinity)
+                  .padding(.horizontal, 4)
+                  .padding(.vertical, 4)
+              }
             }
             Spacer(minLength: 0)
           }

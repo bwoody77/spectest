@@ -109,6 +109,16 @@ struct SettingsPanelView: View {
             VStack(alignment: .leading, spacing: 4) {
               Text(specString("Settings saved!")).font(.subheadline.weight(.semibold))
               Text(specString("Your preferences have been updated.")).font(.subheadline)
+              Button(action: { specClick { Task { @MainActor in await vm.dismissSaved() } } }) {
+                Text(specString("Dismiss"))
+                  .lineLimit(1)
+                  .fixedSize(horizontal: true, vertical: false)
+                  .font(.caption.weight(.medium))
+                  .foregroundStyle(ThemeManager.shared.color("text-secondary"))
+                  .frame(maxWidth: .infinity)
+                  .padding(.horizontal, 4)
+                  .padding(.vertical, 4)
+              }
             }
             Spacer(minLength: 0)
           }

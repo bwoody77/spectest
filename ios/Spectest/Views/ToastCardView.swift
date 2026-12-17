@@ -65,7 +65,7 @@ struct ToastCardView: View {
     VStack(alignment: .leading, spacing: 0) {
       HStack(alignment: .center, spacing: CGFloat(12)) {
         Group {
-          if !specString(vm.toneIcon).trimmingCharacters(in: .whitespaces).isEmpty {
+          if !(specString(vm.toneIcon).trimmingCharacters(in: .whitespaces).isEmpty || specString(vm.toneIcon) == "none") {
             Image(systemName: specIconName(specString(vm.toneIcon)))
               .font(.system(size: specPx(16)))
               .foregroundStyle(Color(hex: vm.toneFg as? String ?? "transparent"))
@@ -93,7 +93,7 @@ struct ToastCardView: View {
           if (vm.hasAction) as? Bool ?? false {
             Button(action: { specClick { Task { @MainActor in await vm.dispatch("action") } } }) {
               HStack(spacing: 4) {
-                if !specString(vm.actionIcon).trimmingCharacters(in: .whitespaces).isEmpty {
+                if !(specString(vm.actionIcon).trimmingCharacters(in: .whitespaces).isEmpty || specString(vm.actionIcon) == "none") {
                   Image(systemName: specIconName(specString(vm.actionIcon)))
                 }
                 Text(specString(vm.actionLabel))

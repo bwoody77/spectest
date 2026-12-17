@@ -91,7 +91,7 @@ struct TreeNodeView: View {
           HStack(alignment: .center, spacing: 0) {
             if !specIsNil(specGet(vm.node, "icon")) {
               Group {
-                if !specString((!specIsNil(specGet(vm.node, "icon")) ? specGet(vm.node, "icon") : "")).trimmingCharacters(in: .whitespaces).isEmpty {
+                if !(specString((!specIsNil(specGet(vm.node, "icon")) ? specGet(vm.node, "icon") : "")).trimmingCharacters(in: .whitespaces).isEmpty || specString((!specIsNil(specGet(vm.node, "icon")) ? specGet(vm.node, "icon") : "")) == "none") {
                   Image(systemName: specIconName(specString((!specIsNil(specGet(vm.node, "icon")) ? specGet(vm.node, "icon") : ""))))
                     .font(.system(size: specPx(16)))
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))

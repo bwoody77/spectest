@@ -51,7 +51,7 @@ struct BottomTabBarView: View {
                 Spacer(minLength: 0)
                 if (specNeq(vm.raisedTabId, "") && specEq(vm.raisedTabId, specGet(tab, "id"))) {
                   Group {
-                    if !specString(specGet(tab, "icon")).trimmingCharacters(in: .whitespaces).isEmpty {
+                    if !(specString(specGet(tab, "icon")).trimmingCharacters(in: .whitespaces).isEmpty || specString(specGet(tab, "icon")) == "none") {
                       Image(systemName: specIconName(specString(specGet(tab, "icon"))))
                         .font(.system(size: specPx("26px")))
                         .foregroundStyle((specEq(vm.activeTab, specGet(tab, "id")) ? ThemeManager.shared.color("on-interactive") : ThemeManager.shared.color("text-tertiary")))
@@ -74,7 +74,7 @@ struct BottomTabBarView: View {
               if (!((specNeq(vm.raisedTabId, "") && specEq(vm.raisedTabId, specGet(tab, "id"))))) {
               VStack(alignment: .leading, spacing: 0) {
                 Group {
-                  if !specString(specGet(tab, "icon")).trimmingCharacters(in: .whitespaces).isEmpty {
+                  if !(specString(specGet(tab, "icon")).trimmingCharacters(in: .whitespaces).isEmpty || specString(specGet(tab, "icon")) == "none") {
                     Image(systemName: specIconName(specString(specGet(tab, "icon"))))
                       .font(.system(size: specPx("22px")))
                       .foregroundStyle((specEq(vm.activeTab, specGet(tab, "id")) ? ThemeManager.shared.color("interactive") : ThemeManager.shared.color("text-tertiary")))

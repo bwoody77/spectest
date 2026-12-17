@@ -29,14 +29,21 @@ struct ActivityIconView: View {
     let _ = vm._specTakeProps(_specParamKey) { vm.activityType = activityType }
     VStack(alignment: .leading, spacing: 0) {
       Group {
-        if !specString(({ () -> Any in switch specString(vm.activityType) {
+        if !(specString(({ () -> Any in switch specString(vm.activityType) {
 case specString("task_created"): return "plus"
 case specString("task_completed"): return "check"
 case specString("task_assigned"): return "user"
 case specString("comment"): return "message-circle"
 case specString("deploy"): return "upload"
 default: return "circle"
-} })()).trimmingCharacters(in: .whitespaces).isEmpty {
+} })()).trimmingCharacters(in: .whitespaces).isEmpty || specString(({ () -> Any in switch specString(vm.activityType) {
+case specString("task_created"): return "plus"
+case specString("task_completed"): return "check"
+case specString("task_assigned"): return "user"
+case specString("comment"): return "message-circle"
+case specString("deploy"): return "upload"
+default: return "circle"
+} })()) == "none") {
           Image(systemName: specIconName(specString(({ () -> Any in switch specString(vm.activityType) {
 case specString("task_created"): return "plus"
 case specString("task_completed"): return "check"

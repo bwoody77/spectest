@@ -50,7 +50,7 @@ struct FABView: View {
         Button(action: { specClick { Task { @MainActor in await vm.dispatch("click") } } }) {
           HStack(alignment: .center, spacing: CGFloat(8)) {
             Group {
-              if !specString(vm.icon).trimmingCharacters(in: .whitespaces).isEmpty {
+              if !(specString(vm.icon).trimmingCharacters(in: .whitespaces).isEmpty || specString(vm.icon) == "none") {
                 Image(systemName: specIconName(specString(vm.icon)))
                   .font(.system(size: specPx(vm.iconSize)))
                   .foregroundStyle(ThemeManager.shared.color("on-interactive"))

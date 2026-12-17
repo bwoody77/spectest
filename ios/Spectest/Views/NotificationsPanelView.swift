@@ -147,12 +147,17 @@ struct NotificationsPanelView: View {
       ForEach(Array(specArr(vm.filteredNotifications).enumerated()), id: \.offset) { idx, notif in
         HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
           Group {
-            if !specString(({ () -> Any in switch specString(specGet(notif, "severity")) {
+            if !(specString(({ () -> Any in switch specString(specGet(notif, "severity")) {
 case specString("success"): return "check"
 case specString("error"): return "alert-triangle"
 case specString("warning"): return "alert-triangle"
 default: return "info"
-} })()).trimmingCharacters(in: .whitespaces).isEmpty {
+} })()).trimmingCharacters(in: .whitespaces).isEmpty || specString(({ () -> Any in switch specString(specGet(notif, "severity")) {
+case specString("success"): return "check"
+case specString("error"): return "alert-triangle"
+case specString("warning"): return "alert-triangle"
+default: return "info"
+} })()) == "none") {
               Image(systemName: specIconName(specString(({ () -> Any in switch specString(specGet(notif, "severity")) {
 case specString("success"): return "check"
 case specString("error"): return "alert-triangle"
