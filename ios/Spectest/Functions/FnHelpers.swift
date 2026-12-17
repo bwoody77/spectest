@@ -4330,11 +4330,13 @@ func specIconName(_ lucide: String) -> String {
         "grip-vertical": "line.3.horizontal",
         "columns-3": "rectangle.split.3x1",
         // Menu's Recipes and cooking pages (bwoody77/menu#25): a recipe with no
-        // picture, Sort, Start cooking, a step's timers and its voice line.
+        // picture, Sort, Start cooking, a step's timers and its voice line (Listen:
+        // bwoody77/menu#39).
         "arrow-up-down": "arrow.up.arrow.down",
         "bell-ring": "bell.and.waves.left.and.right",
         "chef-hat": "frying.pan",
         "image-plus": "photo.badge.plus",
+        "mic": "mic",
         "mic-off": "mic.slash",
         "music": "music.note",
         "square-play": "play.rectangle",
