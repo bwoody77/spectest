@@ -8303,11 +8303,612 @@ func specToISODate(_ str: Any?, _ format: Any?) -> String {
     return specFormatDateOutput(specGet(parts, "year"), specGet(parts, "month"), specGet(parts, "day"), "YYYY-MM-DD")
 }
 
-/// VideoClip's `@extern { canPlayVideoClip, wireVideoClip }` from
-/// "@spec/components/video-clip.js" on iOS: there is no embedded web player, so
-/// VideoClip draws nothing and a screen that asks shows its own link instead.
-func specCanPlayVideoClip(_ unused: Any? = nil) -> Bool { false }
-func specWireVideoClip(_ id: Any?) -> Bool { false }
+/// VideoClip's `@extern { canPlayVideoClip }` from "@spec/components/video-clip.js"
+/// on iOS (SWIFT_RUNTIME_EXTERNS): yes, SpecVideoClip plays a clip (bwoody77/menu#33).
+func specCanPlayVideoClip(_ unused: Any? = nil) -> Bool { true }
+
+#if canImport(UIKit)
+import WebKit
+
+/// The registry's VideoClip on iOS, as ir-to-swift-ui mounts it (bwoody77/menu#33):
+/// a hand-written twin, since the web body hands the player to video-clip.ts,
+/// which puts an iframe in a DOM block. The same seven props, and `ready` /
+/// `time(seconds)` / `ended` / `failed(reason)` through onDispatch.
+///
+/// - A WKWebView holding `specVideoClipPage` (below), which runs video-clip.ts
+///   itself: the same YouTube no-cookie or TikTok v1 embed, the same stop at
+///   `end`, Replay on a new `restart` and failure after 15 s with no player.
+///   What the player says comes back through the `specVideoClip` message
+///   handler. The page's origin is `https://<bundle id>`, the app's own name
+///   as the embedder YouTube asks a WebView app to send.
+/// - 16:9 for YouTube, 9:16 for TikTok, at the width it is given, on black with
+///   radius.md corners; "Loading the video…" over it until the player is ready.
+/// - After `failed` it draws nothing, as the web, until a prop changes.
+/// - Plays inline, and starts without a tap when `autoplay` asks.
+/// - A link the player opens (the logo, "Watch on YouTube") opens in Safari.
+///
+/// Android's twin is SpecVideoClip in runtime-android's VideoClip.kt.
+struct SpecVideoClip: View {
+    var provider: Any? = "youtube"
+    var video: Any? = ""
+    var start: Any? = 0
+    var end: Any? = 0
+    var autoplay: Any? = true
+    var restart: Any? = 0
+    var label: Any? = ""
+    var onDispatch: ((Any?, Any?) -> Void)? = nil
+
+    @State private var ready = false
+    @State private var failed = false
+
+    /// The options `specVideoClip(…)` takes on the page, as wireVideoClip reads them, as JSON.
+    private var options: String {
+        let o: [String: Any] = [
+            "provider": specString(provider), "video": specString(video),
+            "start": specNum(start), "end": specNum(end), "autoplay": specTruthy(autoplay),
+            "restart": specNum(restart), "label": specString(label),
+        ]
+        guard let data = try? JSONSerialization.data(withJSONObject: o, options: [.sortedKeys]) else { return "{}" }
+        return String(decoding: data, as: UTF8.self)
+    }
+
+    var body: some View {
+        let opts = options
+        VStack(spacing: 0) {
+            if !specString(video).isEmpty && !failed {
+                ZStack {
+                    SpecVideoClipWeb(options: opts, label: specString(label)) { kind, value in heard(kind, value) }
+                    if !ready {
+                        VStack(spacing: 8) {
+                            ProgressView().tint(.white)
+                            Text(SpecVideoClipWords.loading())
+                                .font(.footnote)
+                                .foregroundStyle(Color.white.opacity(0.8))
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(Color.black)
+                    }
+                }
+                .frame(maxWidth: .infinity)
+                .aspectRatio(specString(provider) == "tiktok" ? 9.0 / 16.0 : 16.0 / 9.0, contentMode: .fit)
+                .background(Color.black)
+                .clipShape(RoundedRectangle(cornerRadius: ThemeManager.shared.radius("md")))
+            }
+        }
+        // A failed clip draws nothing until a prop changes; then a new player
+        // loads, as the web's wire builds a new frame.
+        .onChange(of: opts) { _, _ in
+            if failed { failed = false; ready = false }
+        }
+    }
+
+    private func heard(_ kind: String, _ value: Any?) {
+        switch kind {
+        case "loading": ready = false; failed = false
+        case "ready": ready = true; onDispatch?("ready", [] as [Any])
+        case "time": onDispatch?("time", [specNum(value)] as [Any])
+        case "ended": onDispatch?("ended", [] as [Any])
+        case "failed":
+            failed = true
+            onDispatch?("failed", [value.map { specString($0) } ?? "error"] as [Any])
+        default: break
+        }
+    }
+}
+
+/// SpecVideoClip's words. Spec's native builds have no locale yet, so as
+/// SpecAvatarWords: any `es` reads video-clip.es-419.json's Spanish.
+enum SpecVideoClipWords {
+    static func loading(lang: String? = nil) -> String {
+        SpecAvatarWords.isSpanish(lang ?? Locale.preferredLanguages.first ?? "en") ? "Cargando el video…" : "Loading the video…"
+    }
+}
+
+/// The WKWebView under SpecVideoClip, and what was last sent to its page.
+struct SpecVideoClipWeb: UIViewRepresentable {
+    let options: String
+    let label: String
+    let onClip: (String, Any?) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    func makeUIView(context: Context) -> WKWebView {
+        let config = WKWebViewConfiguration()
+        config.allowsInlineMediaPlayback = true
+        config.mediaTypesRequiringUserActionForPlayback = []
+        config.userContentController.add(context.coordinator, name: "specVideoClip")
+        let web = WKWebView(frame: .zero, configuration: config)
+        web.isOpaque = false
+        web.backgroundColor = .black
+        web.scrollView.backgroundColor = .black
+        web.scrollView.isScrollEnabled = false
+        web.navigationDelegate = context.coordinator
+        web.uiDelegate = context.coordinator
+        web.accessibilityLabel = label
+        let c = context.coordinator
+        c.web = web
+        c.onClip = onClip
+        c.options = options
+        let host = (Bundle.main.bundleIdentifier ?? "app.spec").lowercased()
+        web.loadHTMLString(specVideoClipPage, baseURL: URL(string: "https://\(host)/"))
+        return web
+    }
+
+    func updateUIView(_ web: WKWebView, context: Context) {
+        context.coordinator.onClip = onClip
+        web.accessibilityLabel = label
+        context.coordinator.play(options)
+    }
+
+    static func dismantleUIView(_ web: WKWebView, coordinator: Coordinator) {
+        web.configuration.userContentController.removeScriptMessageHandler(forName: "specVideoClip")
+        web.stopLoading()
+        coordinator.web = nil
+    }
+
+    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
+        weak var web: WKWebView?
+        var onClip: ((String, Any?) -> Void)?
+        var options = ""
+        var sent = ""
+        var loaded = false
+
+        /// Plays `o` once the page is up; a call with the options already sent does nothing.
+        func play(_ o: String) {
+            options = o
+            guard loaded, let web, o != sent else { return }
+            sent = o
+            web.evaluateJavaScript("window.specVideoClip(\(o))", completionHandler: nil)
+        }
+
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            if loaded { return }
+            loaded = true
+            play(options)
+        }
+
+        /// One `{"kind","value"}` message from the page.
+        func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
+            guard let s = message.body as? String,
+                  let m = try? JSONSerialization.jsonObject(with: Data(s.utf8)) as? [String: Any],
+                  let kind = m["kind"] as? String else { return }
+            let value = m["value"]
+            onClip?(kind, value is NSNull ? nil : value)
+        }
+
+        /// A link the player opens in the page itself leaves for Safari; its frames load as they will.
+        func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
+                     decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+            if loaded, action.targetFrame?.isMainFrame == true, let url = action.request.url {
+                UIApplication.shared.open(url)
+                decisionHandler(.cancel)
+                return
+            }
+            decisionHandler(.allow)
+        }
+
+        /// A link the player opens in a new window leaves for Safari too.
+        func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                     for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+            if let url = action.request.url { UIApplication.shared.open(url) }
+            return nil
+        }
+    }
+}
+
+// BEGIN GENERATED by packages/components/scripts/video-clip-page.mjs: VideoClip's player page.
+// Do not edit: it is src/video-clip.ts with its bridge (packages/components/scripts/video-clip-page.mjs).
+let specVideoClipPage: String = #"""
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000}[data-video-clip]{position:absolute;top:0;left:0;right:0;bottom:0}</style>
+</head><body><div data-video-clip="clip"></div>
+<script>
+(function () {
+"use strict";
+const YOUTUBE_ORIGIN = 'https://www.youtube-nocookie.com';
+const TIKTOK_ORIGIN = 'https://www.tiktok.com';
+const ALLOW = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+const READY_TIMEOUT_MS = 15000;
+const LISTEN_EVERY_MS = 250;
+const TIME_EVERY_MS = 200;
+const SWEEP_EVERY_MS = 1000;
+const ATTACH_ATTEMPTS = 125;
+function canPlayVideoClip() {
+    return true;
+}
+function providerOf(p) {
+    return p === 'youtube' || p === 'tiktok' ? p : null;
+}
+function isVideoId(provider, video) {
+    if (provider === 'youtube')
+        return /^[A-Za-z0-9_-]{11}$/.test(video);
+    if (provider === 'tiktok')
+        return /^\d{1,30}$/.test(video);
+    return false;
+}
+function seconds(n) {
+    const v = Number(n);
+    return Number.isFinite(v) && v > 0 ? v : 0;
+}
+function videoClipUrl(o, origin) {
+    var _a;
+    const provider = providerOf(o.provider);
+    const video = String((_a = o.video) !== null && _a !== void 0 ? _a : '');
+    if (!provider || !isVideoId(provider, video))
+        return '';
+    const autoplay = o.autoplay ? '1' : '0';
+    if (provider === 'youtube') {
+        const start = Math.floor(seconds(o.start));
+        const end = seconds(o.end);
+        const q = [
+            'enablejsapi=1', 'playsinline=1', 'rel=0', 'modestbranding=1',
+            `start=${start}`,
+            ...(end > 0 ? [`end=${Math.ceil(end)}`] : []),
+            `autoplay=${autoplay}`,
+            `origin=${encodeURIComponent(origin)}`,
+        ];
+        return `${YOUTUBE_ORIGIN}/embed/${video}?${q.join('&')}`;
+    }
+    const q = [
+        `autoplay=${autoplay}`, 'controls=1', 'progress_bar=1', 'play_button=1', 'volume_control=1',
+        'fullscreen_button=1', 'timestamp=1', 'music_info=0', 'description=0', 'rel=0',
+        'native_context_menu=0', 'closed_caption=1',
+    ];
+    return `${TIKTOK_ORIGIN}/player/v1/${video}?${q.join('&')}`;
+}
+function asObject(data) {
+    if (typeof data === 'string') {
+        try {
+            data = JSON.parse(data);
+        }
+        catch {
+            return null;
+        }
+    }
+    return data && typeof data === 'object' && !Array.isArray(data) ? data : null;
+}
+function youTubeFailure(code) {
+    const n = Number(code);
+    if (n === 100)
+        return 'unavailable';
+    if (n === 101 || n === 150)
+        return 'not-embeddable';
+    return 'error';
+}
+function parseYouTubeMessage(data) {
+    const m = asObject(data);
+    if (!m || typeof m.event !== 'string')
+        return [];
+    switch (m.event) {
+        case 'onReady': return [{ kind: 'ready' }];
+        case 'onError': return [{ kind: 'error', reason: youTubeFailure(m.info) }];
+        case 'onStateChange': return Number(m.info) === 0 ? [{ kind: 'ended' }] : [];
+        case 'infoDelivery': {
+            const info = asObject(m.info);
+            if (!info || info.duration === 0)
+                return [];
+            const out = [];
+            if (typeof info.currentTime === 'number' && Number.isFinite(info.currentTime)) {
+                out.push({ kind: 'time', seconds: info.currentTime });
+            }
+            if (info.playerState === 0)
+                out.push({ kind: 'ended' });
+            return out;
+        }
+        default: return [];
+    }
+}
+function parseTikTokMessage(data) {
+    const m = asObject(data);
+    if (!m || m['x-tiktok-player'] !== true || typeof m.type !== 'string')
+        return [];
+    switch (m.type) {
+        case 'onPlayerReady': return [{ kind: 'ready' }];
+        case 'onError': return [{ kind: 'error', reason: 'not-embeddable' }];
+        case 'onStateChange': return Number(m.value) === 0 ? [{ kind: 'ended' }] : [];
+        case 'onCurrentTime': {
+            const v = asObject(m.value);
+            const t = v ? v.currentTime : m.value;
+            return typeof t === 'number' && Number.isFinite(t) ? [{ kind: 'time', seconds: t }] : [];
+        }
+        default: return [];
+    }
+}
+function parseVideoClipMessage(provider, origin, data) {
+    if (provider === 'youtube')
+        return origin === YOUTUBE_ORIGIN ? parseYouTubeMessage(data) : [];
+    if (provider === 'tiktok')
+        return origin === TIKTOK_ORIGIN ? parseTikTokMessage(data) : [];
+    return [];
+}
+function staleAfterReplay(end, e) {
+    if (e.kind === 'ended')
+        return true;
+    return e.kind === 'time' && end > 0 && e.seconds >= end - 0.5;
+}
+const wires = new Map();
+let sweepTimer = null;
+function later(fn) {
+    setTimeout(fn, 0);
+}
+function clearTimers(w) {
+    for (const t of w.timers)
+        clearTimeout(t);
+    w.timers = [];
+    if (w.attach)
+        clearTimeout(w.attach);
+    w.attach = null;
+}
+function drop(id) {
+    const w = wires.get(id);
+    if (!w)
+        return;
+    clearTimers(w);
+    wires.delete(id);
+    if (wires.size === 0) {
+        window.removeEventListener('message', onMessage);
+        if (sweepTimer)
+            clearInterval(sweepTimer);
+        sweepTimer = null;
+    }
+}
+function sweep() {
+    for (const w of Array.from(wires.values())) {
+        if (w.frame && !w.frame.isConnected)
+            drop(w.id);
+    }
+}
+function listen() {
+    if (sweepTimer)
+        return;
+    window.addEventListener('message', onMessage);
+    sweepTimer = setInterval(sweep, SWEEP_EVERY_MS);
+}
+function post(w, message) {
+    var _a;
+    const win = (_a = w.frame) === null || _a === void 0 ? void 0 : _a.contentWindow;
+    if (!win)
+        return;
+    if (w.opts.provider === 'youtube')
+        win.postMessage(JSON.stringify(message), YOUTUBE_ORIGIN);
+    else
+        win.postMessage(message, TIKTOK_ORIGIN);
+}
+function command(w, what, at = 0) {
+    if (w.opts.provider === 'youtube') {
+        if (what === 'seek')
+            post(w, { event: 'command', func: 'seekTo', args: [at, true] });
+        else
+            post(w, { event: 'command', func: what === 'play' ? 'playVideo' : 'pauseVideo', args: [] });
+    }
+    else {
+        if (what === 'seek')
+            post(w, { type: 'seekTo', value: at, 'x-tiktok-player': true });
+        else
+            post(w, { type: what, 'x-tiktok-player': true });
+    }
+}
+function fail(w, reason) {
+    var _a;
+    const { id, onClip } = w;
+    (_a = w.frame) === null || _a === void 0 ? void 0 : _a.remove();
+    drop(id);
+    onClip('failed', reason);
+}
+function replay(w) {
+    const start = seconds(w.opts.start);
+    w.ended = false;
+    w.replaying = true;
+    if (w.opts.provider === 'youtube') {
+        const end = seconds(w.opts.end);
+        post(w, { event: 'command', func: 'loadVideoById', args: [{ videoId: w.opts.video, startSeconds: start, ...(end > 0 ? { endSeconds: end } : {}) }] });
+    }
+    else {
+        command(w, 'seek', start);
+        command(w, 'play');
+    }
+    w.lastTime = start;
+    w.sentAt = Date.now();
+    w.onClip('time', start);
+}
+function handle(w, e) {
+    if (e.kind === 'error') {
+        fail(w, e.reason);
+        return;
+    }
+    if (!w.ready && (e.kind === 'ready' || e.kind === 'time')) {
+        w.ready = true;
+        clearTimers(w);
+        w.onClip('ready');
+        if (w.opts.provider === 'tiktok') {
+            const start = seconds(w.opts.start);
+            if (start > 0)
+                command(w, 'seek', start);
+            if (w.opts.autoplay)
+                command(w, 'play');
+        }
+        else if (w.opts.autoplay) {
+            command(w, 'play');
+        }
+        if (e.kind === 'ready')
+            return;
+    }
+    if (w.replaying) {
+        if (staleAfterReplay(seconds(w.opts.end), e))
+            return;
+        if (e.kind === 'time')
+            w.replaying = false;
+    }
+    if (e.kind === 'ended') {
+        if (!w.ended) {
+            w.ended = true;
+            w.onClip('ended');
+        }
+        return;
+    }
+    if (e.kind !== 'time')
+        return;
+    const end = seconds(w.opts.end);
+    if (w.ended && end > 0 && e.seconds < end - 0.5)
+        w.ended = false;
+    if (end > 0 && e.seconds >= end && !w.ended) {
+        command(w, 'pause');
+        w.ended = true;
+        w.lastTime = e.seconds;
+        w.onClip('time', e.seconds);
+        w.onClip('ended');
+        return;
+    }
+    const now = Date.now();
+    const newSecond = Math.floor(e.seconds) !== Math.floor(w.lastTime);
+    if (e.seconds !== w.lastTime && (newSecond || now - w.sentAt >= TIME_EVERY_MS)) {
+        w.lastTime = e.seconds;
+        w.sentAt = now;
+        w.onClip('time', e.seconds);
+    }
+}
+function onMessage(ev) {
+    sweep();
+    for (const w of wires.values()) {
+        if (!w.frame || ev.source !== w.frame.contentWindow)
+            continue;
+        const events = parseVideoClipMessage(w.opts.provider, ev.origin, ev.data);
+        if (events.length === 0)
+            return;
+        w.answered = true;
+        for (const e of events) {
+            if (wires.get(w.id) !== w)
+                return;
+            handle(w, e);
+        }
+        return;
+    }
+}
+function build(w, host) {
+    var _a;
+    const url = videoClipUrl(w.opts, location.origin);
+    const frame = document.createElement('iframe');
+    frame.setAttribute('allow', ALLOW);
+    frame.setAttribute('allowfullscreen', '');
+    frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    frame.title = String((_a = w.opts.label) !== null && _a !== void 0 ? _a : '');
+    frame.style.cssText = 'display:block;width:100%;height:100%;border:0;background:#000';
+    frame.src = url;
+    clearTimers(w);
+    w.frame = frame;
+    w.ready = false;
+    w.answered = false;
+    w.ended = false;
+    w.replaying = false;
+    w.lastTime = -1;
+    w.sentAt = 0;
+    if (w.opts.provider === 'youtube') {
+        frame.addEventListener('load', () => {
+            const ask = () => {
+                if (wires.get(w.id) !== w || w.frame !== frame || w.answered)
+                    return;
+                post(w, { event: 'listening', id: w.id, channel: 'widget' });
+                w.timers.push(setTimeout(ask, LISTEN_EVERY_MS));
+            };
+            ask();
+        });
+    }
+    w.timers.push(setTimeout(() => {
+        if (wires.get(w.id) === w && w.frame === frame && !w.ready)
+            fail(w, 'timeout');
+    }, READY_TIMEOUT_MS));
+    host.replaceChildren(frame);
+}
+function hostOf(id) {
+    return document.querySelector(`[data-video-clip="${id}"]`);
+}
+function attach(w) {
+    let attempts = 0;
+    const step = () => {
+        w.attach = null;
+        if (wires.get(w.id) !== w)
+            return;
+        const host = hostOf(w.id);
+        if (host) {
+            build(w, host);
+            return;
+        }
+        if (attempts++ >= ATTACH_ATTEMPTS) {
+            drop(w.id);
+            return;
+        }
+        w.attach = setTimeout(step, 16);
+    };
+    w.attach = setTimeout(step, 0);
+}
+function key(o) {
+    return `${o.provider}|${o.video}`;
+}
+function wireVideoClip(id, opts, onClip) {
+    var _a, _b, _c, _d, _e, _f;
+    if (typeof document === 'undefined')
+        return false;
+    sweep();
+    const o = {
+        provider: String((_a = opts === null || opts === void 0 ? void 0 : opts.provider) !== null && _a !== void 0 ? _a : ''),
+        video: String((_b = opts === null || opts === void 0 ? void 0 : opts.video) !== null && _b !== void 0 ? _b : ''),
+        start: seconds(opts === null || opts === void 0 ? void 0 : opts.start),
+        end: seconds(opts === null || opts === void 0 ? void 0 : opts.end),
+        autoplay: (opts === null || opts === void 0 ? void 0 : opts.autoplay) !== false,
+        restart: Number(opts === null || opts === void 0 ? void 0 : opts.restart) || 0,
+        label: String((_c = opts === null || opts === void 0 ? void 0 : opts.label) !== null && _c !== void 0 ? _c : ''),
+    };
+    const known = wires.get(id);
+    if (known && key(known.opts) === key(o)) {
+        const before = known.opts;
+        known.opts = o;
+        known.onClip = onClip;
+        if (known.frame)
+            known.frame.title = (_d = o.label) !== null && _d !== void 0 ? _d : '';
+        const moved = before.start !== o.start || before.end !== o.end || before.restart !== o.restart;
+        if (moved && known.ready)
+            replay(known);
+        else if (moved && ((_e = known.frame) === null || _e === void 0 ? void 0 : _e.parentElement))
+            build(known, known.frame.parentElement);
+        return true;
+    }
+    if (known) {
+        (_f = known.frame) === null || _f === void 0 ? void 0 : _f.remove();
+        drop(id);
+    }
+    if (o.video === '')
+        return true;
+    const provider = providerOf(o.provider);
+    if (!provider || !isVideoId(provider, o.video)) {
+        later(() => onClip('failed', 'error'));
+        return true;
+    }
+    const w = {
+        id, opts: o, onClip, frame: null, ready: false, answered: false,
+        ended: false, replaying: false, lastTime: -1, sentAt: 0, timers: [], attach: null,
+    };
+    wires.set(id, w);
+    listen();
+    later(() => { if (wires.get(id) === w)
+        onClip('loading'); });
+    attach(w);
+    return true;
+}
+function specVideoClipPost(kind, value) {
+  var m = JSON.stringify({ kind: kind, value: value === undefined ? null : value });
+  var w = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.specVideoClip;
+  if (w) w.postMessage(m);
+  else if (window.SpecVideoClip) window.SpecVideoClip.post(m);
+}
+window.specVideoClip = function (opts) { return wireVideoClip("clip", opts, specVideoClipPost); };
+})();
+</script>
+</body></html>
+"""#
+// END GENERATED VideoClip player page.
+#endif
 
 /// file-pick.js's `@extern { pickFiles }` on iOS (SWIFT_RUNTIME_EXTERNS): one
 /// file through the document picker, as the web's hidden input answers it:
