@@ -88,7 +88,7 @@ struct WizardStep2View: View {
             .lineLimit(1)
             .fixedSize(horizontal: true, vertical: false)
             .font(.subheadline.weight(.medium))
-            .foregroundStyle(ThemeManager.shared.color("interactive"))
+            .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
         }

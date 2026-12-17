@@ -116,7 +116,7 @@ struct ToastCardView: View {
           Image(systemName: specIconName(specString("x")))
             .accessibilityLabel(specString("Dismiss"))
             .font(.footnote.weight(.medium))
-            .foregroundStyle(ThemeManager.shared.color("interactive"))
+            .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             .padding(.horizontal, 9)
             .padding(.vertical, 9)
         }

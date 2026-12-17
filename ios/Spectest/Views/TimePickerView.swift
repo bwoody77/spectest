@@ -327,7 +327,7 @@ struct TimePickerView: View {
                 .lineLimit(1)
                 .fixedSize(horizontal: true, vertical: false)
                 .font(.footnote.weight(.medium))
-                .foregroundStyle(ThemeManager.shared.color("interactive"))
+                .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                 .padding(.horizontal, 10)
                 .padding(.vertical, 4)
             }

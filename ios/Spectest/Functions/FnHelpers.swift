@@ -4149,16 +4149,20 @@ func specTextareaLines(_ rows: Any?) -> ClosedRange<Int> {
     return r...max(r, 6)
 }
 
-/// Maps Lucide icon names (used in Spec) to SF Symbols equivalents.
+/// Maps Lucide icon names (used in Spec) to SF Symbols equivalents. Lucide
+/// draws outlines, so each maps to the outline symbol, not its `.fill`: Menu's
+/// grocery house button drew a solid house where the web has an outline
+/// (I-9928). A filled symbol stays only where it marks a set state beside an
+/// outline one (bookmark-check, square-check).
 /// Its keys are also IOS_MAPPED_ICON_NAMES (ios-icon-names.ts), which the iOS
 /// build's unmapped-name warning reads: add a name to both (I-9530).
 func specIconName(_ lucide: String) -> String {
     let map: [String: String] = [
         // Navigation & Actions
-        "home": "house.fill",
+        "home": "house",
         // Lucide renamed home → house and ships log-in beside log-out; Vector's
         // More rows ("Log In as User…") drew the placeholder (Vector #1550).
-        "house": "house.fill",
+        "house": "house",
         "arrow-left": "chevron.left",
         "arrow-right": "chevron.right",
         "plus": "plus",
@@ -4168,7 +4172,7 @@ func specIconName(_ lucide: String) -> String {
         "pencil": "pencil",
         "history": "clock.arrow.circlepath",
         "check": "checkmark",
-        "check-circle": "checkmark.circle.fill",
+        "check-circle": "checkmark.circle",
         "circle": "circle",
         "x": "xmark",
         "menu": "line.3.horizontal",
@@ -4177,33 +4181,33 @@ func specIconName(_ lucide: String) -> String {
         // Content
         "list": "list.bullet",
         "clipboard": "doc.on.clipboard",
-        "flag": "flag.fill",
+        "flag": "flag",
         "flag-off": "flag.slash",
         "layout": "rectangle.grid.2x2",
-        "eye": "eye.fill",
-        "eye-off": "eye.slash.fill",
+        "eye": "eye",
+        "eye-off": "eye.slash",
         "eye-closed": "eye.slash",
-        "star": "star.fill",
+        "star": "star",
         "bookmark": "bookmark",
         "bookmark-check": "bookmark.fill",
-        "user": "person.fill",
+        "user": "person",
         "globe": "globe",
-        "info": "info.circle.fill",
-        "settings": "gearshape.fill",
+        "info": "info.circle",
+        "settings": "gearshape",
         "monitor": "desktopcomputer",
 
         // Status & Feedback
-        "alert-triangle": "exclamationmark.triangle.fill",
-        "bell": "bell.fill",
+        "alert-triangle": "exclamationmark.triangle",
+        "bell": "bell",
         "loader": "arrow.triangle.2.circlepath",
-        "clock": "clock.fill",
-        "zap": "bolt.fill",
+        "clock": "clock",
+        "zap": "bolt",
         "activity": "waveform.path.ecg",
 
         // Charts & Data
-        "bar-chart": "chart.bar.fill",
-        "chart-column": "chart.bar.fill",
-        "palette": "paintpalette.fill",
+        "bar-chart": "chart.bar",
+        "chart-column": "chart.bar",
+        "palette": "paintpalette",
 
         // Added 2026-09-15. Every name below was verified against
         // NSImage(systemSymbolName:) rather than guessed — a wrong name is
@@ -4226,97 +4230,97 @@ func specIconName(_ lucide: String) -> String {
         "external-link": "arrow.up.right.square",
 
         // Status
-        "circle-alert": "exclamationmark.circle.fill",
-        "alert-circle": "exclamationmark.circle.fill",
-        "circle-check": "checkmark.circle.fill",
-        "x-circle": "xmark.circle.fill",
-        "shield": "shield.fill",
-        "shield-check": "checkmark.shield.fill",
+        "circle-alert": "exclamationmark.circle",
+        "alert-circle": "exclamationmark.circle",
+        "circle-check": "checkmark.circle",
+        "x-circle": "xmark.circle",
+        "shield": "shield",
+        "shield-check": "checkmark.shield",
         "wifi": "wifi",
         "wifi-off": "wifi.slash",
 
         // Content & documents
-        "file-text": "doc.text.fill",
-        "file": "doc.fill",
+        "file-text": "doc.text",
+        "file": "doc",
         "paperclip": "paperclip",
-        "image": "photo.fill",
-        "copy": "doc.on.doc.fill",
-        "save": "square.and.arrow.down.fill",
-        "printer": "printer.fill",
+        "image": "photo",
+        "copy": "doc.on.doc",
+        "save": "square.and.arrow.down",
+        "printer": "printer",
         "qr-code": "qrcode",
         "scan": "viewfinder",
         "scan-line": "viewfinder",
         "scan-qr-code": "qrcode.viewfinder",
-        "book": "book.fill",
-        "book-open": "book.pages.fill",
-        "graduation-cap": "graduationcap.fill",
+        "book": "book",
+        "book-open": "book.pages",
+        "graduation-cap": "graduationcap",
         "link": "link",
         "filter": "line.3.horizontal.decrease.circle",
         "sliders-horizontal": "slider.horizontal.3",
 
         // People & comms
-        "mail": "envelope.fill",
-        "send": "paperplane.fill",
-        "phone": "phone.fill",
-        "users": "person.2.fill",
+        "mail": "envelope",
+        "send": "paperplane",
+        "phone": "phone",
+        "users": "person.2",
         "user-plus": "person.badge.plus",
-        "inbox": "tray.fill",
-        "message-square": "message.fill",
+        "inbox": "tray",
+        "message-square": "message",
         "pen-line": "pencil.line",
-        "lock": "lock.fill",
-        "unlock": "lock.open.fill",
+        "lock": "lock",
+        "unlock": "lock.open",
         "log-out": "rectangle.portrait.and.arrow.right",
         "log-in": "arrow.right.to.line",
 
         // Money
-        "credit-card": "creditcard.fill",
+        "credit-card": "creditcard",
         // Vector's flight-school More screen (2026-10-16): Charges and Fuel
         // Receipts drew the dashed question mark.
-        "wallet": "wallet.bifold.fill",
-        "receipt": "receipt.fill",
+        "wallet": "wallet.bifold",
+        "receipt": "receipt",
         "file-search": "doc.text.magnifyingglass",
-        "dollar-sign": "dollarsign.circle.fill",
+        "dollar-sign": "dollarsign.circle",
 
         // Time & media
         "calendar": "calendar",
         "calendar-days": "calendar",
         "timer": "timer",
-        "play": "play.fill",
-        "pause": "pause.fill",
+        "play": "play",
+        "pause": "pause",
         "square": "square",
         "square-check": "checkmark.square.fill",
         "square-check-big": "checkmark.square.fill",
         "minus": "minus",
-        "camera": "camera.fill",
-        "trash": "trash.fill",
-        "trash-2": "trash.fill",
-        "download": "arrow.down.circle.fill",
-        "upload": "arrow.up.circle.fill",
+        "camera": "camera",
+        "trash": "trash",
+        "trash-2": "trash",
+        "download": "arrow.down.circle",
+        "upload": "arrow.up.circle",
 
         // Aviation / ops — the charter and maintenance entries lean on these
         "plane": "airplane",
-        "map-pin": "mappin.circle.fill",
-        "map": "map.fill",
-        "navigation": "location.north.fill",
+        "map-pin": "mappin.circle",
+        "map": "map",
+        "navigation": "location.north",
         "gauge": "gauge.medium",
         "thermometer": "thermometer.medium",
-        "droplet": "drop.fill",
-        "fuel": "fuelpump.fill",
+        "droplet": "drop",
+        "fuel": "fuelpump",
         // Ground, lodging and bookings — the charter pilot app's destination
         // card (2026-10-05). Unmapped names fall to the dashed question mark
         // below, which is what a car and a hotel row showed on the phone.
-        "truck": "truck.box.fill",
-        "car": "car.fill",
-        "bus": "bus.fill",
-        "moon": "moon.fill",
-        "bed": "bed.double.fill",
-        "bed-double": "bed.double.fill",
-        "hotel": "bed.double.fill",
-        "building": "building.2.fill",
+        "truck": "truck.box",
+        "car": "car",
+        "bus": "bus",
+        "moon": "moon",
+        "bed": "bed.double",
+        "bed-double": "bed.double",
+        "hotel": "bed.double",
+        "building": "building.2",
         "clipboard-check": "checklist",
-        "clipboard-list": "list.clipboard.fill",
-        "wrench": "wrench.and.screwdriver.fill",
-        "cloud": "cloud.fill",
+        "clipboard-list": "list.clipboard",
+        "wrench": "wrench.and.screwdriver",
+        "cloud": "cloud",
         "wind": "wind",
         // ParFlight's round rows and Play tab (bwoody77/discgolf#18).
         "target": "target",
@@ -4818,12 +4822,14 @@ enum SpecGridTrack {
     case flexible(Double?, Double?)
     /// `repeat(auto-fill | auto-fit, minmax(Npx, …))`: as many columns of at least N as fit.
     case adaptive(Double)
+    /// `auto`: as wide as its widest cell (I-9928).
+    case auto
 }
 
 /// The columns of a `columns:` rule: `repeat(N, …)` written out, a length as a
-/// fixed column, `minmax(A, B)` as one that flexes between its lengths, and
-/// `fr`, `auto` and the rest as a plain flexible column. A rule with nothing in
-/// it is one column.
+/// fixed column, `minmax(A, B)` as one that flexes between its lengths, `auto`
+/// as a column its content sizes, and `fr` and the rest as a plain flexible
+/// column. A rule with nothing in it is one column.
 func specGridTracks(_ rule: String) -> [SpecGridTrack] {
     /// Split at `sep` outside parentheses.
     func split(_ s: Substring, _ sep: (Character) -> Bool) -> [Substring] {
@@ -4854,6 +4860,7 @@ func specGridTracks(_ rule: String) -> [SpecGridTrack] {
                 return Array(repeating: tracks(Substring(inner)), count: max(1, Int(count) ?? 1)).flatMap { $0 }
             }
             if let m = args(t, "minmax") { return [.flexible(length(m.first), m.count > 1 ? length(m[1]) : nil)] }
+            if t == "auto" { return [.auto] }
             return [length(t).map { .fixed($0) } ?? .flexible(nil, nil)]
         }
     }
@@ -4866,17 +4873,19 @@ func specGridTracks(_ rule: String) -> [SpecGridTrack] {
 /// computed), its columns `gap` apart as the web's are: a GridItem with no
 /// spacing is given 8 pt, and a grid with no `gap:` passes 0 (I-9481).
 /// SwiftUI's columns have no weights, so `2fr 1fr` is two equal columns, and a
-/// `minmax` minimum is what keeps the wider one wide. `alignment` is the
-/// grid's `align:` (start → .leading, end → .trailing); nil keeps GridItem's
-/// centre.
-func specGridColumns(_ v: Any?, gap: CGFloat, alignment: Alignment? = nil) -> [GridItem] {
+/// `minmax` minimum is what keeps the wider one wide. An `auto` track is as
+/// wide as its widest cell, the flexible columns sharing the rest (SpecGrid,
+/// I-9928). `alignment` is the grid's `align:` (start → .leading, end →
+/// .trailing); nil keeps GridItem's centre.
+func specGridColumns(_ v: Any?, gap: CGFloat, alignment: Alignment? = nil) -> [SpecGridColumn] {
     specGridTracks(specString(v)).map { t in
         switch t {
-        case .fixed(let w): return GridItem(.fixed(CGFloat(w)), spacing: gap, alignment: alignment)
-        case .adaptive(let min): return GridItem(.adaptive(minimum: CGFloat(min)), spacing: gap, alignment: alignment)
+        case .fixed(let w): return SpecGridColumn(GridItem(.fixed(CGFloat(w)), spacing: gap, alignment: alignment))
+        case .adaptive(let min): return SpecGridColumn(GridItem(.adaptive(minimum: CGFloat(min)), spacing: gap, alignment: alignment))
+        case .auto: return .auto(spacing: gap, alignment: alignment)
         case .flexible(let lo, let hi):
             let min = CGFloat(lo ?? 10)
-            return GridItem(.flexible(minimum: min, maximum: hi.map { max(min, CGFloat($0)) } ?? .infinity), spacing: gap, alignment: alignment)
+            return SpecGridColumn(GridItem(.flexible(minimum: min, maximum: hi.map { max(min, CGFloat($0)) } ?? .infinity), spacing: gap, alignment: alignment))
         }
     }
 }
@@ -8980,6 +8989,8 @@ func specButtonIsFilled(_ variant: String) -> Bool {
 func specButtonInk(_ variant: String) -> Color {
     if specButtonIsFilled(variant) { return .white }
     if variant == "primary-outline" { return ThemeManager.shared.color("interactive-text") }
+    // The web's secondary text, not the accent (I-9928); a link stays interactive.
+    if variant == "ghost" { return ThemeManager.shared.color("text-secondary") }
     return ThemeManager.shared.color(variant == "destructive-outline" ? "destructive" : "interactive")
 }
 
