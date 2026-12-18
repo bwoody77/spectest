@@ -9,8 +9,11 @@ func gridRowBg(_ kind: Any = Optional<Any>.none as Any, _ hovered: Any = Optiona
   let paints = (paints as? [String: Any]) ?? [:]
   let base = specString(base)
   let rowBg = specString(rowBg)
-  if (kind != "row") {
+  if (kind == "group") {
     return specGet(paints, "group")
+  }
+  if (kind != "row") {
+    return specGet(paints, "total")
   }
   if hovered {
     return specGet(paints, "hover")

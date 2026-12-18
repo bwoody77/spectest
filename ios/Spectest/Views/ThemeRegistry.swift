@@ -234,6 +234,7 @@ enum SpecThemeRegistry {
     "grid-filterBorder": "#d1d5db",
     "grid-rowBorder": "#f1f5f9",
     "grid-selectedBg": "#e0f2fe",
+    "grid-groupBg": "#f8fafc",
     "scrollbar-color": "#94a3b8 transparent",
     "borderWidth-default": "1px",
     "borderWidth-strong": "2px",
