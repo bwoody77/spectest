@@ -10,6 +10,8 @@ final class TabsMoreButtonViewModel {
   var open: Any = false
   var size: Any = "md"
   var variant: Any = "pill"
+  var md: Any { SpecViewport.shared.width >= 768 }
+  var touchMinHeight: Any { ((specEq(variant, "underline") && ((!((md) as? Bool ?? false))) as? Bool ?? false) ? "44px" : "") }
   var padY: Any { (specEq(variant, "segmented") ? (specEq(size, "sm") ? "1px" : "6px") : (specEq(size, "sm") ? (specEq(variant, "pill") ? "4px" : "5px") : (specEq(variant, "pill") ? "9px" : "10px"))) }
   var padX: Any { (specEq(variant, "segmented") ? "12px" : (specEq(size, "sm") ? (specEq(variant, "pill") ? "10px" : "12px") : (specEq(variant, "pill") ? "12px" : "16px"))) }
   var itemRadius: Any { (specEq(variant, "pill") ? "8px" : (specEq(variant, "segmented") ? "7px" : "0px")) }
@@ -70,6 +72,7 @@ struct TabsMoreButtonView: View {
         .padding(.trailing, specPx(vm.padX))
         .padding(.top, specPx(vm.padY))
         .padding(.bottom, specPx(vm.padY))
+        .frame(minHeight: specPx(vm.touchMinHeight), alignment: .center)
         .background(specFill(vm.bg), in: RoundedRectangle(cornerRadius: specPx(vm.openRadius)))
         .specBorderSides("1px solid transparent", top: nil, right: nil, bottom: vm.itemBorderBot, left: nil, radius: specPx(vm.openRadius))
         .hoverEffect(.highlight)

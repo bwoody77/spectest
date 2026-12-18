@@ -16,6 +16,8 @@ final class TabsItemViewModel {
   var tab: Any? = nil
   var tabStop: Any = true
   var variant: Any = "pill"
+  var md: Any { SpecViewport.shared.width >= 768 }
+  var touchMinHeight: Any { ((specEq(variant, "underline") && ((!((md) as? Bool ?? false))) as? Bool ?? false) ? "44px" : "") }
   var padY: Any { (specEq(variant, "segmented") ? (specEq(size, "sm") ? "1px" : "6px") : (specEq(size, "sm") ? (specEq(variant, "pill") ? "4px" : "5px") : (specEq(variant, "pill") ? "9px" : "10px"))) }
   var padX: Any { (specEq(variant, "segmented") ? "12px" : (specEq(size, "sm") ? (specEq(variant, "pill") ? "10px" : "12px") : (specEq(variant, "pill") ? "12px" : "16px"))) }
   var itemRadius: Any { (specEq(variant, "pill") ? "8px" : (specEq(variant, "segmented") ? "7px" : "0px")) }
@@ -116,6 +118,7 @@ struct TabsItemView: View {
         .padding(.top, specPx(vm.padY))
         .padding(.bottom, specPx(vm.padY))
         .specFrameWidth(vm.itemWidth, alignment: .center)
+        .frame(minHeight: specPx(vm.touchMinHeight), alignment: .center)
         .background(specFill(vm.itemBg), in: RoundedRectangle(cornerRadius: specPx(vm.itemRadius)))
         .specBorderSides(vm.itemBorder, top: nil, right: vm.itemBorderRight, bottom: vm.itemBorderBot, left: nil, radius: specPx(vm.itemRadius))
         .specBoxShadow(vm.itemShadow, radius: specPx(vm.itemRadius))
