@@ -1346,7 +1346,7 @@ struct ThemePreviewView: View {
                 }
               }
 
-              Color.clear.frame(width: 0, height: 0).sheet(isPresented: Binding(get: { vm.modalOpen as? Bool ?? false }, set: { shown in vm.modalOpen = shown; if !shown { vm.closeModal() } })) {
+              Color.clear.frame(width: 0, height: 0).sheet(isPresented: Binding(get: { vm.modalOpen as? Bool ?? false }, set: { shown in vm.modalOpen = shown; if !shown { specSheetDismiss { vm.closeModal() } } })) {
                 NavigationStack {
                   VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
                     Text(verbatim: specString("This is a modal dialog built entirely in Spec."))
@@ -1391,7 +1391,7 @@ struct ThemePreviewView: View {
                 }
               }
 
-              Color.clear.frame(width: 0, height: 0).sheet(isPresented: Binding(get: { vm.drawerOpen as? Bool ?? false }, set: { shown in vm.drawerOpen = shown; if !shown { vm.closeDrawer() } })) {
+              Color.clear.frame(width: 0, height: 0).sheet(isPresented: Binding(get: { vm.drawerOpen as? Bool ?? false }, set: { shown in vm.drawerOpen = shown; if !shown { specSheetDismiss { vm.closeDrawer() } } })) {
                 VStack {
                   VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                     Text(verbatim: specString("Dashboard"))

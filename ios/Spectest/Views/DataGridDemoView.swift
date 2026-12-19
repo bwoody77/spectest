@@ -147,7 +147,7 @@ struct DataGridDemoView: View {
       .frame(maxWidth: .infinity)
       .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
       }
-      Color.clear.frame(width: 0, height: 0).sheet(isPresented: Binding(get: { vm.drawerOpen as? Bool ?? false }, set: { shown in vm.drawerOpen = shown; if !shown { vm.closeDrawer() } })) {
+      Color.clear.frame(width: 0, height: 0).sheet(isPresented: Binding(get: { vm.drawerOpen as? Bool ?? false }, set: { shown in vm.drawerOpen = shown; if !shown { specSheetDismiss { vm.closeDrawer() } } })) {
         VStack {
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
             Text(verbatim: specString(vm.selectedName))
