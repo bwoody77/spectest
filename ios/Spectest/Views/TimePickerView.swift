@@ -27,13 +27,16 @@ final class TimePickerViewModel {
   var touchDevice: Any = false
   var tzOffset: Any = ""
   var value: Any = ""
+  var _liveSets: [String: Int] = [:]
   var cur: Any = ""
   var draft: Any = ""
-  var editing: Any = false
+  var _live_editing: Any = false
+  var editing: Any { get { _live_editing } set { if specLiveTurned(_live_editing, newValue) { _liveSets["editing", default: 0] += 1 }; _live_editing = newValue } }
   var open: Any = false
   var at: Any = -1
   var moved: Any = false
-  var leftBad: Any = ""
+  var _live_leftBad: Any = ""
+  var leftBad: Any { get { _live_leftBad } set { if specLiveTurned(_live_leftBad, newValue) { _liveSets["leftBad", default: 0] += 1 }; _live_leftBad = newValue } }
   var kept: Any = ""
   var pickRows: Any = [] as [Any]
   var twelve: Any { specEq(format, "12") }
@@ -261,6 +264,7 @@ final class TimePickerViewModel {
 
 struct TimePickerView: View {
   @State private var vm = TimePickerViewModel()
+  @Environment(\.specLiveSets) private var specLiveSets
   var anchor: Any = ""
   var ariaLabel: Any = ""
   var boxWidth: Any = ""
@@ -305,6 +309,7 @@ struct TimePickerView: View {
               .disabled(specTruthy(vm.disabled))
               if specTruthy(vm.showError) && specString(vm.errorWords) != "" {
                 Text(specString(vm.errorWords)).font(.footnote).foregroundStyle(ThemeManager.shared.color("destructive")).fixedSize(horizontal: false, vertical: true)
+                  .specLiveRegion([specString(vm.errorWords)], assertive: true, sets: specLiveCount(vm._liveSets, ["editing", "leftBad"]) + specLiveCount(specLiveSets, ["TimePicker.error", "TimePicker.errorMessage", "TimePicker.format", "TimePicker.touchDevice"]))
               }
             }
             }

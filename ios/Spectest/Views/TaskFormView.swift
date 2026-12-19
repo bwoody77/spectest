@@ -4,7 +4,9 @@ import SpecRuntime
 @Observable
 @MainActor
 final class TaskFormViewModel {
-  var title: Any = ""
+  var _liveSets: [String: Int] = [:]
+  var _live_title: Any = ""
+  var title: Any { get { _live_title } set { if specLiveTurned(_live_title, newValue) { _liveSets["title", default: 0] += 1 }; _live_title = newValue } }
   var assignee: Any = ""
   var priority: Any = "medium"
   var status: Any = "todo"
@@ -14,7 +16,8 @@ final class TaskFormViewModel {
   var submitted: Any = false
   var submitting: Any = false
   var error: Any = ""
-  var touched: Any = false
+  var _live_touched: Any = false
+  var touched: Any { get { _live_touched } set { if specLiveTurned(_live_touched, newValue) { _liveSets["touched", default: 0] += 1 }; _live_touched = newValue } }
   var titleError: Any { (specEq(title, "") ? "Title is required" : "") }
   var assigneeError: Any { (specEq(assignee, "") ? "Assignee is required" : "") }
   var hasTitleError: Any { ((touched) as? Bool ?? false && specNeq(titleError, "")) }

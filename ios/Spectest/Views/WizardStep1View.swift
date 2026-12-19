@@ -4,9 +4,12 @@ import SpecRuntime
 @Observable
 @MainActor
 final class WizardStep1ViewModel {
-  var title: Any = ""
+  var _liveSets: [String: Int] = [:]
+  var _live_title: Any = ""
+  var title: Any { get { _live_title } set { if specLiveTurned(_live_title, newValue) { _liveSets["title", default: 0] += 1 }; _live_title = newValue } }
   var assignee: Any = ""
-  var titleTouched: Any = false
+  var _live_titleTouched: Any = false
+  var titleTouched: Any { get { _live_titleTouched } set { if specLiveTurned(_live_titleTouched, newValue) { _liveSets["titleTouched", default: 0] += 1 }; _live_titleTouched = newValue } }
   var titleFilled: Any { specNeq(title, "") }
   var showTitleError: Any { ((titleTouched) as? Bool ?? false && specEq(title, "")) }
   func setTitle(_ v: Any) {
@@ -53,7 +56,7 @@ struct WizardStep1View: View {
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(Color(hex: "#db2424"))
             }
-            .specLiveRegion([specString("Title is required")], assertive: false, collapses: true)
+            .specLiveRegion([specString("Title is required")], assertive: false, collapses: true, sets: specLiveCount(vm._liveSets, ["title", "titleTouched"]))
             }
             }
           }

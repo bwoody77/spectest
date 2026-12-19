@@ -971,6 +971,7 @@ struct ThemePreviewView: View {
                   .overlay(RoundedRectangle(cornerRadius: 6).stroke(specTruthy(true) ? ThemeManager.shared.color("destructive") : Color.clear, lineWidth: 1.5))
                   if specTruthy(true) && specString("Already taken") != "" {
                     Text(specString("Already taken")).font(.footnote).foregroundStyle(ThemeManager.shared.color("destructive")).fixedSize(horizontal: false, vertical: true)
+                      .specLiveRegion([specString("Already taken")], assertive: true)
                   }
                 }
                 }

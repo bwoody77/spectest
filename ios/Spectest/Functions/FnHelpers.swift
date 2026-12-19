@@ -6316,6 +6316,7 @@ struct SpecFieldErrorModifier: ViewModifier {
     let message: String
     var cornerRadius: CGFloat = 6
     var inset: CGFloat = 4
+    var sets: [Int] = []
 
     func body(content: Content) -> some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -6329,14 +6330,16 @@ struct SpecFieldErrorModifier: ViewModifier {
                     .font(.footnote)
                     .foregroundStyle(ThemeManager.shared.color("destructive"))
                     .fixedSize(horizontal: false, vertical: true)
+                    // Announced, as the web fields' line is (spec#575).
+                    .specLiveRegion([message], assertive: true, sets: sets)
             }
         }
     }
 }
 
 extension View {
-    func specFieldError(_ error: Bool, message: String, cornerRadius: CGFloat = 6, inset: CGFloat = 4) -> some View {
-        modifier(SpecFieldErrorModifier(error: error, message: message, cornerRadius: cornerRadius, inset: inset))
+    func specFieldError(_ error: Bool, message: String, cornerRadius: CGFloat = 6, inset: CGFloat = 4, sets: [Int] = []) -> some View {
+        modifier(SpecFieldErrorModifier(error: error, message: message, cornerRadius: cornerRadius, inset: inset, sets: sets))
     }
 }
 
@@ -6354,6 +6357,8 @@ struct SpecOptionalDatePicker: View {
     let disabled: Bool
     let error: Bool
     let errorMessage: String
+    /// How often the error's states emptied or filled (specLiveRegion).
+    let sets: [Int]
     /// Clear as the ⓧ glyph rather than the word: a primitive date input sits
     /// two to a row (Vector #1282, Days Off), where two pickers and two
     /// "Clear"s overflow a phone and the word wraps to "Cle / ar".
@@ -6362,7 +6367,8 @@ struct SpecOptionalDatePicker: View {
     @State private var draft = Date()
 
     init(text: Binding<String>, format: Any?, placeholder: Any?, label: Any? = "", ariaLabel: Any? = "",
-         disabled: Bool = false, error: Bool = false, errorMessage: Any? = "", iconClear: Bool = false) {
+         disabled: Bool = false, error: Bool = false, errorMessage: Any? = "", iconClear: Bool = false, sets: [Int] = []) {
+        self.sets = sets
         self.iconClear = iconClear
         self._text = text
         self.format = format
@@ -6380,7 +6386,7 @@ struct SpecOptionalDatePicker: View {
     // the web picker and the iOS TextInput draw them. Dropped, a date the page
     // refused looked fine and Save did nothing (Vector #840, Mx confirm sheet).
     var body: some View {
-        field.specFieldError(error, message: errorMessage)
+        field.specFieldError(error, message: errorMessage, sets: sets)
     }
 
     @ViewBuilder private var field: some View {
@@ -7739,6 +7745,7 @@ struct AutocompleteView: View {
     var touch: Any? = nil
     var value: Any? = nil
     var onDispatch: ((_ event: Any, _ payload: Any?) -> Void)? = nil
+    @Environment(\.specLiveSets) private var specLiveSets
     @State private var typed = ""
     // The text the host last wrote into `typed` (onAppear, or a later
     // `value`), so the onChange(of: typed) that write triggers sends no
@@ -7831,6 +7838,8 @@ struct AutocompleteView: View {
             }
             if specTruthy(error), !specString(errorMessage ?? "").isEmpty {
                 Text(specString(errorMessage ?? "")).font(.footnote).foregroundStyle(.red)
+                    .specLiveRegion([specString(errorMessage ?? "")], assertive: true,
+                                    sets: specLiveCount(specLiveSets, ["Autocomplete.error", "Autocomplete.errorMessage"]))
             }
         }
     }
@@ -9661,8 +9670,15 @@ func specVecJoin(_ v: Any?) -> CGLineJoin {
 /// and it posts the VoiceOver announcement a browser would have made. It speaks
 /// when the region's text CHANGES (and is not empty), and an assertive region
 /// also when it appears, since a `visibility:`-gated alert mounts with its
-/// words already set. A redraw with the same words posts nothing: `onChange`
-/// fires on a new value only, so an error left on screen is said once.
+/// words already set. A redraw with the same words posts nothing, so an error
+/// left on screen is said once.
+///
+/// `sets`: how often each state behind the words has emptied or filled
+/// (spec#575). An action that clears an error and sets the same one again
+/// reaches SwiftUI as unchanged text; only the count moved, by two, and the
+/// region says the words again (`specLiveRefilled`). The generated view model
+/// counts (`specLiveTurned`), and a region in a mounted component reads its
+/// host's counts from the environment (`specLiveSets`).
 ///
 /// Assertive is `.high` (interrupts, is not cut off); polite is `.low`, which
 /// VoiceOver queues behind whatever it is saying, as `aria-live: polite` does.
@@ -9673,11 +9689,12 @@ func specVecJoin(_ v: Any?) -> CGLineJoin {
 /// speaks whatever the politeness. Clearing the words unmounts it, which says
 /// nothing, and the next failure mounts it fresh and speaks again.
 extension View {
-    func specLiveRegion(_ parts: [String], assertive: Bool, collapses: Bool = false) -> some View {
+    func specLiveRegion(_ parts: [String], assertive: Bool, collapses: Bool = false, sets: [Int] = []) -> some View {
         modifier(SpecLiveRegion(
             text: specLiveText(parts),
             assertive: assertive,
-            speaksOnAppear: assertive || collapses))
+            speaksOnAppear: assertive || collapses,
+            sets: sets))
     }
 }
 
@@ -9691,6 +9708,43 @@ func specLiveText(_ parts: [String]) -> String {
 /// and a stack spaces any child it holds, so only an absent view takes no room.
 func specLiveHasWords(_ parts: [String]) -> Bool {
     parts.contains { !$0.isEmpty }
+}
+
+/// Whether a write empties or fills a live region's word state. Empty is what
+/// shows no words: nil, "", false.
+func specLiveTurned(_ was: Any?, _ now: Any?) -> Bool {
+    specTruthy(was) != specTruthy(now)
+}
+
+/// A view model's counts for these states, in this order; 0 for one that has
+/// never turned.
+func specLiveCount(_ sets: [String: Int], _ names: [String]) -> [Int] {
+    names.map { sets[$0] ?? 0 }
+}
+
+/// The same for props, from the environment. A prop may stand for several of
+/// the host's states.
+func specLiveCount(_ sets: [String: [Int]], _ names: [String]) -> [Int] {
+    names.flatMap { sets[$0] ?? [] }
+}
+
+/// Whether some source was cleared and refilled between two draws. A clear that
+/// was drawn arrives as two changes of one, and so does a flag set once.
+func specLiveRefilled(_ was: [Int], _ now: [Int]) -> Bool {
+    was.count == now.count && zip(was, now).contains { $1 - $0 >= 2 }
+}
+
+/// How often what a mounted component's live regions read emptied or filled,
+/// under `<Component>.<prop>` (spec#575). Set by the mount site.
+private struct SpecLiveSetsKey: EnvironmentKey {
+    static let defaultValue: [String: [Int]] = [:]
+}
+
+extension EnvironmentValues {
+    var specLiveSets: [String: [Int]] {
+        get { self[SpecLiveSetsKey.self] }
+        set { self[SpecLiveSetsKey.self] = newValue }
+    }
 }
 
 /// `SPEC_LIVE_REGION_PROBE=1` in the launch environment makes every region
@@ -9709,13 +9763,26 @@ struct SpecLiveRegion: ViewModifier {
     let text: String
     let assertive: Bool
     let speaksOnAppear: Bool
+    let sets: [Int]
     @State private var spoken = ""
     @State private var times = 0
+    @State private var again: Task<Void, Never>?
+
+    /// Watched as one value: a first error changes both and is said once.
+    private struct Heard: Equatable {
+        let text: String
+        let sets: [Int]
+    }
 
     func body(content: Content) -> some View {
         content
             .onAppear { if speaksOnAppear { announce(text) } }
-            .onChange(of: text) { _, now in announce(now) }
+            .onChange(of: Heard(text: text, sets: sets)) { was, now in
+                again?.cancel()
+                if was.text != now.text { announce(now.text) }
+                else if specLiveRefilled(was.sets, now.sets) { sayAgain(now.text) }
+            }
+            .onDisappear { again?.cancel() }
             .overlay(alignment: .topLeading) {
                 if specLiveRegionProbe && !spoken.isEmpty {
                     Rectangle()
@@ -9728,6 +9795,18 @@ struct SpecLiveRegion: ViewModifier {
                         .accessibilityValue("\(assertive ? "assertive" : "polite") \(times)")
                 }
             }
+    }
+
+    /// A beat late: a component that shows a prop through its own state
+    /// (ErrorLine) draws the new words one update after the counts, and that
+    /// change cancels this, so a different error is not preceded by the old one.
+    private func sayAgain(_ words: String) {
+        guard !words.isEmpty else { return }
+        again = Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(100))
+            if Task.isCancelled { return }
+            announce(words)
+        }
     }
 
     private func announce(_ words: String) {

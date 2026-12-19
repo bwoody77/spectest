@@ -4,10 +4,15 @@ import SpecRuntime
 @Observable
 @MainActor
 final class FormDemoViewModel {
-  var firstName: Any = ""
-  var lastName: Any = ""
-  var email: Any = ""
-  var message: Any = ""
+  var _liveSets: [String: Int] = [:]
+  var _live_firstName: Any = ""
+  var firstName: Any { get { _live_firstName } set { if specLiveTurned(_live_firstName, newValue) { _liveSets["firstName", default: 0] += 1 }; _live_firstName = newValue } }
+  var _live_lastName: Any = ""
+  var lastName: Any { get { _live_lastName } set { if specLiveTurned(_live_lastName, newValue) { _liveSets["lastName", default: 0] += 1 }; _live_lastName = newValue } }
+  var _live_email: Any = ""
+  var email: Any { get { _live_email } set { if specLiveTurned(_live_email, newValue) { _liveSets["email", default: 0] += 1 }; _live_email = newValue } }
+  var _live_message: Any = ""
+  var message: Any { get { _live_message } set { if specLiveTurned(_live_message, newValue) { _liveSets["message", default: 0] += 1 }; _live_message = newValue } }
   var submitted: Any = false
   var submittedData: Any? = Optional<Any>.none as Any
   var username: Any = ""
@@ -16,11 +21,16 @@ final class FormDemoViewModel {
   var age: Any = ""
   var regSubmitted: Any = false
   var activeForm: Any = "contact"
-  var _fld_firstName_touched: Any = false
-  var _fld_lastName_touched: Any = false
-  var _fld_email_touched: Any = false
-  var _fld_message_touched: Any = false
-  var _form_submit_attempted: Any = false
+  var _live__fld_firstName_touched: Any = false
+  var _fld_firstName_touched: Any { get { _live__fld_firstName_touched } set { if specLiveTurned(_live__fld_firstName_touched, newValue) { _liveSets["_fld_firstName_touched", default: 0] += 1 }; _live__fld_firstName_touched = newValue } }
+  var _live__fld_lastName_touched: Any = false
+  var _fld_lastName_touched: Any { get { _live__fld_lastName_touched } set { if specLiveTurned(_live__fld_lastName_touched, newValue) { _liveSets["_fld_lastName_touched", default: 0] += 1 }; _live__fld_lastName_touched = newValue } }
+  var _live__fld_email_touched: Any = false
+  var _fld_email_touched: Any { get { _live__fld_email_touched } set { if specLiveTurned(_live__fld_email_touched, newValue) { _liveSets["_fld_email_touched", default: 0] += 1 }; _live__fld_email_touched = newValue } }
+  var _live__fld_message_touched: Any = false
+  var _fld_message_touched: Any { get { _live__fld_message_touched } set { if specLiveTurned(_live__fld_message_touched, newValue) { _liveSets["_fld_message_touched", default: 0] += 1 }; _live__fld_message_touched = newValue } }
+  var _live__form_submit_attempted: Any = false
+  var _form_submit_attempted: Any { get { _live__form_submit_attempted } set { if specLiveTurned(_live__form_submit_attempted, newValue) { _liveSets["_form_submit_attempted", default: 0] += 1 }; _live__form_submit_attempted = newValue } }
   var isContactForm: Any { specEq(activeForm, "contact") }
   var isHowForm: Any { specEq(activeForm, "how") }
   var _fld_firstName_error: Any {
