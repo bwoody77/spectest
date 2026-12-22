@@ -9307,14 +9307,18 @@ extension View {
 /// selection mark Reminders and Mail draw. It stays a Toggle: the binding,
 /// the on change and the label are SwiftUI's. Selected is the isSelected
 /// trait, which is what VoiceOver reads and XCUITest's `isSelected` sees.
+/// `mixed` (the registry Checkbox's, Vector #7864) fills the circle with a dash
+/// and VoiceOver reads "mixed"; its emitted Binding reads false then, so a tap
+/// writes true.
 struct SpecCheckToggleStyle: ToggleStyle {
     var tint: Color?
+    var mixed: Bool = false
     func makeBody(configuration: Configuration) -> some View {
         Button { configuration.isOn.toggle() } label: {
             HStack(alignment: .center, spacing: 10) {
-                Image(systemName: configuration.isOn ? "checkmark.circle.fill" : "circle")
+                Image(systemName: mixed ? "minus.circle.fill" : (configuration.isOn ? "checkmark.circle.fill" : "circle"))
                     .font(.system(size: 22, weight: .regular))
-                    .foregroundStyle(configuration.isOn ? (tint ?? Color.accentColor) : Color.secondary)
+                    .foregroundStyle(mixed || configuration.isOn ? (tint ?? Color.accentColor) : Color.secondary)
                     .accessibilityHidden(true)
                 configuration.label
             }
@@ -9322,6 +9326,7 @@ struct SpecCheckToggleStyle: ToggleStyle {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(configuration.isOn ? .isSelected : [])
+        .accessibilityValue(mixed ? "mixed" : "")
     }
 }
 
