@@ -121,7 +121,7 @@ surface ThemePreview() {
   // Spec vs TS Component Comparison
   // =====================================================================
   text("Component Comparison") { style: type.heading-md, color: semantic.text-primary }
-  text("Spec-compiled components. List and EditableGrid still show side-by-side TS comparison.") {
+  text("Spec-compiled components. List still shows a side-by-side TS comparison.") {
     style: type.body-md
     color: semantic.text-secondary
   }
@@ -249,44 +249,16 @@ surface ThemePreview() {
         style: type.body-sm
         color: semantic.text-tertiary
       }
-      block {
-        layout: horizontal, gap: spacing.5
-        overflow: visible
-
-        block {
-          grow: true
-          layout: vertical, gap: spacing.2
-          overflow: visible
-          text("Spec") { style: type.label-sm, color: semantic.interactive }
-          EditableGrid(
-            columns: [
-              {key: "name", header: "Name", sortable: true},
-              {key: "role", header: "Role", sortable: true, type: "select", options: [{value: "Engineer", label: "Engineer"}, {value: "Designer", label: "Designer"}, {value: "PM", label: "PM"}, {value: "Manager", label: "Manager"}]},
-              {key: "status", header: "Status"}
-            ],
-            rows: cmpGridRows,
-            height: "220px",
-            activation: "click"
-          )
-        }
-
-        block {
-          grow: true
-          layout: vertical, gap: spacing.2
-          overflow: visible
-          text("TS") { style: type.label-sm, color: semantic.warning }
-          EditableGridTS(
-            columns: [
-              {key: "name", header: "Name", sortable: true},
-              {key: "role", header: "Role", sortable: true, type: "select", options: [{value: "Engineer", label: "Engineer"}, {value: "Designer", label: "Designer"}, {value: "PM", label: "PM"}, {value: "Manager", label: "Manager"}]},
-              {key: "status", header: "Status"}
-            ],
-            rows: cmpGridRows,
-            height: "220px",
-            activation: "click"
-          )
-        }
-      }
+      EditableGrid(
+        columns: [
+          {key: "name", header: "Name", sortable: true},
+          {key: "role", header: "Role", sortable: true, type: "select", options: [{value: "Engineer", label: "Engineer"}, {value: "Designer", label: "Designer"}, {value: "PM", label: "PM"}, {value: "Manager", label: "Manager"}]},
+          {key: "status", header: "Status"}
+        ],
+        rows: cmpGridRows,
+        height: "220px",
+        activation: "click"
+      )
     }
   }
 

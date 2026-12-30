@@ -43,7 +43,6 @@ export const HAND_KEPT = {
   'Views/PerfGridView.swift': 'stub for PerfGrid, which spec.config.json ios.exclude skips',
   'Views/PerfSignalsView.swift': 'stub for PerfSignals, which spec.config.json ios.exclude skips',
   'Views/ListTSView.swift': 'stand-in for the TypeScript List component',
-  'Views/EditableGridTSView.swift': 'stand-in for the TypeScript EditableGrid component',
   'Views/TaskWizardView.swift': 'hand-written: the wizard surface does not emit for iOS',
   'Views/SortableView.swift': 'hand-written stand-in for the Sortable registry component',
   'Views/KanbanBoardView.swift': 'hand-written stand-in for the KanbanBoard registry component',

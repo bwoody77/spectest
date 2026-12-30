@@ -217,7 +217,7 @@ struct ThemePreviewView: View {
         .font(.title)
         .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
         .foregroundStyle(ThemeManager.shared.color("text-primary"))
-      Text(verbatim: specString("Spec-compiled components. List and EditableGrid still show side-by-side TS comparison."))
+      Text(verbatim: specString("Spec-compiled components. List still shows a side-by-side TS comparison."))
         .font(.body)
         .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
         .foregroundStyle(ThemeManager.shared.color("text-secondary"))
@@ -363,29 +363,7 @@ struct ThemePreviewView: View {
             .font(.footnote)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
-          HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
-            VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
-              Text(verbatim: specString("Spec"))
-                .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
-                .fixedSize(horizontal: false, vertical: true)
-                .foregroundStyle(ThemeManager.shared.color("interactive"))
-              EditableGridView(activation: "click", columns: [["key": "name" as Any, "header": "Name" as Any, "sortable": true as Any] as [String: Any], ["key": "role" as Any, "header": "Role" as Any, "sortable": true as Any, "type": "select" as Any, "options": [["value": "Engineer" as Any, "label": "Engineer" as Any] as [String: Any], ["value": "Designer" as Any, "label": "Designer" as Any] as [String: Any], ["value": "PM" as Any, "label": "PM" as Any] as [String: Any], ["value": "Manager" as Any, "label": "Manager" as Any] as [String: Any]] as [Any] as Any] as [String: Any], ["key": "status" as Any, "header": "Status" as Any] as [String: Any]] as [Any], height: "220px", rows: vm.cmpGridRows)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .specFlexGrow(1)
-            VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
-              Text(verbatim: specString("TS"))
-                .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-label-sm-fontWeight")))
-                .fixedSize(horizontal: false, vertical: true)
-                .foregroundStyle(ThemeManager.shared.color("warning"))
-              EditableGridTSView(activation: "click", columns: [["key": "name" as Any, "header": "Name" as Any, "sortable": true as Any] as [String: Any], ["key": "role" as Any, "header": "Role" as Any, "sortable": true as Any, "type": "select" as Any, "options": [["value": "Engineer" as Any, "label": "Engineer" as Any] as [String: Any], ["value": "Designer" as Any, "label": "Designer" as Any] as [String: Any], ["value": "PM" as Any, "label": "PM" as Any] as [String: Any], ["value": "Manager" as Any, "label": "Manager" as Any] as [String: Any]] as [Any] as Any] as [String: Any], ["key": "status" as Any, "header": "Status" as Any] as [String: Any]] as [Any], height: "220px", rows: vm.cmpGridRows)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .specFlexGrow(1)
-          }
-
+          EditableGridView(activation: "click", columns: [["key": "name" as Any, "header": "Name" as Any, "sortable": true as Any] as [String: Any], ["key": "role" as Any, "header": "Role" as Any, "sortable": true as Any, "type": "select" as Any, "options": [["value": "Engineer" as Any, "label": "Engineer" as Any] as [String: Any], ["value": "Designer" as Any, "label": "Designer" as Any] as [String: Any], ["value": "PM" as Any, "label": "PM" as Any] as [String: Any], ["value": "Manager" as Any, "label": "Manager" as Any] as [String: Any]] as [Any] as Any] as [String: Any], ["key": "status" as Any, "header": "Status" as Any] as [String: Any]] as [Any], height: "220px", rows: vm.cmpGridRows)
         }
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }

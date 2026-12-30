@@ -121,6 +121,7 @@ struct BottomTabBarView: View {
                     .frame(maxHeight: .infinity, alignment: .top)
                     .background(ThemeManager.shared.color("interactive"), in: RoundedRectangle(cornerRadius: CGFloat(1)))
                     .clipShape(RoundedRectangle(cornerRadius: CGFloat(1)))
+                    .specTransform("translateX(-50%)")
                     .specFullBasis()
                     }
                   }

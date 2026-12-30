@@ -19,7 +19,7 @@ func gridRowBg(_ kind: Any = Optional<Any>.none as Any, _ hovered: Any = Optiona
     return specGet(paints, "hover")
   }
   if chosen {
-    return specGet(paints, "raised")
+    return specGet(paints, "chosen")
   }
   if (rowBg != "") {
     return rowBg

@@ -22,14 +22,19 @@ func computeFillDown(_ activeRow: Any = Optional<Any>.none as Any, _ activeCol: 
   var sourceRowId: Any = (specString(specGet(sourceRow, rowIdField)) as Any)
   var sourceCk: Any = _buildCellKey(sourceRowId, specGet(col, "key"))
   var sourceEdited: Any = editedValues.first(where: { specTruthy({ (e) in specEq(specGet(e, "key"), sourceCk) }($0)) })
-  var sourceValue: Any = ("" as Any)
+  var sourceRaw: Any = ("" as Any)
   if !specIsNil(sourceEdited) {
-    sourceValue = specGet(sourceEdited, "value")
+    sourceRaw = specGet(sourceEdited, "value")
   } else {
     if !specIsNil(specGet(sourceRow, specGet(col, "key"))) {
-      sourceValue = (specString(specGet(sourceRow, specGet(col, "key"))) as Any)
+      sourceRaw = (specString(specGet(sourceRow, specGet(col, "key"))) as Any)
     }
   }
+  var source: Any = egParseCell(sourceRaw, col)
+  if !(specTruthy(specGet(source, "ok"))) {
+    return ["editedValues": editedValues as Any, "dirtyCells": dirtyCells as Any, "undoChanges": ([] as [Any]) as Any]
+  }
+  var sourceValue: Any = specGet(source, "value")
   var ev: Any = (editedValues as Any)
   var dc: Any = (dirtyCells as Any)
   var undoChanges: Any = (([] as [Any]) as Any)
@@ -43,9 +48,9 @@ func computeFillDown(_ activeRow: Any = Optional<Any>.none as Any, _ activeCol: 
     }
     var existing: Any = specArr(ev).first(where: { specTruthy({ (e) in specEq(specGet(e, "key"), ck) }($0)) })
     var oldValue: Any = (!specIsNil(existing) ? specGet(existing, "value") : originalStr)
-    if specNeq(oldValue, sourceValue) {
+    if !(specTruthy(egSameValue(oldValue, sourceValue, col))) {
       undoChanges = specConcatValue(undoChanges, ([["key": ck, "oldValue": oldValue, "newValue": sourceValue] as Any] as [Any]))
-      if specEq(sourceValue, originalStr) {
+      if specTruthy(egSameValue(sourceValue, originalStr, col)) {
         ev = (specArr(ev).filter { specTruthy({ (e) in specNeq(specGet(e, "key"), ck) }($0)) } as Any)
         dc = (specArr(dc).filter { specTruthy({ (k) in specNeq(k, ck) }($0)) } as Any)
       } else {

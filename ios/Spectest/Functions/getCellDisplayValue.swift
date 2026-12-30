@@ -18,7 +18,7 @@ func getCellDisplayValue(_ rowIdx: Any = Optional<Any>.none as Any, _ colIdx: An
   var ck: Any = _buildCellKey(specGet(row, rowIdField), specGet(col, "key"))
   var edited: Any = editedValues.first(where: { specTruthy({ (e) in specEq(specGet(e, "key"), ck) }($0)) })
   if !specIsNil(edited) {
-    return specString(specGet(edited, "value"))
+    return egText(specGet(edited, "value"))
   }
   if !specIsNil(specGet(row, specGet(col, "key"))) {
     return specString(specGet(row, specGet(col, "key")))

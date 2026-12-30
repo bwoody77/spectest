@@ -132,7 +132,7 @@ surface EditableGridDemo() {
         { key: "id", label: "ID", width: "60px", editable: false },
         { key: "name", label: "Product Name", editable: true, type: "text", required: true },
         { key: "category", label: "Category", editable: true, type: "select", options: ["Electronics", "Audio", "Furniture", "Accessories"] },
-        { key: "price", label: "Price", editable: true, type: "number", format: "currency" },
+        { key: "price", label: "Price", editable: true, type: "currency" },
         { key: "stock", label: "Stock", editable: true, type: "number", min: 0 },
         { key: "status", label: "Status", editable: true, type: "select", options: ["active", "out-of-stock", "discontinued"] },
         { key: "rating", label: "Rating", editable: true, type: "number", min: 0, max: 5, step: 0.1 },

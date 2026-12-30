@@ -32,16 +32,17 @@ func computePaste(_ text: Any = Optional<Any>.none as Any, _ activeRow: Any = Op
         if specLt(targetCol, Double(visibleColumns.count)) {
           var col: Any = specGet(visibleColumns, targetCol)
           var ck: Any = _buildCellKey(rowId, specGet(col, "key"))
-          var newValue: Any = cell
+          var parsed: Any = egParseCell(cell, col)
+          var newValue: Any = specGet(parsed, "value")
           var originalStr: Any = ("" as Any)
           if !specIsNil(specGet(row, specGet(col, "key"))) {
             originalStr = (specString(specGet(row, specGet(col, "key"))) as Any)
           }
           var existing: Any = specArr(ev).first(where: { specTruthy({ (e) in specEq(specGet(e, "key"), ck) }($0)) })
           var oldValue: Any = (!specIsNil(existing) ? specGet(existing, "value") : originalStr)
-          if specNeq(oldValue, newValue) {
+          if specTruthy(specAnd(specGet(parsed, "ok"), !(specTruthy(egSameValue(oldValue, newValue, col))))) {
             undoChanges = specConcatValue(undoChanges, ([["key": ck, "oldValue": oldValue, "newValue": newValue] as Any] as [Any]))
-            if specEq(newValue, originalStr) {
+            if specTruthy(egSameValue(newValue, originalStr, col)) {
               ev = (specArr(ev).filter { specTruthy({ (e) in specNeq(specGet(e, "key"), ck) }($0)) } as Any)
               dc = (specArr(dc).filter { specTruthy({ (k) in specNeq(k, ck) }($0)) } as Any)
             } else {

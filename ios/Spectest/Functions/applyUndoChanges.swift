@@ -19,7 +19,7 @@ func applyUndoChanges(_ direction: Any = Optional<Any>.none as Any, _ changes: A
     if (!specIsNil(row) && !specIsNil(specGet(row, colKey))) {
       originalStr = (specString(specGet(row, colKey)) as Any)
     }
-    if specEq(targetValue, originalStr) {
+    if specEq(egText(targetValue), originalStr) {
       ev = (specArr(ev).filter { specTruthy({ (e) in specNeq(specGet(e, "key"), specGet(change, "key")) }($0)) } as Any)
       dc = (specArr(dc).filter { specTruthy({ (k) in specNeq(k, specGet(change, "key")) }($0)) } as Any)
     } else {

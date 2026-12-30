@@ -100,7 +100,7 @@ function loadTimeCard(page: Page) {
 
 /** The Product Name cell of the grid's first rendered row. */
 function firstRowName(page: Page) {
-  return page.locator('tr.spec-data-grid-row').first().locator('td').nth(1);
+  return page.locator('[data-grid-row="body"]:visible').first().locator('[data-grid-col="name"]');
 }
 
 /**
@@ -136,12 +136,14 @@ test.describe('Grid 10K — Load Data', () => {
     await expect(firstRowName(page)).toHaveText('Load 1 row 1');
 
     // The last row is the 10,000th loaded row, not the source's.
-    await page.locator('.spec-data-grid-scroll').evaluate((el) => {
-      el.scrollTop = el.scrollHeight;
+    await page.locator('[role="grid"] *').evaluateAll((els) => {
+      const box = els.find((e) => e.scrollHeight > e.clientHeight + 1000 && getComputedStyle(e).overflowY !== 'visible');
+      if (!box) throw new Error('no scrolling box in the grid');
+      box.scrollTop = box.scrollHeight;
     });
-    const last = page.locator('tr.spec-data-grid-row').last();
-    await expect(last).toHaveAttribute('aria-rowindex', String(COUNT));
-    await expect(last.locator('td').nth(1)).toHaveText(`Load 1 row ${COUNT}`);
+    const last = page.locator('[data-grid-row="body"]:visible').last();
+    await expect(last.locator('[data-grid-col="id"]')).toHaveText(String(COUNT));
+    await expect(last.locator('[data-grid-col="name"]')).toHaveText(`Load 1 row ${COUNT}`);
 
     expect(errors).toEqual([]);
   });

@@ -2486,8 +2486,7 @@ struct SpecRemoteImage: View {
 // The registry's PanZoom (look closely at an image: pinch, drag, double-tap),
 // a hand-written twin as Android's PanZoom.kt is (#2222). The web body is
 // pointer events on a DOM viewport and a CSS-transformed <img>; this target
-// has neither `transform:` nor those gestures, so the emitter lowers a PanZoom
-// mount here, with the same props and the same three events (`load`, `change`,
+// has no such gestures, so the emitter lowers a PanZoom mount here, with the same props and the same three events (`load`, `change`,
 // `error`). The geometry is pan-zoom.spec's fns, held to their numbers: the
 // image is drawn at its FIT size times `s`, centered in the viewport, then
 // moved by (tx, ty); all in points, focal points from the viewport's top-left.
@@ -7928,6 +7927,42 @@ struct SpecEditableGridEdits {
     /// egCellName words it (spec#462). English only, like the grid's "No rows".
     static func cellName(row: Int, column: Int) -> String { "Row \(row), column \(column)" }
 
+    /// A column that holds numbers, as the web's egIsNumeric.
+    static func isNumeric(_ kind: String) -> Bool { kind == "number" || kind == "currency" }
+
+    /// What a cell takes from typed text, as the web's egParseCell: the text
+    /// itself, or for a number column the number's plain digits ("" when
+    /// emptied). nil is a refusal: the text is not a number. A comma counts as
+    /// the decimal point where the keypad types one ([separator]).
+    static func accept(_ text: String, kind: String, symbol: String = "$", decimals: Int = 2, separator: String = ".") -> String? {
+        guard isNumeric(kind) else { return text }
+        var s = text.trimmingCharacters(in: .whitespaces)
+        if separator == "," && !s.contains(".") { s = s.replacingOccurrences(of: ",", with: ".") }
+        if kind == "currency" {
+            s = s.replacingOccurrences(of: ",", with: "").replacingOccurrences(of: symbol, with: "").trimmingCharacters(in: .whitespaces)
+        }
+        if s.isEmpty { return "" }
+        guard s.range(of: "^[+-]?([0-9]+[.]?[0-9]*|[.][0-9]+)([eE][+-]?[0-9]+)?$", options: .regularExpression) != nil,
+              var n = Double(s), n.isFinite else { return nil }
+        if kind == "currency" { n = Double(String(format: "%.\(decimals)f", n)) ?? n }
+        return n == n.rounded() && abs(n) < 1e15 ? String(Int64(n)) : String(n)
+    }
+
+    /// An accepted value as the events carry it: a number column's Double, or
+    /// NSNull when emptied; any other column's text.
+    static func emitted(_ value: String, kind: String) -> Any {
+        guard isNumeric(kind) else { return value }
+        return Double(value).map { $0 as Any } ?? NSNull()
+    }
+
+    /// The closed cell's text (`$5.02` in a currency column), or with
+    /// [symbol] nil the text its open field starts from.
+    static func amount(_ value: String, kind: String, symbol: String?, decimals: Int) -> String {
+        guard kind == "currency", let n = Double(value) else { return value }
+        guard let symbol else { return String(format: "%.\(decimals)f", n) }
+        return (n < 0 ? "-" : "") + symbol + String(format: "%.\(decimals)f", abs(n))
+    }
+
     /// What the cell shows: the edit, else the row's own value.
     func shown(_ rowId: String, _ colKey: String, original: String) -> String {
         values[Self.cellKey(rowId, colKey)] ?? original
@@ -8035,6 +8070,7 @@ struct EditableGridView: View {
     var saveMode: Any? = nil
     var selectAllMatching: Any? = nil
     var selected: Any? = nil
+    var selectedBackground: Any? = nil
     var selection: Any? = nil
     var skeletonVariant: Any? = nil
     var sort: Any? = nil
@@ -8081,6 +8117,16 @@ struct EditableGridView: View {
         return (CGFloat(w.min), w.max.map { CGFloat($0) } ?? .infinity)
     }
 
+    /// A left row's changes with each number column's value as a number.
+    private func changes(_ list: [[String: String]]) -> [[String: Any]] {
+        list.map { change in
+            let key = change["key"] ?? ""
+            let col = specArr(columns).first { key.hasSuffix("::" + specString(specGet($0, "key") ?? "")) }
+            let kind = col.map { specString(specGet($0, "type") ?? "") } ?? ""
+            return ["key": key, "value": SpecEditableGridEdits.emitted(change["value"] ?? "", kind: kind)]
+        }
+    }
+
     private func headerCell(_ col: Any) -> some View {
         let key = specString(specGet(col, "key") ?? "")
         let w = Self.widths(col)
@@ -8106,27 +8152,37 @@ struct EditableGridView: View {
         let rowId = specString(rowRaw)
         let colKey = specString(specGet(col, "key") ?? "")
         let originalRaw = specGet(row, colKey)
-        let original = Self.optString(originalRaw) ?? ""
+        let kind = specString(specGet(col, "type") ?? "")
+        let symbol = Self.optString(specGet(col, "currencySymbol")) ?? "$"
+        let decimals = Self.optString(specGet(col, "decimals")).flatMap { Double($0) }.map { Int($0) } ?? 2
+        let ownText = Self.optString(originalRaw) ?? ""
+        // A number column compares as numbers: a row's "5.10" left alone is no edit.
+        let original = SpecEditableGridEdits.accept(ownText, kind: kind, symbol: symbol, decimals: decimals) ?? ownText
+        let value = edits.shown(rowId, colKey, original: original)
         let w = Self.widths(col)
         return SpecEditableGridCell(
-            shown: edits.shown(rowId, colKey, original: original),
+            shown: SpecEditableGridEdits.amount(value, kind: kind, symbol: symbol, decimals: decimals),
+            editText: SpecEditableGridEdits.amount(value, kind: kind, symbol: nil, decimals: decimals),
             label: SpecEditableGridEdits.cellName(row: rowIndex + 1, column: colIndex + 1),
             placeholder: Self.heading(col),
-            kind: specString(specGet(col, "type") ?? ""),
+            kind: kind,
             options: specArr(specGet(col, "options")),
             editable: !(specGet(col, "editable") as? Bool == false),
             dirty: edits.isDirty(rowId, colKey),
             invalid: edits.isInvalid(rowId, colKey),
             onFocus: {
                 if let left = edits.enterRow(rowId), mode == "row-blur" {
-                    onDispatch?("rowSave", [left.rowId, left.changes as [Any]])
+                    onDispatch?("rowSave", [left.rowId, changes(left.changes) as [Any]])
                 }
             },
-            onCommit: { value in
+            onCommit: { typed in
+                // Not a number in a number column: refused, the cell keeps its value.
+                guard let value = SpecEditableGridEdits.accept(typed, kind: kind, symbol: symbol, decimals: decimals, separator: Locale.current.decimalSeparator ?? ".") else { return }
+                let out = SpecEditableGridEdits.emitted(value, kind: kind)
                 let required = specTruthy(specGet(col, "required"))
                 guard edits.commit(rowId: rowId, colKey: colKey, original: original, value: value, required: required) else { return }
-                onDispatch?("cellEdit", [rowRaw, colKey, value, originalRaw ?? NSNull()])
-                if mode == "auto" { onDispatch?("cellSave", [rowRaw, colKey, value]) }
+                onDispatch?("cellEdit", [rowRaw, colKey, out, originalRaw ?? NSNull()])
+                if mode == "auto" { onDispatch?("cellSave", [rowRaw, colKey, out]) }
             }
         )
         .frame(minWidth: w.min, maxWidth: w.max, alignment: .leading)
@@ -8183,13 +8239,12 @@ struct EditableGridView: View {
     }
 }
 
-/// EditableGridNative is the web's direct mount of the same grid.
-typealias EditableGridNativeView = EditableGridView
-
 /// One editable cell. It holds its own text while focused and commits when
 /// the focus leaves (or on Return); a select column picks from a menu.
 private struct SpecEditableGridCell: View {
     let shown: String
+    /// What the open field starts from: an amount without its symbol.
+    let editText: String
     /// VoiceOver's name for the field or menu: the cell's position.
     let label: String
     /// The empty text field's hint: the column heading.
@@ -8203,6 +8258,7 @@ private struct SpecEditableGridCell: View {
     let onCommit: (String) -> Void
     @State private var text = ""
     @FocusState private var focused: Bool
+    private var numeric: Bool { SpecEditableGridEdits.isNumeric(kind) }
 
     private var shownLabel: String {
         options.first { specString(specGet($0, "value") ?? "") == shown }.map(specOptionLabel) ?? shown
@@ -8229,11 +8285,18 @@ private struct SpecEditableGridCell: View {
                 .accessibilityLabel(label)
             } else {
                 TextField(placeholder, text: $text)
-                    .keyboardType(kind == "number" ? .decimalPad : .default)
+                    .keyboardType(numeric ? .decimalPad : .default)
                     .focused($focused)
                     .onSubmit { onCommit(text) }
                     .onChange(of: focused) { _, isFocused in
-                        if isFocused { onFocus() } else { onCommit(text) }
+                        if isFocused {
+                            onFocus()
+                            if numeric { text = editText }
+                        } else {
+                            onCommit(text)
+                            // Refused or unchanged, `shown` does not move, so put its text back.
+                            if numeric { text = shown }
+                        }
                     }
                     .accessibilityLabel(label)
             }
@@ -9841,7 +9904,8 @@ enum SpecLiveRegionProbeCount {
 /// ANIMATION_PRESETS, same durations). Before this the emitter dropped every
 /// `animation:`, so a loading skeleton's shimmer stood still (Vector #1281).
 /// A name that is not a preset (an app's own keyframes, which live in the
-/// web's CSS where the emitter cannot read them) leaves the view as it is.
+/// web's CSS where the emitter cannot read them) leaves the view as it is; the
+/// build warns at its line.
 /// Accepts the bare preset (`wave`) or the web's long form
 /// (`spec-wave 1.5s ease-in-out infinite`).
 func specAnimationPreset(_ raw: Any?) -> String {
@@ -9923,6 +9987,212 @@ extension View {
     /// bound value, and anything that is not a preset is a no-op.
     func specAnimation(_ value: Any?) -> some View {
         modifier(SpecAnimationModifier(preset: specAnimationPreset(value)))
+    }
+}
+
+// MARK: - transform: and transition: on a block (I-10618)
+
+/// A CSS `transform` as numbers SwiftUI can ease between: seven for each
+/// function (x and y in points, x and y as a share of the box, x and y scale
+/// less one, degrees), all 0 for a function that does nothing. A missing
+/// function reads as zeros, so `none` eases to and from any list, as in CSS.
+struct SpecTransformVector: VectorArithmetic {
+    static let width = 7
+    var n: [Double] = []
+
+    static var zero: SpecTransformVector { SpecTransformVector() }
+    private static func zip(_ a: SpecTransformVector, _ b: SpecTransformVector, _ f: (Double, Double) -> Double) -> SpecTransformVector {
+        SpecTransformVector(n: (0..<max(a.n.count, b.n.count)).map {
+            f($0 < a.n.count ? a.n[$0] : 0, $0 < b.n.count ? b.n[$0] : 0)
+        })
+    }
+    static func + (a: SpecTransformVector, b: SpecTransformVector) -> SpecTransformVector { zip(a, b, +) }
+    static func - (a: SpecTransformVector, b: SpecTransformVector) -> SpecTransformVector { zip(a, b, -) }
+    static func == (a: SpecTransformVector, b: SpecTransformVector) -> Bool { (a - b).n.allSatisfy { $0 == 0 } }
+    mutating func scale(by rhs: Double) { n = n.map { $0 * rhs } }
+    var magnitudeSquared: Double { n.reduce(0) { $0 + $1 * $1 } }
+
+    /// The matrix for a box of `size`: the functions apply right to left, about its centre.
+    func matrix(_ size: CGSize) -> CGAffineTransform {
+        // A zero scale has no inverse, and SwiftUI then draws the view at full size.
+        func factor(_ less1: Double) -> Double { abs(1 + less1) < 0.0001 ? 0.0001 : 1 + less1 }
+        var m = CGAffineTransform(translationX: -size.width / 2, y: -size.height / 2)
+        for i in stride(from: n.count - Self.width, through: 0, by: -Self.width) {
+            m = m
+                .concatenating(CGAffineTransform(scaleX: factor(n[i + 4]), y: factor(n[i + 5])))
+                .concatenating(CGAffineTransform(rotationAngle: n[i + 6] * .pi / 180))
+                .concatenating(CGAffineTransform(translationX: n[i] + n[i + 2] * size.width, y: n[i + 1] + n[i + 3] * size.height))
+        }
+        return m.concatenating(CGAffineTransform(translationX: size.width / 2, y: size.height / 2))
+    }
+}
+
+/// Reads a CSS `transform` made of translate, translateX/Y, scale, scaleX/Y and
+/// rotate, any number in a row. `none`, an empty value, or a list with anything
+/// else in it leaves the box where it is; the build warns at the line of one it
+/// can see (native-motion.ts holds the same list).
+func specTransformVector(_ raw: Any?) -> SpecTransformVector {
+    var rest = Substring((_unwrapOptional(raw) as? String ?? "").trimmingCharacters(in: .whitespaces))
+    var out = SpecTransformVector()
+    // (points, share of the box)
+    func length(_ s: String) -> (Double, Double)? {
+        if s.hasSuffix("%") { return Double(s.dropLast()).map { (0, $0 / 100) } }
+        if s.lowercased().hasSuffix("px") { return Double(s.dropLast(2)).map { ($0, 0) } }
+        return Double(s) == 0 ? (0, 0) : nil
+    }
+    func factor(_ s: String) -> Double? { s.hasSuffix("%") ? Double(s.dropLast()).map { $0 / 100 } : Double(s) }
+    func degrees(_ s: String) -> Double? {
+        let s = s.lowercased()
+        for (unit, each) in [("deg", 1.0), ("grad", 0.9), ("rad", 180 / Double.pi), ("turn", 360)] where s.hasSuffix(unit) {
+            return Double(s.dropLast(unit.count)).map { $0 * each }
+        }
+        return Double(s) == 0 ? 0 : nil
+    }
+    while !rest.isEmpty {
+        guard let open = rest.firstIndex(of: "("), let close = rest.firstIndex(of: ")"), open < close else { return .zero }
+        let args = rest[rest.index(after: open)..<close].split(separator: ",", omittingEmptySubsequences: false)
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+        let first = args[0], second = args.count > 1 ? args[1] : nil
+        var f = [Double](repeating: 0, count: SpecTransformVector.width)
+        let name = String(rest[..<open])
+        guard args.count == 1 || (args.count == 2 && (name == "translate" || name == "scale")) else { return .zero }
+        switch name {
+        case "translate", "translateX":
+            guard let x = length(first), let y = length(second ?? "0") else { return .zero }
+            (f[0], f[2], f[1], f[3]) = (x.0, x.1, y.0, y.1)
+        case "translateY":
+            guard let y = length(first) else { return .zero }
+            (f[1], f[3]) = y
+        case "scale":
+            guard let x = factor(first), let y = factor(second ?? first) else { return .zero }
+            (f[4], f[5]) = (x - 1, y - 1)
+        case "scaleX":
+            guard let x = factor(first) else { return .zero }
+            f[4] = x - 1
+        case "scaleY":
+            guard let y = factor(first) else { return .zero }
+            f[5] = y - 1
+        case "rotate":
+            guard let a = degrees(first) else { return .zero }
+            f[6] = a
+        default:
+            return .zero
+        }
+        out.n += f
+        rest = rest[rest.index(after: close)...].drop { $0 == " " || $0 == "\n" || $0 == "\t" }
+    }
+    return out
+}
+
+/// How one property eases under a `transition:`: seconds, and the CSS curve's two control points.
+struct SpecTransitionTiming: Equatable {
+    var duration: Double
+    var delay: Double
+    var curve: [Double]
+
+    var animation: Animation {
+        .timingCurve(curve[0], curve[1], curve[2], curve[3], duration: duration).delay(delay)
+    }
+}
+
+/// Reads what a CSS `transition` says about `property`, from its last entry
+/// naming it or `all`. Nil when it does not ease it: another property, `none`,
+/// no duration and no delay, or an entry it cannot read.
+func specTransitionTiming(_ raw: Any?, _ property: String) -> SpecTransitionTiming? {
+    let curves: [String: [Double]] = [
+        "ease": [0.25, 0.1, 0.25, 1], "ease-in": [0.42, 0, 1, 1], "ease-out": [0, 0, 0.58, 1],
+        "ease-in-out": [0.42, 0, 0.58, 1], "linear": [0, 0, 1, 1],
+    ]
+    var found: SpecTransitionTiming?
+    var depth = 0
+    // Commas and spaces inside cubic-bezier(…) are its own.
+    let entries = (_unwrapOptional(raw) as? String ?? "").lowercased().split { c in
+        if c == "(" { depth += 1 } else if c == ")" { depth -= 1 }
+        return c == "," && depth == 0
+    }
+    for entry in entries {
+        var name: String?, times: [Double] = [], curve = curves["ease"]!, readable = true
+        let words = entry.split { c in
+            if c == "(" { depth += 1 } else if c == ")" { depth -= 1 }
+            return c.isWhitespace && depth == 0
+        }.map(String.init)
+        for word in words {
+            if let c = curves[word] {
+                curve = c
+            } else if word.hasPrefix("cubic-bezier("), word.hasSuffix(")") {
+                let p = word.dropFirst(13).dropLast().split(separator: ",").compactMap { Double($0.trimmingCharacters(in: .whitespaces)) }
+                if p.count == 4 { curve = p } else { readable = false }
+            } else if word.hasSuffix("ms"), let t = Double(word.dropLast(2)) {
+                times.append(t / 1000)
+            } else if word.hasSuffix("s"), let t = Double(word.dropLast()) {
+                times.append(t)
+            } else if name == nil, !word.contains("(") {
+                name = word
+            } else {
+                readable = false
+            }
+        }
+        guard name == nil || name == "all" || name == property else { continue }
+        let duration = max(0, times.first ?? 0), delay = times.count > 1 ? times[1] : 0
+        found = readable && duration + delay > 0 ? SpecTransitionTiming(duration: duration, delay: delay, curve: curve) : nil
+    }
+    return found
+}
+
+/// Draws the view moved, scaled and turned by a transform, with its taps. Its room in the layout stays.
+struct SpecTransformEffect: GeometryEffect {
+    var vector: SpecTransformVector
+    var animatableData: SpecTransformVector {
+        get { vector }
+        set { vector = newValue }
+    }
+    func effectValue(size: CGSize) -> ProjectionTransform {
+        ProjectionTransform(vector.matrix(size))
+    }
+}
+
+/// A bound `transform:` / `opacity:` under a `transition:`. Each eased value is
+/// drawn from its own state, moved inside withAnimation when the target
+/// changes, so the transition eases that property alone: `.animation(_:value:)`
+/// would ease everything inside the block that changed with it. With Reduce
+/// Motion on nothing eases, as the web's reduced-motion rule does.
+struct SpecMotionModifier: ViewModifier {
+    let transform: SpecTransformVector
+    let opacity: Double
+    let transition: String
+    @State private var shownTransform: SpecTransformVector?
+    @State private var shownOpacity: Double?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        let move = reduceMotion ? nil : specTransitionTiming(transition, "transform")
+        let fade = reduceMotion ? nil : specTransitionTiming(transition, "opacity")
+        content
+            .opacity(fade == nil ? opacity : (shownOpacity ?? opacity))
+            .modifier(SpecTransformEffect(vector: move == nil ? transform : (shownTransform ?? transform)))
+            .onAppear {
+                shownTransform = transform
+                shownOpacity = opacity
+            }
+            .onChange(of: transform) { _, now in
+                withAnimation(move?.animation) { shownTransform = now }
+            }
+            .onChange(of: opacity) { _, now in
+                withAnimation(fade?.animation) { shownOpacity = now }
+            }
+    }
+}
+
+extension View {
+    /// `transform:` on a block.
+    func specTransform(_ value: Any?) -> some View {
+        modifier(SpecTransformEffect(vector: specTransformVector(value)))
+    }
+
+    /// `transition:` on a block whose `transform:` or `opacity:` is bound.
+    func specMotion(transform: Any? = nil, opacity: CGFloat = 1, transition: Any?) -> some View {
+        modifier(SpecMotionModifier(transform: specTransformVector(transform), opacity: Double(opacity),
+                                    transition: _unwrapOptional(transition) as? String ?? ""))
     }
 }
 

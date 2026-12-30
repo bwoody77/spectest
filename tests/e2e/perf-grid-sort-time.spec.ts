@@ -1,18 +1,17 @@
 /**
- * Grid 10K (perf-grid.spec): the SORT TIME card shows the time the native grid
- * measured (Vector #1309).
+ * Grid 10K (perf-grid.spec): the SORT TIME card shows how long the page took to
+ * sort every row (Vector #1309).
  *
- * DataGridNative calls `onSort(sortState, elapsed)`: two arguments, with the
- * elapsed time second. The page read `e.elapsed` off the first one (the
- * SortState array), so the card stayed "—" after every sort even though the
- * sort itself worked.
+ * The grid draws only the rows in view and asks the page for them (`source`),
+ * so the page sorts all 10,000 and times it. A scroll asks again with the same
+ * sort, which must not be timed as a new one.
  *
  * The bulk endpoint returns random prices, so these tests serve their own
  * 10,000 rows with a known price permutation. That makes the Price ↑ order
- * exact. The second test pins performance.now() for the length of each header
- * click (the grid reads it exactly twice there, before and after sort + render),
- * so "the card shows the new time" cannot pass because two real timings happened
- * to round to the same tenth of a millisecond.
+ * exact. The second test moves performance.now() a fixed step per read (the
+ * page reads it before and after the sort), so "the card shows the new time"
+ * cannot pass because two real timings happened to round to the same tenth of
+ * a millisecond.
  */
 import { test, expect, type Page } from '@playwright/test';
 
@@ -50,7 +49,7 @@ async function openGrid10K(page: Page) {
     location.hash = 'perfgrid';
   });
   await expect(page.getByText(`${COUNT} rows`, { exact: true })).toBeVisible();
-  await expect(page.locator('tr.spec-data-grid-row').first()).toBeVisible();
+  await expect(bodyRows(page).first()).toBeVisible();
 }
 
 /** The value under the "Sort Time" caption. */
@@ -60,37 +59,44 @@ function sortTimeCard(page: Page) {
     .locator('xpath=following-sibling::*[1]');
 }
 
-/** The ID column of every row the virtual window has rendered, top to bottom. */
-function renderedIds(page: Page) {
-  return page
-    .locator('tr.spec-data-grid-row')
-    .evaluateAll((trs) => trs.map((tr) => Number(tr.querySelector('td')?.textContent?.trim())));
+/** Every row the grid has drawn and shows; a row still on its way is hidden. */
+function bodyRows(page: Page) {
+  return page.locator('[data-grid-row="body"]:visible');
 }
 
-/**
- * For the next click only, performance.now() returns 1000, 1000 + step, … one
- * step per read, so the grid measures exactly `step` ms for that sort.
- * Capture runs before the header's own listener and the bubble-phase listener
- * after it, so nothing outside the click sees the pinned clock.
- */
-async function pinClockForNextClick(page: Page, step: number) {
+/** The heading of a column. */
+function heading(page: Page, key: string) {
+  return page.locator(`[data-grid-row="header"] [data-grid-col="${key}"]`);
+}
+
+/** The ID column of every row the window has rendered, top to bottom. */
+function renderedIds(page: Page) {
+  return bodyRows(page).evaluateAll((rows) =>
+    rows.map((r) => Number(r.querySelector('[data-grid-col="id"]')?.textContent?.trim())),
+  );
+}
+
+/** Scrolls the grid to its last row. */
+async function scrollToEnd(page: Page) {
+  await page.locator('[role="grid"] *').evaluateAll((els) => {
+    const box = els.find((e) => e.scrollHeight > e.clientHeight + 1000 && getComputedStyle(e).overflowY !== 'visible');
+    if (!box) throw new Error('no scrolling box in the grid');
+    box.scrollTop = box.scrollHeight;
+  });
+}
+
+/** Sorts by a column with performance.now() moving `step` ms per read. */
+async function sortWithPinnedClock(page: Page, key: string, step: number) {
   await page.evaluate((s) => {
     let reads = 0;
-    document.addEventListener(
-      'click',
-      () => {
-        performance.now = () => 1000 + s * reads++;
-      },
-      { capture: true, once: true },
-    );
-    document.addEventListener(
-      'click',
-      () => {
-        delete (performance as { now?: unknown }).now;
-      },
-      { once: true },
-    );
+    performance.now = () => 1000 + s * reads++;
   }, step);
+  await heading(page, key).click();
+  await expect(heading(page, key)).toContainText('↑');
+  await expect(sortTimeCard(page)).toHaveText(`${step.toFixed(1)} ms`);
+  await page.evaluate(() => {
+    delete (performance as { now?: unknown }).now;
+  });
 }
 
 test.describe('Grid 10K — Sort Time card', () => {
@@ -98,38 +104,31 @@ test.describe('Grid 10K — Sort Time card', () => {
     await openGrid10K(page);
     await expect(sortTimeCard(page)).toHaveText('—');
 
-    await page.locator('th[data-key="price"]').click();
+    await heading(page, 'price').click();
 
-    await expect(page.locator('th[data-key="price"]')).toContainText('↑');
+    await expect(heading(page, 'price')).toContainText('↑');
     await expect(sortTimeCard(page)).toHaveText(/^\d+\.\d ms$/);
 
     // Top of the list: the cheapest rows, in order.
+    await expect.poll(async () => (await renderedIds(page))[0]).toBe(IDS_BY_PRICE[0]);
     const top = await renderedIds(page);
     expect(top.length).toBeGreaterThan(5);
     expect(top).toEqual(IDS_BY_PRICE.slice(0, top.length));
+    await expect(bodyRows(page).first().locator('[data-grid-col="price"]')).toHaveText('$5.00');
 
     // Bottom of the list: the dearest rows, in order, ending at row 10,000.
-    await page.locator('.spec-data-grid-scroll').evaluate((el) => {
-      el.scrollTop = el.scrollHeight;
-    });
-    await expect(page.locator('tr.spec-data-grid-row').last()).toHaveAttribute(
-      'aria-rowindex',
-      String(COUNT),
-    );
+    // Getting there asks the page for more rows, which is not a sort.
+    const timed = await sortTimeCard(page).textContent();
+    await scrollToEnd(page);
+    await expect.poll(async () => (await renderedIds(page)).at(-1)).toBe(IDS_BY_PRICE[COUNT - 1]);
     const bottom = await renderedIds(page);
     expect(bottom).toEqual(IDS_BY_PRICE.slice(COUNT - bottom.length));
+    expect(await sortTimeCard(page).textContent()).toBe(timed);
   });
 
   test('a second sort, by another column, replaces the time with the new one', async ({ page }) => {
     await openGrid10K(page);
-
-    await pinClockForNextClick(page, 12.5);
-    await page.locator('th[data-key="price"]').click();
-    await expect(sortTimeCard(page)).toHaveText('12.5 ms');
-
-    await pinClockForNextClick(page, 37.5);
-    await page.locator('th[data-key="stock"]').click();
-    await expect(page.locator('th[data-key="stock"]')).toContainText('↑');
-    await expect(sortTimeCard(page)).toHaveText('37.5 ms');
+    await sortWithPinnedClock(page, 'price', 12.5);
+    await sortWithPinnedClock(page, 'stock', 37.5);
   });
 });

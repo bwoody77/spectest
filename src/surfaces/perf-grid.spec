@@ -7,10 +7,22 @@ source BulkProductsAPI {
   cache: 0
 }
 
+// A price as "$5.02", anything else as it is.
+fn perfGridCell(row: any, key: string) -> string {
+  let value = row[key]
+  if value == null { return "" }
+  return key == "price" ? "$" + toFixed(value, 2) : toString(value)
+}
+
 surface PerfGrid() {
   @state {
     rowCount: 10000
     rows: []
+    loads: 0
+    // The rows as sorted and filtered now, and what they were made from
+    view: []
+    viewKey: ""
+    sortKey: "[]"
     sortTime: 0
     loadTime: 0
     isLoaded: false
@@ -29,6 +41,7 @@ surface PerfGrid() {
   @computed {
     displayRows: isLoaded ? rows : (bulkProducts != null ? bulkProducts : [])
     currentRowCount: displayRows.length
+    rowsVersion: loads + ":" + currentRowCount
     rowCountLabel: currentRowCount + " rows"
     sortTimeLabel: sortTime > 0 ? sortTime.toFixed(1) + " ms" : "—"
     loadTimeLabel: loadTime > 0 ? loadTime.toFixed(0) + " ms" : "—"
@@ -42,7 +55,25 @@ surface PerfGrid() {
       let data = await fetch("http://localhost:4500/api/products/bulk?count=" + count + "&delay=0")
       rows = data
       isLoaded = true
+      loads = loads + 1
       loadTime = performance.now() - t0
+    }
+
+    // One request of the grid's: { offset, limit, sort, filters }. The page
+    // sorts and filters every row (DataGrid's own applySortAndFilter) and
+    // times the sort; a scroll asks again with neither changed, so it keeps
+    // the view.
+    page(req) {
+      let nextSort = JSON.stringify(req.sort)
+      let nextKey = rowsVersion + nextSort + JSON.stringify(req.filters)
+      if (nextKey != viewKey) {
+        let t0 = performance.now()
+        view = applySortAndFilter(displayRows, req.sort, req.filters)
+        if (nextSort != sortKey) { sortTime = performance.now() - t0 }
+        sortKey = nextSort
+        viewKey = nextKey
+      }
+      return { rows: view.slice(req.offset, req.offset + req.limit), total: view.length }
     }
 
     setRowCount(n) {
@@ -197,26 +228,29 @@ surface PerfGrid() {
     shadow: elevation.raised
     overflow: "hidden"
 
-    DataGridNative(
-      rows: displayRows,
+    // The grid asks the page for the rows in view (`source: page`)
+    DataGrid(
+      source: page,
+      dataVersion: rowsVersion,
       columns: [
         { key: "id", label: "ID", width: "80px", sortable: true },
         { key: "name", label: "Product Name", sortable: true, filterable: true },
         { key: "category", label: "Category", sortable: true, filterable: true },
-        { key: "price", label: "Price", sortable: true, format: "currency" },
+        { key: "price", label: "Price", sortable: true },
         { key: "stock", label: "Stock", sortable: true },
         { key: "status", label: "Status", sortable: true, filterable: true },
         { key: "rating", label: "Rating", sortable: true },
         { key: "sku", label: "SKU" }
       ],
-      virtual: true,
       rowHeight: 40,
+      skeletonVariant: "bar",
       height: "500px",
-      selection: "single"
+      selection: "single",
+      background: semantic.surface-raised,
+      selectedBackground: token.grid-selectedBg
     ) {
-      // DataGridNative calls onSort(sortState, elapsedMs): the time is the 2nd argument
-      on sort(sortState, elapsed): {
-        sortTime = elapsed
+      slot("cell") { |col, row|
+        text(perfGridCell(row, col.key)) { style: type.body-sm, color: semantic.text-primary }
       }
     }
   }
@@ -230,7 +264,7 @@ surface PerfGrid() {
 
     text("Performance Notes") { style: type.heading-sm, color: semantic.text-primary }
     text("• Virtual scrolling renders only visible rows (~12-15 at a time regardless of dataset size)") { style: type.body-sm, color: semantic.text-secondary }
-    text("• Sort is performed client-side on the full dataset — time includes Array.sort() + signal update + DOM reconciliation") { style: type.body-sm, color: semantic.text-secondary }
+    text("• Sort is performed client-side on the full dataset — time is the sort of every row, before the rows in view are drawn") { style: type.body-sm, color: semantic.text-secondary }
     text("• Data is generated server-side — load time includes network transfer + JSON parsing") { style: type.body-sm, color: semantic.text-secondary }
     text("• FPS counter uses requestAnimationFrame to measure actual paint frequency during scroll") { style: type.body-sm, color: semantic.text-secondary }
   }
