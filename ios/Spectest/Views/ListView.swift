@@ -97,7 +97,7 @@ struct ListView: View {
             .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
             .frame(maxWidth: .infinity, alignment: .center)
             .background((specIncludes(vm.selectedIds, specGet(item, "id")) ? ThemeManager.shared.color("surface-raised") : Color.clear))
-            .opacity(CGFloat(0))
+            .opacity(specPx((specEq(specGet(item, "disabled"), true) ? 0.5 : 1)))
             .hoverEffect(.highlight)
               .contentShape(Rectangle())
             }

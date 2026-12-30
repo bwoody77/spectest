@@ -95,7 +95,7 @@ struct SidebarView: View {
                 .textCase(.uppercase)
             }
             .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
-            .opacity(specPx((specEq(vm.collapsed, false) ? 1 : 0)))
+            .specMotion(opacity: specPx((specEq(vm.collapsed, false) ? 1 : 0)), transition: "opacity 150ms ease")
             }
             ForEach(Array(specArr(specGet(section, "items")).enumerated()), id: \.offset) { _idx, item in
               Button(action: { specClick { vm.dispatch("select", [specGet(item, "id")] as [Any]) } }) {
@@ -121,7 +121,7 @@ struct SidebarView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle((specEq(specGet(item, "id"), vm.activeItem) ? ThemeManager.shared.color("text-primary") : ThemeManager.shared.color("text-secondary")))
                 }
-                .opacity(specPx((specEq(vm.collapsed, false) ? 1 : 0)))
+                .specMotion(opacity: specPx((specEq(vm.collapsed, false) ? 1 : 0)), transition: "opacity 150ms ease")
                 }
               }
               .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
