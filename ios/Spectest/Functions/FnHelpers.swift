@@ -10447,6 +10447,21 @@ extension EnvironmentValues {
     }
 }
 
+/// Whether the mount stands in a box with no `layout:`, where the web draws a
+/// plain text button inline (spec#585). Set only for a component whose root
+/// `match` has such a button in one arm and a card in another: the card fills
+/// the box, the button stays as wide as its words.
+private struct SpecMountInlineKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    var specMountInline: Bool {
+        get { self[SpecMountInlineKey.self] }
+        set { self[SpecMountInlineKey.self] = newValue }
+    }
+}
+
 // ── Bound align as stretch (Vector #3061) ────────────────────────────────
 // Whether a bound `align:` stretches its children on the cross axis, as the
 // web's align-items does: stretch, normal, an unset or empty value, and a
