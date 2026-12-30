@@ -3003,8 +3003,8 @@ struct SpecPanZoom: View {
 // The registry AvatarPicker's four @extern helpers, as Swift, and the picker
 // itself as a native view. The emitted body could not run here: its editor is
 // a `position: fixed` dialog (drawn inline under the chip on iOS), its zoom a
-// `slider`, its pan a `transform`, and its pan and pinch `on drag` / `on zoom`
-// handlers, none of which this target lowers. So a mount is lowered to
+// `slider`, and its pan and pinch `on drag` / `on zoom` handlers, none of
+// which this target lowers. So a mount is lowered to
 // SpecAvatarPicker, as PanZoom is to SpecPanZoom: the same props, `change` /
 // `remove` through onDispatch, the same actions in the same order, and the
 // crop geometry of avatar-picker-math.ts (previewFit / cropOffset /
