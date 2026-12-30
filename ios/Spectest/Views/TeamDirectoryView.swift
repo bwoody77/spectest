@@ -137,13 +137,14 @@ struct TeamDirectoryView: View {
           .background(specAlertColor(specString("destructive")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
         }
       }
-
+      .specColumnCap()
       }
       SpecGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
         ForEach(Array(specArr(vm.searchResults).enumerated()), id: \.offset) { idx, user in
           VStack(alignment: .leading) {
             VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
               UserAvatarView(bgColor: ThemeManager.shared.rawToken("interactive"), name: specGet(user, "name"))
+                .specRowItem()
                 .environment(\.specMountFills, false)
               VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                 Text(verbatim: specString(specGet(user, "name")))
@@ -159,7 +160,7 @@ struct TeamDirectoryView: View {
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
-
+              .specColumnCap(.center, inRow: true)
               HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Button(action: {  }) {
                   Text(specString("Message"))
@@ -185,6 +186,7 @@ struct TeamDirectoryView: View {
               }
 
             }
+            .specColumnCap(.center, inRow: true)
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
             .frame(maxWidth: .infinity, alignment: .center)
             .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
@@ -201,9 +203,10 @@ struct TeamDirectoryView: View {
             .frame(height: 200)
         }
       }
-
+      .specColumnCap()
       }
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

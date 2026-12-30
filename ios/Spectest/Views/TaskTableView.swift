@@ -112,7 +112,7 @@ struct TaskTableView: View {
             .overlay(ProgressView())
         }
       }
-
+      .specColumnCap()
       }
       if (vm.tasksError) as? Bool ?? false {
       VStack(alignment: .leading, spacing: 0) {
@@ -130,7 +130,7 @@ struct TaskTableView: View {
           .background(specAlertColor(specString("destructive")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
         }
       }
-
+      .specColumnCap()
       }
       ForEach(Array(specArr(vm.filteredTasks).enumerated()), id: \.offset) { index, task in
         Button(action: { specClick { vm.selectTask(task) } }) {
@@ -183,9 +183,10 @@ struct TaskTableView: View {
             .frame(height: 200)
         }
       }
-
+      .specColumnCap()
       }
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .onChange(of: _specParamKey) { _, _ in
       vm.onDispatch = onDispatch

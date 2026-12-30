@@ -156,6 +156,7 @@ struct SpecRouteView: View {
       screen
         .padding(.horizontal)
         .padding(.bottom, 20)
+        .specPaneContent()
     }
     .navigationBarTitleDisplayMode(.inline)
   }
@@ -272,6 +273,7 @@ struct ContentDestinationView: View {
       destinationContent
         .padding(.horizontal)
         .padding(.bottom, 20)
+        .specPaneContent()
     }
     .navigationTitle(destination.title)
     .navigationBarTitleDisplayMode(.large)
@@ -289,6 +291,7 @@ struct ContentDestinationView: View {
         ScrollView {
           SpecThemePickerView()
             .padding()
+            .specPaneContent()
         }
         .navigationTitle("Theme")
         .navigationBarTitleDisplayMode(.inline)

@@ -53,7 +53,7 @@ struct TabsMenuRowView: View {
               }
             }
           }
-
+          .specColumnCap(inRow: true)
           }
           Text(verbatim: specString(specGet(vm.tab, "label")))
             .font(.footnote)

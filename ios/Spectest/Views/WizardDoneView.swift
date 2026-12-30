@@ -31,6 +31,7 @@ struct WizardDoneView: View {
           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("success-mid"))
       }
+      .specColumnCap(.center)
       .padding(specPx(ThemeManager.shared.rawToken("spacing-6")))
       .background(specFill(ThemeManager.shared.rawToken("gradient-stat-success-subtle")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
       .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
@@ -52,6 +53,7 @@ struct WizardDoneView: View {
       .frame(maxWidth: .infinity)
 
     }
+    .specColumnCap(.center)
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

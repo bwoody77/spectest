@@ -287,6 +287,7 @@ struct AppView: View {
             }
 
           }
+          .specColumnCap()
           .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
           .frame(maxHeight: CGFloat(0), alignment: .top)
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -309,6 +310,7 @@ struct AppView: View {
               default: break
               }
             })
+              .specRowItem()
             ScrollView(.vertical, showsIndicators: true) {
             VStack(alignment: .leading, spacing: 0) {
               Group {
@@ -324,6 +326,7 @@ struct AppView: View {
                   TaskTableView(selectedTask: vm.selectedTask, view: vm.view)
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Dashboard"))
               }
@@ -333,6 +336,7 @@ struct AppView: View {
                   TaskDetailView(task: vm.selectedTask, view: vm.view)
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Task detail"))
               }
@@ -342,6 +346,7 @@ struct AppView: View {
                   TaskFormView()
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Create task"))
               }
@@ -355,6 +360,7 @@ struct AppView: View {
                     .overlay(RoundedRectangle(cornerRadius: CGFloat(0)).stroke(Color.gray.opacity(0.2)))
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Task wizard"))
               }
@@ -364,6 +370,7 @@ struct AppView: View {
                   TeamDirectoryView()
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Team directory"))
               }
@@ -373,6 +380,7 @@ struct AppView: View {
                   ActivityFeedView()
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Activity feed"))
               }
@@ -382,6 +390,7 @@ struct AppView: View {
                   NotificationsPanelView()
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Notifications"))
               }
@@ -391,6 +400,7 @@ struct AppView: View {
                   SettingsPanelView()
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Settings"))
               }
@@ -402,6 +412,7 @@ struct AppView: View {
                   AnalyticsViewView()
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Analytics"))
               }
@@ -411,6 +422,7 @@ struct AppView: View {
                   DataGridDemoView()
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Product catalog"))
               }
@@ -420,6 +432,7 @@ struct AppView: View {
                   EditableGridDemoView()
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Editable inventory"))
               }
@@ -429,6 +442,7 @@ struct AppView: View {
                   TreeDemoView()
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Category browser"))
               }
@@ -438,6 +452,7 @@ struct AppView: View {
                   ThemePreviewView()
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Theme preview"))
               }
@@ -447,6 +462,7 @@ struct AppView: View {
                   ChartDemoView()
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Chart components"))
               }
@@ -456,6 +472,7 @@ struct AppView: View {
                   DragDemoView()
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Drag and drop"))
               }
@@ -465,6 +482,7 @@ struct AppView: View {
                   FormDemoView()
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Form validation demo"))
               }
@@ -476,6 +494,7 @@ struct AppView: View {
                   RoutingDemoView()
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Routing demo"))
               }
@@ -485,6 +504,7 @@ struct AppView: View {
                   MobileDemoView()
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Mobile demo"))
               }
@@ -494,6 +514,7 @@ struct AppView: View {
                   LayoutsDemoView()
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Layout packages"))
               }
@@ -503,6 +524,7 @@ struct AppView: View {
                   FeatureTestView()
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Feature test"))
               }
@@ -512,6 +534,7 @@ struct AppView: View {
                   PerfGridView()
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Grid performance"))
               }
@@ -521,6 +544,7 @@ struct AppView: View {
                   PerfSignalsView()
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Signal performance"))
               }
@@ -530,11 +554,13 @@ struct AppView: View {
                   ReactivityPerfView()
                 }
               }
+              .specColumnCap()
               .accessibilityElement(children: .contain)
               .accessibilityLabel(specString("Reactivity performance"))
               }
               }
             }
+            .specPaneContent()
             }
             .specFormFieldScroll()
             .specFrameWidth(vm.fullWidth, alignment: .leading)
@@ -560,12 +586,14 @@ struct AppView: View {
             }
           })
         }
+        .specColumnCap()
         .frame(maxWidth: .infinity, alignment: .leading)
         .frame(maxHeight: .infinity, alignment: .topLeading)
         .background(ThemeManager.shared.color("surface"))
         .clipped()
         .specFlexGrow(1)
       }
+      .specColumnCap()
       .specFrameHeight(specPx(vm.fullHeight), alignment: .top)
       .frame(maxWidth: .infinity, alignment: .leading)
       .background(specFill(ThemeManager.shared.rawToken("gradient-app-background")))
@@ -649,6 +677,7 @@ struct AppView: View {
                     }
 
                   }
+                  .specColumnCap(inRow: true)
                   .padding(specBorderWidth((specEq(vm.themePreset, specGet(theme, "value")) ? specAdd("2px solid ", specGet(theme, "accent")) : specAdd("2px solid ", specGet(theme, "bdr")))))
                   .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
                   .frame(maxWidth: .infinity, alignment: .leading)
@@ -662,12 +691,14 @@ struct AppView: View {
               }
 
             }
+            .specPaneContent()
             }
             .specFormFieldScroll()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
             .frame(maxHeight: .infinity, alignment: .topLeading)
             .specFlexGrow(1)
           }
+          .specColumnCap()
           .padding(.leading, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
           .frame(width: CGFloat(0), alignment: .leading)
           .background(ThemeManager.shared.color("surface-raised"))
@@ -750,12 +781,14 @@ struct AppView: View {
                   .overlay(AnyShape(RoundedRectangle(cornerRadius: 8)).stroke(ThemeManager.shared.color("border"), lineWidth: 1))
               }
             }
+            .specColumnCap()
             .padding(.top, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
             .frame(maxWidth: .infinity, alignment: .leading)
             .background { Color.clear.specBorderSides(nil, top: ThemeManager.shared.rawToken("borders-default"), right: nil, bottom: nil, left: nil, radius: CGFloat(0)) }
             .background(ThemeManager.shared.color("surface"))
           }
+          .specColumnCap()
           .padding(.leading, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
           .frame(width: CGFloat(0), alignment: .leading)
           .background(ThemeManager.shared.color("surface-raised"))

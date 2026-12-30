@@ -82,7 +82,7 @@ struct EditableGridDemoView: View {
                   .accessibilityLabel(specString("Saving..."))
               }
             }
-
+            .specColumnCap(inRow: true)
             }
             Button(action: { specClick { Task { @MainActor in await vm.saveChanges() } } }) {
               Text(specString("Save All Changes"))
@@ -117,9 +117,10 @@ struct EditableGridDemoView: View {
             .background(specAlertColor(specString("info")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
           }
         }
-
+        .specColumnCap()
         }
       }
+      .specColumnCap()
       .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-section-accent")))
       .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       .frame(maxWidth: .infinity, alignment: .leading)
@@ -170,7 +171,7 @@ struct EditableGridDemoView: View {
             .overlay(ProgressView())
         }
       }
-
+      .specColumnCap()
       }
       if ((!((vm.productsLoading) as? Bool ?? false))) as? Bool ?? false {
       VStack(alignment: .leading, spacing: 0) {
@@ -195,6 +196,7 @@ struct EditableGridDemoView: View {
           })
         }
       }
+      .specColumnCap()
       .frame(maxWidth: .infinity, alignment: .leading)
       .background(ThemeManager.shared.color("surface-raised"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
@@ -269,12 +271,14 @@ struct EditableGridDemoView: View {
             }
 
           }
-
+          .specColumnCap()
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

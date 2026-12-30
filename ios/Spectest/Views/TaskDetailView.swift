@@ -75,7 +75,7 @@ struct TaskDetailView: View {
             .frame(height: 200)
         }
       }
-
+      .specColumnCap()
       }
       if (vm.hasTask) as? Bool ?? false {
       VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
@@ -83,9 +83,10 @@ struct TaskDetailView: View {
           _specArm0
         }
       }
-
+      .specColumnCap()
       }
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .onChange(of: _specParamKey) { _, _ in
       vm.onDispatch = onDispatch
@@ -108,6 +109,7 @@ struct TaskDetailView: View {
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
           }
+          .specColumnCap()
           .padding(.leading, specBorderWidth(ThemeManager.shared.rawToken("borders-accent-interactive-strong")))
           .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -127,6 +129,7 @@ struct TaskDetailView: View {
                   .textCase(.uppercase)
                 SpecStatusPill(status: specString(vm.taskStatus))
               }
+              .specColumnCap(inRow: true)
               .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
               .hoverEffect(.highlight)
             }
@@ -141,6 +144,7 @@ struct TaskDetailView: View {
                   .textCase(.uppercase)
                 SpecPriorityPill(priority: specString(vm.taskPriority))
               }
+              .specColumnCap(inRow: true)
               .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
               .hoverEffect(.highlight)
             }

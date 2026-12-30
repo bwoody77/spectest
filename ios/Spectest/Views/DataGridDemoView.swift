@@ -74,6 +74,7 @@ struct DataGridDemoView: View {
           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("text-secondary"))
       }
+      .specColumnCap()
       .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-section-accent")))
       .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       .frame(maxWidth: .infinity, alignment: .leading)
@@ -93,7 +94,7 @@ struct DataGridDemoView: View {
             .overlay(ProgressView())
         }
       }
-
+      .specColumnCap()
       }
       if (vm.productsError) as? Bool ?? false {
       VStack(alignment: .leading, spacing: 0) {
@@ -111,7 +112,7 @@ struct DataGridDemoView: View {
           .background(specAlertColor(specString("destructive")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
         }
       }
-
+      .specColumnCap()
       }
       if ((!((vm.productsLoading) as? Bool ?? false))) as? Bool ?? false {
       VStack(alignment: .leading, spacing: 0) {
@@ -119,6 +120,7 @@ struct DataGridDemoView: View {
           _specArm0
         }
       }
+      .specColumnCap()
       .frame(maxWidth: .infinity, alignment: .leading)
       .background(ThemeManager.shared.color("surface-raised"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
@@ -171,7 +173,7 @@ struct DataGridDemoView: View {
                 .background(specAlertColor(specString("warning")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
               }
             }
-
+            .specColumnCap()
             }
             SpecGrid(columns: specGridColumns("1fr 1fr", gap: specPx(ThemeManager.shared.rawToken("spacing-3"))), spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
               VStack(alignment: .leading) {
@@ -229,6 +231,7 @@ struct DataGridDemoView: View {
                   }
                   .frame(maxWidth: .infinity)
                 }
+                .specColumnCap(inRow: true)
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
               }
               .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -301,6 +304,7 @@ struct DataGridDemoView: View {
             }
 
           }
+          .specColumnCap()
           .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
         }
         .accessibilityElement(children: .contain)
@@ -309,6 +313,7 @@ struct DataGridDemoView: View {
         .specAnchoredPanelHost(root: true)
       }
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

@@ -110,7 +110,7 @@ struct ToastCardView: View {
             }
           }
         }
-
+        .specColumnCap(inRow: true)
         }
         Button(action: { specClick { Task { @MainActor in await vm.dispatch("dismiss") } } }) {
           Image(systemName: specIconName(specString("x")))

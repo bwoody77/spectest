@@ -64,6 +64,7 @@ struct MobileDemoView: View {
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
         }
+        .specColumnCap()
         .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -81,6 +82,7 @@ struct MobileDemoView: View {
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
+          .specColumnCap()
           .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           .frame(maxWidth: .infinity, alignment: .leading)
           .background(ThemeManager.shared.color("surface-raised"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
@@ -105,17 +107,19 @@ struct MobileDemoView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(Color(.sRGB, red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.8))
                 }
+                .specColumnCap(inRow: true)
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
                 .frame(minWidth: CGFloat(280), alignment: .leading)
                 .background(ThemeManager.shared.color("accent"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
                 .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
               }
             }
+            .specSidewaysContent()
             }
             .specFormFieldScroll()
 
           }
-
+          .specColumnCap()
           VStack(alignment: .leading, spacing: CGFloat(8)) {
             Text(verbatim: specString("Components"))
               .font(.title2)
@@ -129,6 +133,7 @@ struct MobileDemoView: View {
                   .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(Color.white)
               }
+              .specColumnCap(inRow: true)
               .padding(.leading, specPx(ThemeManager.shared.rawToken("spacing-4")))
               .padding(.trailing, specPx(ThemeManager.shared.rawToken("spacing-4")))
               .padding(.top, specPx(ThemeManager.shared.rawToken("spacing-2")))
@@ -145,6 +150,7 @@ struct MobileDemoView: View {
                   .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(Color.white)
               }
+              .specColumnCap(inRow: true)
               .padding(.leading, specPx(ThemeManager.shared.rawToken("spacing-4")))
               .padding(.trailing, specPx(ThemeManager.shared.rawToken("spacing-4")))
               .padding(.top, specPx(ThemeManager.shared.rawToken("spacing-2")))
@@ -161,6 +167,7 @@ struct MobileDemoView: View {
                   .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(Color.white)
               }
+              .specColumnCap(inRow: true)
               .padding(.leading, specPx(ThemeManager.shared.rawToken("spacing-4")))
               .padding(.trailing, specPx(ThemeManager.shared.rawToken("spacing-4")))
               .padding(.top, specPx(ThemeManager.shared.rawToken("spacing-2")))
@@ -173,7 +180,7 @@ struct MobileDemoView: View {
             }
 
           }
-
+          .specColumnCap()
           VStack(alignment: .leading, spacing: CGFloat(8)) {
             Text(verbatim: specString("Long Press"))
               .font(.title2)
@@ -184,6 +191,7 @@ struct MobileDemoView: View {
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
+          .specColumnCap()
           .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           .frame(maxWidth: .infinity, alignment: .leading)
           .background(ThemeManager.shared.color("surface-raised"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
@@ -198,12 +206,14 @@ struct MobileDemoView: View {
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
+          .specColumnCap()
           .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           .frame(maxWidth: .infinity, alignment: .leading)
           .background(ThemeManager.shared.color("surface-raised"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
           .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
           .onAppear { Task { @MainActor in await vm.showSnackbar() } }
         }
+        .specPaneContent()
         }
         .specFormFieldScroll()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
@@ -266,6 +276,7 @@ struct MobileDemoView: View {
           }
         })
       }
+      .specColumnCap()
       .frame(maxWidth: .infinity, alignment: .leading)
       .frame(minHeight: CGFloat(UIScreen.main.bounds.height * 1), alignment: .top)
       .background(ThemeManager.shared.color("surface"))

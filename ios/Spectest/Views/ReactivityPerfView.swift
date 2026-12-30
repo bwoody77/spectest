@@ -43,6 +43,7 @@ struct ReactivityPerfView: View {
           SpecTextField(specString("Type here to test reactivity..."), text: Binding(get: { vm.input as? String ?? "" }, set: { vm.input = $0 }))
             .textFieldStyle(.roundedBorder)
         }
+        .specColumnCap()
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -57,6 +58,7 @@ struct ReactivityPerfView: View {
               .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("interactive"))
           }
+          .specColumnCap(inRow: true)
           .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
           .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
           .background(ThemeManager.shared.color("surface-raised"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
@@ -69,6 +71,7 @@ struct ReactivityPerfView: View {
               .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("interactive"))
           }
+          .specColumnCap(inRow: true)
           .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
           .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
           .background(ThemeManager.shared.color("surface-raised"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
@@ -166,6 +169,7 @@ struct ReactivityPerfView: View {
           }
 
         }
+        .specColumnCap()
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -395,6 +399,7 @@ struct ReactivityPerfView: View {
           }
 
         }
+        .specColumnCap()
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -624,6 +629,7 @@ struct ReactivityPerfView: View {
           }
 
         }
+        .specColumnCap()
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -642,6 +648,7 @@ struct ReactivityPerfView: View {
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             }
+            .specColumnCap(inRow: true)
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -652,6 +659,7 @@ struct ReactivityPerfView: View {
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             }
+            .specColumnCap(inRow: true)
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -662,6 +670,7 @@ struct ReactivityPerfView: View {
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             }
+            .specColumnCap(inRow: true)
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -672,6 +681,7 @@ struct ReactivityPerfView: View {
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             }
+            .specColumnCap(inRow: true)
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -682,6 +692,7 @@ struct ReactivityPerfView: View {
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             }
+            .specColumnCap(inRow: true)
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -692,6 +703,7 @@ struct ReactivityPerfView: View {
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             }
+            .specColumnCap(inRow: true)
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -702,6 +714,7 @@ struct ReactivityPerfView: View {
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             }
+            .specColumnCap(inRow: true)
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -712,88 +725,7 @@ struct ReactivityPerfView: View {
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             }
-            .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
-            .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
-            .specBorderAll(ThemeManager.shared.rawToken("borders-subtle"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
-            }
-            Group {
-            VStack(alignment: .leading, spacing: 0) {
-              Text(verbatim: specString(vm.input))
-                .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
-            }
-            .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
-            .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
-            .specBorderAll(ThemeManager.shared.rawToken("borders-subtle"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
-            VStack(alignment: .leading, spacing: 0) {
-              Text(verbatim: specString(vm.input))
-                .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
-            }
-            .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
-            .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
-            .specBorderAll(ThemeManager.shared.rawToken("borders-subtle"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
-            VStack(alignment: .leading, spacing: 0) {
-              Text(verbatim: specString(vm.input))
-                .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
-            }
-            .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
-            .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
-            .specBorderAll(ThemeManager.shared.rawToken("borders-subtle"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
-            VStack(alignment: .leading, spacing: 0) {
-              Text(verbatim: specString(vm.input))
-                .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
-            }
-            .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
-            .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
-            .specBorderAll(ThemeManager.shared.rawToken("borders-subtle"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
-            VStack(alignment: .leading, spacing: 0) {
-              Text(verbatim: specString(vm.input))
-                .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
-            }
-            .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
-            .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
-            .specBorderAll(ThemeManager.shared.rawToken("borders-subtle"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
-            VStack(alignment: .leading, spacing: 0) {
-              Text(verbatim: specString(vm.input))
-                .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
-            }
-            .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
-            .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
-            .specBorderAll(ThemeManager.shared.rawToken("borders-subtle"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
-            VStack(alignment: .leading, spacing: 0) {
-              Text(verbatim: specString(vm.input))
-                .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
-            }
-            .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
-            .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
-            .specBorderAll(ThemeManager.shared.rawToken("borders-subtle"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
-            VStack(alignment: .leading, spacing: 0) {
-              Text(verbatim: specString(vm.input))
-                .font(.footnote)
-                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
-            }
+            .specColumnCap(inRow: true)
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -806,6 +738,7 @@ struct ReactivityPerfView: View {
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             }
+            .specColumnCap(inRow: true)
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -816,6 +749,7 @@ struct ReactivityPerfView: View {
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             }
+            .specColumnCap(inRow: true)
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -826,6 +760,7 @@ struct ReactivityPerfView: View {
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             }
+            .specColumnCap(inRow: true)
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -836,6 +771,97 @@ struct ReactivityPerfView: View {
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             }
+            .specColumnCap(inRow: true)
+            .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
+            .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
+            .specBorderAll(ThemeManager.shared.rawToken("borders-subtle"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
+            VStack(alignment: .leading, spacing: 0) {
+              Text(verbatim: specString(vm.input))
+                .font(.footnote)
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+            }
+            .specColumnCap(inRow: true)
+            .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
+            .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
+            .specBorderAll(ThemeManager.shared.rawToken("borders-subtle"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
+            VStack(alignment: .leading, spacing: 0) {
+              Text(verbatim: specString(vm.input))
+                .font(.footnote)
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+            }
+            .specColumnCap(inRow: true)
+            .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
+            .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
+            .specBorderAll(ThemeManager.shared.rawToken("borders-subtle"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
+            VStack(alignment: .leading, spacing: 0) {
+              Text(verbatim: specString(vm.input))
+                .font(.footnote)
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+            }
+            .specColumnCap(inRow: true)
+            .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
+            .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
+            .specBorderAll(ThemeManager.shared.rawToken("borders-subtle"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
+            VStack(alignment: .leading, spacing: 0) {
+              Text(verbatim: specString(vm.input))
+                .font(.footnote)
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+            }
+            .specColumnCap(inRow: true)
+            .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
+            .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
+            .specBorderAll(ThemeManager.shared.rawToken("borders-subtle"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
+            }
+            Group {
+            VStack(alignment: .leading, spacing: 0) {
+              Text(verbatim: specString(vm.input))
+                .font(.footnote)
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+            }
+            .specColumnCap(inRow: true)
+            .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
+            .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
+            .specBorderAll(ThemeManager.shared.rawToken("borders-subtle"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
+            VStack(alignment: .leading, spacing: 0) {
+              Text(verbatim: specString(vm.input))
+                .font(.footnote)
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+            }
+            .specColumnCap(inRow: true)
+            .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
+            .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
+            .specBorderAll(ThemeManager.shared.rawToken("borders-subtle"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
+            VStack(alignment: .leading, spacing: 0) {
+              Text(verbatim: specString(vm.input))
+                .font(.footnote)
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+            }
+            .specColumnCap(inRow: true)
+            .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
+            .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
+            .specBorderAll(ThemeManager.shared.rawToken("borders-subtle"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
+            VStack(alignment: .leading, spacing: 0) {
+              Text(verbatim: specString(vm.input))
+                .font(.footnote)
+                .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
+            }
+            .specColumnCap(inRow: true)
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-subtle")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -845,6 +871,7 @@ struct ReactivityPerfView: View {
           }
 
         }
+        .specColumnCap()
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -852,6 +879,7 @@ struct ReactivityPerfView: View {
         .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
         .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
       }
+      .specColumnCap()
       .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
     }
     .foregroundStyle(ThemeManager.shared.color("text-primary"))

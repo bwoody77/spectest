@@ -126,7 +126,7 @@ struct SettingsPanelView: View {
           .background(specAlertColor(specString("success")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
         }
       }
-
+      .specColumnCap()
       }
       VStack(alignment: .leading) {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
@@ -160,7 +160,7 @@ struct SettingsPanelView: View {
 
               }
             }
-
+            .specColumnCap(inRow: true)
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
               VStack(alignment: .leading, spacing: 4) {
                 Text(specString("Email")).font(.subheadline).foregroundStyle(.secondary).accessibilityHidden(true)
@@ -178,7 +178,7 @@ struct SettingsPanelView: View {
 
               }
             }
-
+            .specColumnCap(inRow: true)
           }
 
           VStack(alignment: .leading, spacing: 4) {
@@ -188,6 +188,7 @@ struct SettingsPanelView: View {
             .specAccessibilityLabel(specFieldName("", "Bio"))
           }
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -305,6 +306,7 @@ struct SettingsPanelView: View {
           }
 
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -327,8 +329,9 @@ struct SettingsPanelView: View {
             Toggle(specString("Push notifications"), isOn: Binding(get: { specTruthy(vm.pushNotifications) }, set: { newValue in let v: Any = newValue; vm.pushNotifications = v }))
             Toggle(specString("Weekly digest email"), isOn: Binding(get: { specTruthy(vm.weeklyDigest) }, set: { newValue in let v: Any = newValue; vm.weeklyDigest = v }))
           }
-
+          .specColumnCap()
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -351,7 +354,7 @@ struct SettingsPanelView: View {
             Toggle(specString("Compact mode"), isOn: Binding(get: { specTruthy(vm.compactMode) }, set: { newValue in let v: Any = newValue; vm.compactMode = v }))
             Toggle(specString("Show avatars"), isOn: Binding(get: { specTruthy(vm.showAvatars) }, set: { newValue in let v: Any = newValue; vm.showAvatars = v }))
           }
-
+          .specColumnCap()
           VStack(alignment: .leading, spacing: 4) {
             Text(specString("Items per page")).font(.subheadline).foregroundStyle(.secondary)
             Menu {
@@ -385,6 +388,7 @@ struct SettingsPanelView: View {
             }
           }
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -411,6 +415,7 @@ struct SettingsPanelView: View {
       }
 
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

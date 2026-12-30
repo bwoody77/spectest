@@ -44,6 +44,7 @@ struct CountDisplayView: View {
           .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
           .foregroundStyle(ThemeManager.shared.color("interactive"))
       }
+      .specColumnCap()
       .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
       .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
       .frame(maxWidth: specMountFills ? .infinity : nil, alignment: .leading)

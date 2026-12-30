@@ -77,6 +77,7 @@ struct RouterUserView: View {
         .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
         .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
       }
+      .specColumnCap()
       .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
     }
     .foregroundStyle(ThemeManager.shared.color("text-primary"))

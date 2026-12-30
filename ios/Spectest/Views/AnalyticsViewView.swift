@@ -103,6 +103,7 @@ struct AnalyticsViewView: View {
           }
           .frame(maxWidth: .infinity)
         }
+        .specColumnCap(.center, inRow: true)
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         .frame(maxWidth: .infinity, alignment: .center)
         .background(specFill(ThemeManager.shared.rawToken("gradient-stat-primary")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
@@ -129,6 +130,7 @@ struct AnalyticsViewView: View {
           }
           .frame(maxWidth: .infinity)
         }
+        .specColumnCap(.center, inRow: true)
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         .frame(maxWidth: .infinity, alignment: .center)
         .background(specFill(ThemeManager.shared.rawToken("gradient-stat-success")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
@@ -155,6 +157,7 @@ struct AnalyticsViewView: View {
           }
           .frame(maxWidth: .infinity)
         }
+        .specColumnCap(.center, inRow: true)
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         .frame(maxWidth: .infinity, alignment: .center)
         .background(specFill(ThemeManager.shared.rawToken("gradient-stat-warning")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
@@ -181,6 +184,7 @@ struct AnalyticsViewView: View {
           }
           .frame(maxWidth: .infinity)
         }
+        .specColumnCap(.center, inRow: true)
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         .frame(maxWidth: .infinity, alignment: .center)
         .background(specFill(ThemeManager.shared.rawToken("gradient-stat-neutral")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
@@ -217,7 +221,7 @@ struct AnalyticsViewView: View {
                   .tint(.accentColor)
                   .accessibilityLabel(specString("done"))
               }
-
+              .specColumnCap(inRow: true)
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                   Text(verbatim: specString("In Progress"))
@@ -239,7 +243,7 @@ struct AnalyticsViewView: View {
                   .tint(.accentColor)
                   .accessibilityLabel(specString("in progress"))
               }
-
+              .specColumnCap(inRow: true)
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                   Text(verbatim: specString("Todo"))
@@ -261,10 +265,11 @@ struct AnalyticsViewView: View {
                   .tint(.accentColor)
                   .accessibilityLabel(specString("todo"))
               }
-
+              .specColumnCap(inRow: true)
             }
-
+            .specColumnCap(inRow: true)
           }
+          .specColumnCap(inRow: true)
           .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         }
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -357,8 +362,9 @@ struct AnalyticsViewView: View {
               .specBorderSides(nil, top: nil, right: nil, bottom: nil, left: ThemeManager.shared.rawToken("borders-accent-success"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
               .hoverEffect(.highlight)
             }
-
+            .specColumnCap(inRow: true)
           }
+          .specColumnCap(inRow: true)
           .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         }
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -392,6 +398,7 @@ struct AnalyticsViewView: View {
               }
               .frame(maxWidth: .infinity)
             }
+            .specColumnCap(.center, inRow: true)
             .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
             .frame(maxWidth: .infinity, alignment: .center)
             .background(specFill(ThemeManager.shared.rawToken("gradient-stat-primary-subtle")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
@@ -418,6 +425,7 @@ struct AnalyticsViewView: View {
               }
               .frame(maxWidth: .infinity)
             }
+            .specColumnCap(.center, inRow: true)
             .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
             .frame(maxWidth: .infinity, alignment: .center)
             .background(specFill(ThemeManager.shared.rawToken("gradient-stat-success-subtle")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
@@ -444,6 +452,7 @@ struct AnalyticsViewView: View {
               }
               .frame(maxWidth: .infinity)
             }
+            .specColumnCap(.center, inRow: true)
             .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
             .frame(maxWidth: .infinity, alignment: .center)
             .background(specFill(ThemeManager.shared.rawToken("gradient-stat-warning-subtle")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
@@ -452,10 +461,12 @@ struct AnalyticsViewView: View {
           }
 
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

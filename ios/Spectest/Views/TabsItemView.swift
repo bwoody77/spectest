@@ -87,7 +87,7 @@ struct TabsItemView: View {
               }
             }
           }
-
+          .specColumnCap(inRow: true)
           }
           Text(verbatim: specString(specGet(vm.tab, "label")))
             .font(.system(size: specPx(vm.labelFontSize)))

@@ -37,6 +37,7 @@ struct InfoBoxView: View {
           .foregroundStyle(ThemeManager.shared.color("text-secondary"))
         specChildren
       }
+      .specColumnCap()
       .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
       .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
       .frame(maxWidth: specMountFills ? .infinity : nil, alignment: .leading)

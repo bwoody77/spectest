@@ -99,6 +99,7 @@ struct CommandPaletteView: View {
                   .textFieldStyle(.roundedBorder)
                   .specAccessibilityLabel("Search")
               }
+              .specColumnCap()
               .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
               .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
               .frame(maxWidth: .infinity, alignment: .leading)
@@ -142,7 +143,7 @@ struct CommandPaletteView: View {
 
                         }
                       }
-
+                      .specColumnCap(inRow: true)
                       Spacer(minLength: 0)
                       if (!specIsNil(specGet(specGet(row, "cmd"), "shortcut")) && specNeq(specGet(specGet(row, "cmd"), "shortcut"), "")) {
                       VStack(alignment: .leading, spacing: 0) {
@@ -152,6 +153,7 @@ struct CommandPaletteView: View {
                           .fixedSize(horizontal: false, vertical: true)
                           .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                       }
+                      .specColumnCap(inRow: true)
                       .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
                       .padding(specPx(ThemeManager.shared.rawToken("spacing-1")))
                       .background(ThemeManager.shared.color("surface-raised"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
@@ -170,7 +172,7 @@ struct CommandPaletteView: View {
                     .buttonStyle(.plain)
                   }
                 }
-
+                .specColumnCap()
                 }
                 if (specEq(vm.hasResults, false) && specNeq(vm.query, "")) {
                 HStack(alignment: .center, spacing: 0) {
@@ -191,6 +193,7 @@ struct CommandPaletteView: View {
               }
 
             }
+            .specColumnCap()
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
             .frame(width: CGFloat(560), alignment: .leading)
             .frame(maxWidth: CGFloat(UIScreen.main.bounds.width * 0.9), alignment: .leading)
@@ -200,6 +203,7 @@ struct CommandPaletteView: View {
             .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: ThemeManager.shared.radius("lg"))
             .specBoxShadow(ThemeManager.shared.rawToken("elevation-floating"), radius: ThemeManager.shared.radius("lg"))
           }
+          .specPaneContent()
           .frame(maxWidth: .infinity, alignment: .leading)
         }
         .specFormFieldScroll()

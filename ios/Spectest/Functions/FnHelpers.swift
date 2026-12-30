@@ -5180,6 +5180,125 @@ func specPercentMoved(_ a: CGFloat?, _ b: CGFloat?) -> Bool {
 }
 // END specPercentHost
 
+// MARK: - A page is never wider than its pane (Vector #8044)
+//
+// A vertical ScrollView offers its content the pane's width and takes back
+// whatever width the content answers. One 500 pt child made the whole page
+// 500 pt wide, so the page could be dragged sideways. A web block keeps its
+// own width and lets the child stick out of it.
+//
+// Two halves. `.specPaneContent()` sits on the content of every vertical-only
+// ScrollView and answers the pane's width when the content is wider.
+// `.specColumnCap()` sits on the column stacks inside: capped only at the
+// pane, a stack holding the wide part is still that wide, and its filling
+// siblings run off the right and its centered ones drift right.
+//
+// A column with nothing beside it is held to what it is offered. One in a row
+// gives way only when its content is wider than the PANE: an HStack offers a
+// fixed 120 pt column less than 120 pt at first and must hear 120 back, or the
+// row's items would overlap. Content that fits is measured and placed exactly
+// as without these.
+//
+// `.frame(minWidth: 0, maxWidth: .infinity)` is not used: it fills, so a
+// content-width column would stretch, and it answers 0 to an HStack asking for
+// a column's least width.
+
+/// The width of the vertical pane around a view, written by the pane's layout
+/// before it measures what is inside. A class, not a state: the columns read
+/// it in the same pass, so a page never draws wide for a frame first.
+final class SpecPaneWidth: @unchecked Sendable {
+    var width: CGFloat? = nil
+}
+private struct SpecPaneWidthKey: EnvironmentKey {
+    static let defaultValue: SpecPaneWidth? = nil
+}
+private struct SpecInRowKey: EnvironmentKey {
+    static let defaultValue = false
+}
+extension EnvironmentValues {
+    /// Whether the component's mount sits in a row or a grid of the pane.
+    var specInRow: Bool {
+        get { self[SpecInRowKey.self] }
+        set { self[SpecInRowKey.self] = newValue }
+    }
+    var specPaneWidth: SpecPaneWidth? {
+        get { self[SpecPaneWidthKey.self] }
+        set { self[SpecPaneWidthKey.self] = newValue }
+    }
+}
+
+struct SpecWidthCap: Layout {
+    let pane: SpecPaneWidth?
+    /// The pane's own content: it sets the pane's width instead of reading it.
+    let isPane: Bool
+    /// In a row: held only past the pane's width.
+    let inRow: Bool
+    let alignment: HorizontalAlignment
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        // 0 and infinity are a stack asking how far the view gives, and nil is
+        // a sideways pane asking for its natural width: answered as they are.
+        guard let offer = proposal.width, offer.isFinite, offer > 0 else {
+            return subviews.first?.sizeThatFits(proposal) ?? .zero
+        }
+        if isPane { pane?.width = offer }
+        guard var size = subviews.first?.sizeThatFits(proposal) else { return .zero }
+        if let limit = pane?.width, size.width > offer, !inRow || size.width > limit { size.width = offer }
+        return size
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard let view = subviews.first else { return }
+        let extra = view.sizeThatFits(proposal).width - bounds.width
+        var x = bounds.minX
+        if extra > 0 {
+            if alignment == .center { x -= extra / 2 } else if alignment == .trailing { x -= extra }
+        }
+        view.place(at: CGPoint(x: x, y: bounds.minY), anchor: .topLeading, proposal: proposal)
+    }
+}
+
+struct SpecPaneContentModifier: ViewModifier {
+    let alignment: HorizontalAlignment
+    @State private var pane = SpecPaneWidth()
+    func body(content: Content) -> some View {
+        SpecWidthCap(pane: pane, isPane: true, inRow: false, alignment: alignment) {
+            content.environment(\.specPaneWidth, pane).environment(\.specInRow, false)
+        }
+    }
+}
+
+struct SpecColumnCapModifier: ViewModifier {
+    let alignment: HorizontalAlignment
+    let inRow: Bool
+    @Environment(\.specPaneWidth) private var pane
+    @Environment(\.specInRow) private var mountedInRow
+    func body(content: Content) -> some View {
+        SpecWidthCap(pane: pane, isPane: false, inRow: inRow || mountedInRow, alignment: alignment) { content }
+    }
+}
+
+extension View {
+    /// The content of a vertical-only ScrollView, held to the pane's width.
+    func specPaneContent(_ alignment: HorizontalAlignment = .leading) -> some View {
+        modifier(SpecPaneContentModifier(alignment: alignment))
+    }
+    /// A column stack, held to what it is offered.
+    func specColumnCap(_ alignment: HorizontalAlignment = .leading, inRow: Bool = false) -> some View {
+        modifier(SpecColumnCapModifier(alignment: alignment, inRow: inRow))
+    }
+    /// A component or a slot mounted in a row or a grid.
+    func specRowItem() -> some View {
+        environment(\.specInRow, true)
+    }
+    /// The content of a pane that scrolls sideways: nothing in it is held to
+    /// the page's width.
+    func specSidewaysContent() -> some View {
+        environment(\.specPaneWidth, nil)
+    }
+}
+// END specWidthCap
+
 /// "55%" → 0.55; nil for anything that is not a plain percent.
 func specPercentFraction(_ val: Any?) -> CGFloat? {
     guard let s = val as? String else { return nil }
@@ -9472,7 +9591,8 @@ struct BottomSheetView: View {
                     VStack(spacing: 0) {
                         ScrollView(.vertical, showsIndicators: true) {
                             specChildren
-                                .frame(maxWidth: .infinity, alignment: .topLeading)
+                                .frame(minWidth: 0, maxWidth: .infinity, alignment: .topLeading)
+                                .specPaneContent()
                                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { h in
                                     let next = ceil(h)
                                     if abs(next - bodyHeight) >= 1 { bodyHeight = next }
@@ -9529,22 +9649,27 @@ struct SpecHugScroll<Content: View>: View {
     let capPoints: CGFloat?
     /// A `max-height: 45%` cap: a fraction of the parent's base (Vector #5482).
     let capFraction: CGFloat?
+    /// Where content wider than the pane is held (Vector #8044).
+    let alignment: HorizontalAlignment
     let content: Content
     @State private var contentHeight: CGFloat? = nil
     @Environment(\.specPercentBase) private var base
-    init(maxHeight: CGFloat, @ViewBuilder content: () -> Content) {
+    init(maxHeight: CGFloat, alignment: HorizontalAlignment = .leading, @ViewBuilder content: () -> Content) {
         self.capPoints = maxHeight
         self.capFraction = nil
+        self.alignment = alignment
         self.content = content()
     }
-    init(maxFraction: CGFloat, @ViewBuilder content: () -> Content) {
+    init(maxFraction: CGFloat, alignment: HorizontalAlignment = .leading, @ViewBuilder content: () -> Content) {
         self.capPoints = nil
         self.capFraction = maxFraction
+        self.alignment = alignment
         self.content = content()
     }
-    init(@ViewBuilder content: () -> Content) {
+    init(alignment: HorizontalAlignment = .leading, @ViewBuilder content: () -> Content) {
         self.capPoints = nil
         self.capFraction = nil
+        self.alignment = alignment
         self.content = content()
     }
     /// nil for a pane with no cap.
@@ -9554,7 +9679,7 @@ struct SpecHugScroll<Content: View>: View {
     }
     var body: some View {
         ScrollView(.vertical, showsIndicators: true) {
-            content.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { h in
+            content.specPaneContent(alignment).onGeometryChange(for: CGFloat.self) { $0.size.height } action: { h in
                 if contentHeight == nil || abs((contentHeight ?? 0) - h) >= 0.5 { contentHeight = h }
             }
         }

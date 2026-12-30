@@ -104,6 +104,7 @@ default: return ThemeManager.shared.color("interactive")
                     .buttonStyle(.plain)
                   }
                 }
+                .specColumnCap()
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: CGFloat(14)))
                 .clipShape(RoundedRectangle(cornerRadius: CGFloat(14)))
@@ -127,12 +128,14 @@ default: return ThemeManager.shared.color("interactive")
                 }
                 .buttonStyle(.plain)
               }
+              .specColumnCap()
               .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .frame(maxWidth: CGFloat(420), alignment: .leading)
             .specFullBasis()
           }
+          .specPaneContent()
           .frame(maxWidth: .infinity, alignment: .leading)
         }
         .specFormFieldScroll()

@@ -78,6 +78,7 @@ struct ListView: View {
               .specAccessibilityLabel(vm.searchLabel)
           }
         }
+        .specColumnCap()
         .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -121,7 +122,7 @@ struct ListView: View {
         .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
         }
       }
-
+      .specColumnCap()
     }
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .onChange(of: _specParamKey) { _, _ in

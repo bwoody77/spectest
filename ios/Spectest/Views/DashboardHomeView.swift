@@ -24,6 +24,7 @@ struct DashboardHomeView: View {
       }
       TaskTableView(selectedTask: Optional<Any>.none as Any, view: "dashboard")
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

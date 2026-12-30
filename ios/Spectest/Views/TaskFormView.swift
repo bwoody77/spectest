@@ -130,7 +130,7 @@ struct TaskFormView: View {
           .background(specAlertColor(specString("success")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
         }
       }
-
+      .specColumnCap()
       }
       if (vm.hasError) as? Bool ?? false {
       VStack(alignment: .leading, spacing: 0) {
@@ -148,7 +148,7 @@ struct TaskFormView: View {
           .background(specAlertColor(specString("destructive")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
         }
       }
-
+      .specColumnCap()
       }
       VStack(alignment: .leading) {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
@@ -170,7 +170,7 @@ struct TaskFormView: View {
 
             }
           }
-
+          .specColumnCap()
           VStack(alignment: .leading, spacing: 4) {
             Text(specString("Notes")).font(.subheadline).foregroundStyle(.secondary).accessibilityHidden(true)
             SpecTextEditor(text: Binding(get: { vm.notes as? String ?? "" }, set: { newValue in vm.notes = newValue; let v: Any = newValue; vm.notes = v }), placeholder: specString("Optional notes..."), lines: specTextareaLines(4))
@@ -221,7 +221,7 @@ struct TaskFormView: View {
 
               }
             }
-
+            .specColumnCap(inRow: true)
             VStack(alignment: .leading, spacing: 4) {
               Text(specString("Priority")).font(.subheadline).foregroundStyle(.secondary)
               Menu {
@@ -337,11 +337,13 @@ struct TaskFormView: View {
           }
 
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         .hoverEffect(.highlight)
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

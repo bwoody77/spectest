@@ -324,6 +324,7 @@ struct TimePickerView: View {
           }
         }
         .specPercentHost()
+        .specColumnCap()
         if (vm.hasPresets) as? Bool ?? false {
         SpecFlowLayout(spacing: CGFloat(6)) {
           ForEach(Array(specArr(vm.presetList).enumerated()), id: \.offset) { _idx, p in
@@ -343,6 +344,7 @@ struct TimePickerView: View {
 
         }
       }
+      .specColumnCap()
       .frame(maxWidth: specMaxPx(vm.maxWidth), alignment: .leading)
     }
     .foregroundStyle(ThemeManager.shared.color("text-primary"))

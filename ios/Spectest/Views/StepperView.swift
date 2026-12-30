@@ -42,6 +42,7 @@ struct StepperView: View {
         _specArm1
       }
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .onChange(of: _specParamKey) { _, _ in
       vm.onDispatch = onDispatch
@@ -114,7 +115,7 @@ case specString("incomplete"): return ThemeManager.shared.color("warning-text")
 default: return ThemeManager.shared.color("text-tertiary")
 } })())
             }
-
+            .specColumnCap(.center, inRow: true)
               .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -197,6 +198,7 @@ default: return "2px solid transparent"
               .specFlexGrow(1)
               }
             }
+            .specColumnCap(.center, inRow: true)
             .frame(width: CGFloat(32), alignment: .center)
             .frame(minWidth: CGFloat(32), alignment: .center)
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
@@ -221,11 +223,13 @@ default: return ThemeManager.shared.color("text-tertiary")
 
               }
             }
+            .specColumnCap(inRow: true)
             .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
           }
 
         }
       }
+      .specColumnCap()
       .accessibilityElement(children: .contain)
       .accessibilityLabel(specString("Progress steps"))
     })

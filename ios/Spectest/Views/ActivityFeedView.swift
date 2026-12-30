@@ -92,7 +92,7 @@ struct ActivityFeedView: View {
             .overlay(ProgressView())
         }
       }
-
+      .specColumnCap()
       }
       if (vm.activityItemsError) as? Bool ?? false {
       VStack(alignment: .leading, spacing: 0) {
@@ -110,7 +110,7 @@ struct ActivityFeedView: View {
           .background(specAlertColor(specString("destructive")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
         }
       }
-
+      .specColumnCap()
       }
       if (vm.hasNoActivity) as? Bool ?? false {
       VStack(alignment: .leading, spacing: 0) {
@@ -119,7 +119,7 @@ struct ActivityFeedView: View {
             .frame(height: 200)
         }
       }
-
+      .specColumnCap()
       }
       if ((!((vm.activityItemsLoading) as? Bool ?? false))) as? Bool ?? false {
       VStack(alignment: .leading, spacing: 0) {
@@ -143,13 +143,28 @@ struct ActivityFeedView: View {
           }
         }
       }
-
+      .specColumnCap()
       }
       if ((!((vm.activityItemsLoading) as? Bool ?? false))) as? Bool ?? false {
+        _specArm0
+      }
+    }
+    .specColumnCap()
+    .foregroundStyle(ThemeManager.shared.color("text-primary"))
+    .environment(\.font, ThemeManager.shared.themeFont())
+    .fontDesign(ThemeManager.shared.fontDesign())
+    .specAnchoredPanelHost()
+    .task { await vm.loadSources() }
+    .onAppear { vm.onDispatch = onDispatch }
+  }
+
+  private var _specArm0: AnyView {
+    AnyView(Group {
       VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
         ForEach(Array(specArr(vm.filteredActivity).enumerated()), id: \.offset) { idx, item in
           HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
             ActivityIconView(activityType: specGet(item, "type"))
+              .specRowItem()
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
               HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(verbatim: specString(specGet(item, "user")))
@@ -174,7 +189,7 @@ struct ActivityFeedView: View {
                 .monospacedDigit()
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
-
+            .specColumnCap(inRow: true)
           }
           .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
           .frame(maxWidth: .infinity, alignment: .center)
@@ -184,14 +199,7 @@ struct ActivityFeedView: View {
           .hoverEffect(.highlight)
         }
       }
-
-      }
-    }
-    .foregroundStyle(ThemeManager.shared.color("text-primary"))
-    .environment(\.font, ThemeManager.shared.themeFont())
-    .fontDesign(ThemeManager.shared.fontDesign())
-    .specAnchoredPanelHost()
-    .task { await vm.loadSources() }
-    .onAppear { vm.onDispatch = onDispatch }
+      .specColumnCap()
+    })
   }
 }

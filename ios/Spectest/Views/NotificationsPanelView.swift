@@ -58,7 +58,7 @@ struct NotificationsPanelView: View {
               .background(specBadgeBackground(specString("error")), in: Capsule())
           }
         }
-
+        .specColumnCap(inRow: true)
         }
       }
 
@@ -78,7 +78,7 @@ struct NotificationsPanelView: View {
           .background(specAlertColor(specString("info")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
         }
       }
-
+      .specColumnCap()
       }
       VStack(alignment: .leading) {
         HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
@@ -124,7 +124,7 @@ struct NotificationsPanelView: View {
             .overlay(ProgressView())
         }
       }
-
+      .specColumnCap()
       }
       if (vm.notificationsError) as? Bool ?? false {
       VStack(alignment: .leading, spacing: 0) {
@@ -142,7 +142,7 @@ struct NotificationsPanelView: View {
           .background(specAlertColor(specString("destructive")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
         }
       }
-
+      .specColumnCap()
       }
       ForEach(Array(specArr(vm.filteredNotifications).enumerated()), id: \.offset) { idx, notif in
         HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
@@ -181,6 +181,7 @@ default: return ThemeManager.shared.color("interactive")
               .fixedSize(horizontal: false, vertical: true)
             HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               SeverityBadgeView(severity: specGet(notif, "severity"))
+                .specRowItem()
               Text(verbatim: specString(specGet(notif, "createdAt")))
                 .font(.footnote)
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-mono-sm-fontWeight")))
@@ -190,7 +191,7 @@ default: return ThemeManager.shared.color("interactive")
             }
 
           }
-
+          .specColumnCap(inRow: true)
         }
         .padding(.leading, specBorderWidth(((specGet(notif, "read")) as? Bool ?? false ? ThemeManager.shared.rawToken("borders-accent-none") : ThemeManager.shared.rawToken("borders-accent-interactive"))))
         .padding(.top, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -212,9 +213,10 @@ default: return ThemeManager.shared.color("interactive")
             .frame(height: 200)
         }
       }
-
+      .specColumnCap()
       }
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

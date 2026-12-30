@@ -76,6 +76,7 @@ struct PackedTabsView: View {
             default: break
             }
           })
+            .specRowItem()
         }
       }
       .specPercentHost()

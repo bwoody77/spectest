@@ -173,6 +173,7 @@ struct FormDemoView: View {
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isContactForm) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
+        .specColumnCap(inRow: true)
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(.vertical, CGFloat(6))
         .padding(.horizontal, CGFloat(14))
@@ -188,6 +189,7 @@ struct FormDemoView: View {
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isHowForm) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
+        .specColumnCap(inRow: true)
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(.vertical, CGFloat(6))
         .padding(.horizontal, CGFloat(14))
@@ -208,9 +210,10 @@ struct FormDemoView: View {
           _specArm1
         }
       }
-
+      .specColumnCap()
       }
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
@@ -239,6 +242,7 @@ struct FormDemoView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(Color(hex: "#92400e"))
                 }
+                .specColumnCap(inRow: true)
                 .padding(specBorderWidth("1px solid #fde68a"))
                 .padding(.vertical, CGFloat(3))
                 .padding(.horizontal, CGFloat(10))
@@ -271,6 +275,7 @@ struct FormDemoView: View {
 
                   }
                 }
+                .specColumnCap(inRow: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .specFlexGrow(1)
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
@@ -294,6 +299,7 @@ struct FormDemoView: View {
 
                   }
                 }
+                .specColumnCap(inRow: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .specFlexGrow(1)
               }
@@ -322,7 +328,7 @@ struct FormDemoView: View {
 
                 }
               }
-
+              .specColumnCap(inRow: true)
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                 Text(verbatim: specString("Message"))
                   .font(.footnote)
@@ -343,7 +349,7 @@ struct FormDemoView: View {
 
                 }
               }
-
+              .specColumnCap(inRow: true)
               if ((vm._form_submit_attempted) as? Bool ?? false && ((!((vm._form_valid) as? Bool ?? false))) as? Bool ?? false) {
               HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
                 Text(verbatim: specString("Please fix the errors above before submitting."))
@@ -372,6 +378,7 @@ struct FormDemoView: View {
                   .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(Color(hex: "#166534"))
               }
+              .specColumnCap(inRow: true)
               .padding(specBorderWidth("1px solid #bbf7d0"))
               .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
               .frame(maxWidth: .infinity, alignment: .leading)
@@ -387,6 +394,7 @@ struct FormDemoView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(ThemeManager.shared.color("text-secondary"))
                 }
+                .specColumnCap(inRow: true)
                 .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
                 .padding(.vertical, CGFloat(8))
                 .padding(.horizontal, CGFloat(20))
@@ -402,6 +410,7 @@ struct FormDemoView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(Color(hex: "#fff"))
                 }
+                .specColumnCap(inRow: true)
                 .padding(.vertical, CGFloat(8))
                 .padding(.horizontal, CGFloat(20))
                 .background(ThemeManager.shared.color("primary"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
@@ -414,6 +423,7 @@ struct FormDemoView: View {
               .frame(maxWidth: .infinity)
 
             }
+            .specColumnCap(inRow: true)
             .padding(specPx(ThemeManager.shared.rawToken("spacing-6")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -484,7 +494,7 @@ struct FormDemoView: View {
                 .frame(maxWidth: .infinity)
 
               }
-
+              .specColumnCap(inRow: true)
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                 Text(verbatim: specString("Field errors:"))
                   .font(.footnote)
@@ -514,6 +524,7 @@ struct FormDemoView: View {
               }
 
             }
+            .specColumnCap(inRow: true)
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -542,6 +553,7 @@ struct FormDemoView: View {
                     .font(.body)
                     .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 }
+                .specColumnCap()
                 .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -557,6 +569,7 @@ struct FormDemoView: View {
                     .font(.body)
                     .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 }
+                .specColumnCap()
                 .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -572,6 +585,7 @@ struct FormDemoView: View {
                     .font(.body)
                     .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 }
+                .specColumnCap()
                 .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -587,6 +601,7 @@ struct FormDemoView: View {
                     .font(.body)
                     .foregroundStyle(ThemeManager.shared.color("text-primary"))
                 }
+                .specColumnCap()
                 .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -594,8 +609,9 @@ struct FormDemoView: View {
                 .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
                 .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
               }
-
+              .specColumnCap()
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-6")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))

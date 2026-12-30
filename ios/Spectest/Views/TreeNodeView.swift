@@ -134,10 +134,11 @@ struct TreeNodeView: View {
             })
           }
         }
+        .specColumnCap()
         .padding(.leading, CGFloat(20))
         }
       }
-
+      .specColumnCap()
     }
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .onChange(of: _specParamKey) { _, _ in

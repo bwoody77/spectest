@@ -135,12 +135,14 @@ struct SidebarView: View {
             }
           }
         }
+        .specPaneContent()
         }
         .specFormFieldScroll()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-2")))
         .frame(maxHeight: .infinity, alignment: .topLeading)
         .specFlexGrow(1)
       }
+      .specColumnCap()
       .padding(.trailing, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
       .specFrameWidth(((vm.collapsed) as? Bool ?? false ? vm.collapsedWidth : vm.width), alignment: .leading)
       .frame(maxHeight: .infinity, alignment: .top)

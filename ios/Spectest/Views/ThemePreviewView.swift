@@ -235,7 +235,9 @@ struct ThemePreviewView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("interactive"))
               ListView(items: [["id": "1" as Any, "label": "Dashboard" as Any] as [String: Any], ["id": "2" as Any, "label": "Analytics" as Any] as [String: Any], ["id": "3" as Any, "label": "Settings" as Any] as [String: Any], ["id": "4" as Any, "label": "Profile" as Any] as [String: Any], ["id": "5" as Any, "label": "Logout" as Any] as [String: Any]] as [Any], searchable: true, selection: "single")
+                .specRowItem()
             }
+            .specColumnCap(inRow: true)
             .frame(maxWidth: .infinity, alignment: .leading)
             .specFlexGrow(1)
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
@@ -246,11 +248,13 @@ struct ThemePreviewView: View {
                 .foregroundStyle(ThemeManager.shared.color("warning"))
               ListTSView(items: [["id": "1" as Any, "label": "Dashboard" as Any] as [String: Any], ["id": "2" as Any, "label": "Analytics" as Any] as [String: Any], ["id": "3" as Any, "label": "Settings" as Any] as [String: Any], ["id": "4" as Any, "label": "Profile" as Any] as [String: Any], ["id": "5" as Any, "label": "Logout" as Any] as [String: Any]] as [Any], searchable: true, selection: "single")
             }
+            .specColumnCap(inRow: true)
             .frame(maxWidth: .infinity, alignment: .leading)
             .specFlexGrow(1)
           }
 
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -302,6 +306,7 @@ struct ThemePreviewView: View {
             }
           })
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -327,7 +332,7 @@ struct ThemePreviewView: View {
               .specAutoDismiss(after: 5000) { vm.dismissCmpToastSpec() }
             }
           }
-
+          .specColumnCap()
           }
           if specEq(vm.cmpToastSpecVisible, false) {
           VStack(alignment: .leading, spacing: 0) {
@@ -347,9 +352,10 @@ struct ThemePreviewView: View {
               }
             }
           }
-
+          .specColumnCap()
           }
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -365,8 +371,10 @@ struct ThemePreviewView: View {
             .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
           EditableGridView(activation: "click", columns: [["key": "name" as Any, "header": "Name" as Any, "sortable": true as Any] as [String: Any], ["key": "role" as Any, "header": "Role" as Any, "sortable": true as Any, "type": "select" as Any, "options": [["value": "Engineer" as Any, "label": "Engineer" as Any] as [String: Any], ["value": "Designer" as Any, "label": "Designer" as Any] as [String: Any], ["value": "PM" as Any, "label": "PM" as Any] as [String: Any], ["value": "Manager" as Any, "label": "Manager" as Any] as [String: Any]] as [Any] as Any] as [String: Any], ["key": "status" as Any, "header": "Status" as Any] as [String: Any]] as [Any], height: "220px", rows: vm.cmpGridRows)
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
+      .specColumnCap()
       .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
       .frame(maxWidth: .infinity, alignment: .leading)
       .background(ThemeManager.shared.color("surface-raised"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
@@ -460,8 +468,9 @@ struct ThemePreviewView: View {
                 }
 
               }
-
+              .specColumnCap()
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -505,6 +514,7 @@ struct ThemePreviewView: View {
               }
 
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -517,6 +527,7 @@ struct ThemePreviewView: View {
               TableView(columns: [["key": "name" as Any, "header": "Name" as Any] as [String: Any], ["key": "role" as Any, "header": "Role" as Any] as [String: Any], ["key": "status" as Any, "header": "Status" as Any] as [String: Any]] as [Any], rows: [["name": "Alice" as Any, "role": "Engineer" as Any, "status": "Active" as Any] as [String: Any], ["name": "Bob" as Any, "role": "Designer" as Any, "status": "Away" as Any] as [String: Any], ["name": "Carol" as Any, "role": "Manager" as Any, "status": "Active" as Any] as [String: Any]] as [Any], striped: true)
                 .environment(\.specMountFills, true)
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -535,6 +546,7 @@ struct ThemePreviewView: View {
 
               SpecAccordion(items: [["id": "1" as Any, "title": "What is Spec?" as Any, "content": "Spec is a declarative UI language that compiles to efficient JavaScript." as Any] as [String: Any], ["id": "2" as Any, "title": "How does theming work?" as Any, "content": "Themes use semantic tokens that map to your visual system palette." as Any] as [String: Any], ["id": "3" as Any, "title": "Is it production ready?" as Any, "content": "Spec is under active development with growing component coverage." as Any] as [String: Any]] as [Any], multiple: vm.accordionMultiple)
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -628,7 +640,7 @@ struct ThemePreviewView: View {
                   }
                 }
               }
-
+              .specColumnCap()
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(verbatim: specString("Long path (6 items)"))
                   .font(.footnote)
@@ -645,8 +657,9 @@ struct ThemePreviewView: View {
                   }
                 }
               }
-
+              .specColumnCap()
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -665,6 +678,7 @@ struct ThemePreviewView: View {
                 .pickerStyle(.segmented)
               }
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -717,6 +731,7 @@ struct ThemePreviewView: View {
                 .frame(height: CGFloat(48))
                 .overlay(ProgressView())
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -729,6 +744,7 @@ struct ThemePreviewView: View {
               ContentUnavailableView(specString("No items found"), systemImage: "tray", description: Text(specString("Try adjusting your filters or create a new item.")))
                 .frame(height: 200)
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -753,10 +769,12 @@ struct ThemePreviewView: View {
               }
               .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
         }
+        .specColumnCap()
         .frame(maxHeight: .infinity, alignment: .topLeading)
         .specFlexGrow(1)
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
@@ -796,8 +814,9 @@ struct ThemePreviewView: View {
                 }
 
               }
-
+              .specColumnCap()
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -852,6 +871,7 @@ struct ThemePreviewView: View {
               .padding(12)
               .background(specAlertColor(specString("info")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -879,6 +899,7 @@ struct ThemePreviewView: View {
                 }
               }
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -1037,6 +1058,7 @@ struct ThemePreviewView: View {
                   }
 
                 }
+                .specColumnCap()
                 .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -1132,8 +1154,9 @@ struct ThemePreviewView: View {
                   .disabled(specTruthy(true))
                 }
               }
-
+              .specColumnCap()
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -1165,6 +1188,7 @@ struct ThemePreviewView: View {
                   }
                   .frame(maxWidth: .infinity)
                 }
+                .specColumnCap(.center)
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
                 .frame(maxWidth: .infinity, alignment: .center)
                 .background(specFill(ThemeManager.shared.rawToken("gradient-stat-primary")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
@@ -1191,6 +1215,7 @@ struct ThemePreviewView: View {
                   }
                   .frame(maxWidth: .infinity)
                 }
+                .specColumnCap(.center)
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
                 .frame(maxWidth: .infinity, alignment: .center)
                 .background(specFill(ThemeManager.shared.rawToken("gradient-stat-success")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
@@ -1217,14 +1242,16 @@ struct ThemePreviewView: View {
                   }
                   .frame(maxWidth: .infinity)
                 }
+                .specColumnCap(.center)
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
                 .frame(maxWidth: .infinity, alignment: .center)
                 .background(specFill(ThemeManager.shared.rawToken("gradient-stat-warning")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
                 .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
                 .hoverEffect(.highlight)
               }
-
+              .specColumnCap()
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -1243,7 +1270,7 @@ struct ThemePreviewView: View {
                   SpecRemoteImage(url: "https://picsum.photos/300/200", fill: false, ratio: "3/2", spinner: true)
                   .accessibilityLabel(specString("Photo"))
                 }
-
+                .specColumnCap()
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                   Text(verbatim: specString("Fallback"))
                     .font(.footnote)
@@ -1252,7 +1279,7 @@ struct ThemePreviewView: View {
                   SpecRemoteImage(url: "https://invalid.example.com/x.jpg", fill: false, ratio: "3/2", fallback: "https://picsum.photos/300/200?r=2", spinner: true)
                   .accessibilityLabel(specString("Fallback"))
                 }
-
+                .specColumnCap()
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                   Text(verbatim: specString("Lazy"))
                     .font(.footnote)
@@ -1261,10 +1288,11 @@ struct ThemePreviewView: View {
                   SpecRemoteImage(url: "https://picsum.photos/300/200?r=3", fill: false, ratio: "3/2", spinner: true)
                   .accessibilityLabel(specString("Lazy"))
                 }
-
+                .specColumnCap()
               }
-
+              .specColumnCap()
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -1280,7 +1308,7 @@ struct ThemePreviewView: View {
                   _specArm0
                 }
               }
-
+              .specColumnCap()
               }
               if ((!((vm.toastsVisible) as? Bool ?? false))) as? Bool ?? false {
               VStack(alignment: .leading, spacing: 0) {
@@ -1300,9 +1328,10 @@ struct ThemePreviewView: View {
                   }
                 }
               }
-
+              .specColumnCap()
               }
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -1346,6 +1375,7 @@ struct ThemePreviewView: View {
                 .specAccessibilityLabel(specSheetName(ariaLabel: nil, title: specString("Example Modal")))
               }
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -1398,6 +1428,7 @@ struct ThemePreviewView: View {
                 .specAnchoredPanelHost(root: true)
               }
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -1443,14 +1474,16 @@ struct ThemePreviewView: View {
                 Text(specString("This action cannot be undone. Are you sure you want to delete this item?"))
               }
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
         }
+        .specColumnCap()
         .frame(maxHeight: .infinity, alignment: .topLeading)
         .specFlexGrow(1)
       }
-
+      .specColumnCap()
       VStack(alignment: .leading) {
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
           Text(verbatim: specString("Text"))
@@ -1463,8 +1496,9 @@ struct ThemePreviewView: View {
             Text(specString(""))
             Text(specString(""))
           }
-
+          .specColumnCap()
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -1496,6 +1530,7 @@ struct ThemePreviewView: View {
           }
 
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -1518,6 +1553,7 @@ struct ThemePreviewView: View {
             .disabled(specPageClamp(vm.paginationPage, specPageCount(100, 10)) >= specPageCount(100, 10))
           }
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -1529,6 +1565,7 @@ struct ThemePreviewView: View {
             .foregroundStyle(ThemeManager.shared.color("text-primary"))
           TimePickerView(format: "12", label: "Meeting Time")
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -1565,6 +1602,7 @@ struct ThemePreviewView: View {
           }
 
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -1587,6 +1625,7 @@ struct ThemePreviewView: View {
               .specAccessibilityLabel("Volume")
           }
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -1629,8 +1668,10 @@ struct ThemePreviewView: View {
             }
           }
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
+      .specColumnCap()
       .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
       .frame(maxWidth: .infinity, alignment: .leading)
       .background(ThemeManager.shared.color("surface-raised"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
@@ -1712,8 +1753,10 @@ struct ThemePreviewView: View {
           }
 
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
+      .specColumnCap()
       .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
       .frame(maxWidth: .infinity, alignment: .leading)
       .background(ThemeManager.shared.color("surface-raised"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
@@ -1785,8 +1828,10 @@ struct ThemePreviewView: View {
           }
 
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
+      .specColumnCap()
       .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
       .frame(maxWidth: .infinity, alignment: .leading)
       .background(ThemeManager.shared.color("surface-raised"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
@@ -1824,6 +1869,7 @@ struct ThemePreviewView: View {
             }
           })
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -1850,17 +1896,20 @@ struct ThemePreviewView: View {
             })
           }
           .specPercentHost()
+          .specColumnCap()
           .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
           .specFrameHeight(CGFloat(300), alignment: .top)
           .frame(maxWidth: .infinity, alignment: .leading)
           .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
           .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
       }
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

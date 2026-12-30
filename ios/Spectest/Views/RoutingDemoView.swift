@@ -42,6 +42,7 @@ struct RoutingDemoView: View {
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle((specEq(vm._routePath, "/") ? ThemeManager.shared.color("primary") : ThemeManager.shared.color("text-primary")))
         }
+        .specColumnCap(inRow: true)
         .padding(.leading, specBorderWidth((specEq(vm._routePath, "/") ? specAdd("3px solid ", ThemeManager.shared.rawToken("primary")) : "3px solid transparent")))
         .padding(.vertical, CGFloat(8))
         .padding(.horizontal, CGFloat(12))
@@ -60,6 +61,7 @@ struct RoutingDemoView: View {
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle((specEq(vm._routePath, "/about") ? ThemeManager.shared.color("primary") : ThemeManager.shared.color("text-primary")))
         }
+        .specColumnCap(inRow: true)
         .padding(.leading, specBorderWidth((specEq(vm._routePath, "/about") ? specAdd("3px solid ", ThemeManager.shared.rawToken("primary")) : "3px solid transparent")))
         .padding(.vertical, CGFloat(8))
         .padding(.horizontal, CGFloat(12))
@@ -84,6 +86,7 @@ struct RoutingDemoView: View {
               .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle((specEq(vm._routePath, specAdd("/users/", specGet(user, "id"))) ? ThemeManager.shared.color("primary") : ThemeManager.shared.color("text-primary")))
           }
+          .specColumnCap(inRow: true)
           .padding(.leading, specBorderWidth((specEq(vm._routePath, specAdd("/users/", specGet(user, "id"))) ? specAdd("3px solid ", ThemeManager.shared.rawToken("primary")) : "3px solid transparent")))
           .padding(.vertical, CGFloat(8))
           .padding(.horizontal, CGFloat(12))
@@ -103,6 +106,7 @@ struct RoutingDemoView: View {
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(Color(hex: "#dc2626"))
         }
+        .specColumnCap(inRow: true)
         .padding(.vertical, CGFloat(8))
         .padding(.horizontal, CGFloat(12))
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -112,6 +116,7 @@ struct RoutingDemoView: View {
         }
         .buttonStyle(.plain)
       }
+      .specColumnCap(inRow: true)
       .padding(specBorderWidth("1px solid #e5e7eb 1px 0 0 0"))
       .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
       .frame(width: CGFloat(200), alignment: .leading)
@@ -123,35 +128,40 @@ struct RoutingDemoView: View {
         VStack(alignment: .leading, spacing: 0) {
           if specEq(vm._routePath, "/") {
             RouterHomeView()
+              .specRowItem()
           }
         }
-
+        .specColumnCap(inRow: true)
         }
         if specEq(vm._routePath, "/about") {
         VStack(alignment: .leading, spacing: 0) {
           if specEq(vm._routePath, "/about") {
             RouterAboutView()
+              .specRowItem()
           }
         }
-
+        .specColumnCap(inRow: true)
         }
         if ((specNeq(vm._routePath, "/") && specNeq(vm._routePath, "/about")) && !specIsNil(specGet(vm._routeParams, "id"))) {
         VStack(alignment: .leading, spacing: 0) {
           if ((specNeq(vm._routePath, "/") && specNeq(vm._routePath, "/about")) && !specIsNil(specGet(vm._routeParams, "id"))) {
             RouterUserView(userId: specGet(vm._routeParams, "id"))
+              .specRowItem()
           }
         }
-
+        .specColumnCap(inRow: true)
         }
         if ((specNeq(vm._routePath, "/") && specNeq(vm._routePath, "/about")) && (specIsNil(specGet(vm._routeParams, "id"))) as? Bool ?? false) {
         VStack(alignment: .leading, spacing: 0) {
           if ((specNeq(vm._routePath, "/") && specNeq(vm._routePath, "/about")) && (specIsNil(specGet(vm._routeParams, "id"))) as? Bool ?? false) {
             RouterNotFoundView()
+              .specRowItem()
           }
         }
-
+        .specColumnCap(inRow: true)
         }
       }
+      .specColumnCap(inRow: true)
       .frame(maxWidth: .infinity, alignment: .leading)
       .background(ThemeManager.shared.color("surface"))
       .specFlexGrow(1)

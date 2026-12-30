@@ -86,7 +86,7 @@ struct TreeDemoView: View {
             .overlay(ProgressView())
         }
       }
-
+      .specColumnCap()
       }
       if (vm.categoriesError) as? Bool ?? false {
       VStack(alignment: .leading, spacing: 0) {
@@ -104,12 +104,13 @@ struct TreeDemoView: View {
           .background(specAlertColor(specString("destructive")).opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
         }
       }
-
+      .specColumnCap()
       }
       if ((!((vm.categoriesLoading) as? Bool ?? false))) as? Bool ?? false {
         _specArm1
       }
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
@@ -159,6 +160,7 @@ struct TreeDemoView: View {
               }
 
             }
+            .specColumnCap(inRow: true)
             .padding(.leading, specBorderWidth(ThemeManager.shared.rawToken("borders-accent-interactive")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
             .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
@@ -200,7 +202,7 @@ struct TreeDemoView: View {
             }
 
           }
-
+          .specColumnCap(inRow: true)
     })
   }
 
@@ -228,6 +230,7 @@ struct TreeDemoView: View {
             }
           })
         }
+        .specPaneContent()
         }
         .specFormFieldScroll()
         .padding(.trailing, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -243,12 +246,13 @@ struct TreeDemoView: View {
                 .frame(height: 200)
             }
           }
-
+          .specColumnCap(inRow: true)
           }
           if (vm.hasSelection) as? Bool ?? false {
             _specArm0
           }
         }
+        .specColumnCap(inRow: true)
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         .background(ThemeManager.shared.color("surface-raised"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
         .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))

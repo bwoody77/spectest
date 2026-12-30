@@ -21,12 +21,12 @@ struct SplitRowView: View {
     VStack(alignment: .leading, spacing: 0) {
       HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
         VStack(alignment: .leading, spacing: 0) {
-          (specSlot_left ?? AnyView(EmptyView()))
+          (specSlot_left ?? AnyView(EmptyView())).specRowItem()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .specFlexGrow(1)
         VStack(alignment: .leading, spacing: 0) {
-          (specSlot_right ?? AnyView(EmptyView()))
+          (specSlot_right ?? AnyView(EmptyView())).specRowItem()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .specFlexGrow(1)

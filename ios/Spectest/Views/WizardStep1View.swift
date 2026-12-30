@@ -60,7 +60,7 @@ struct WizardStep1View: View {
             }
             }
           }
-
+          .specColumnCap()
           VStack(alignment: .leading, spacing: 4) {
             Text(specString("Assignee")).font(.subheadline).foregroundStyle(.secondary)
             Menu {
@@ -94,6 +94,7 @@ struct WizardStep1View: View {
             }
           }
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -115,6 +116,7 @@ struct WizardStep1View: View {
       .frame(maxWidth: .infinity)
 
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

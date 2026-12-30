@@ -74,6 +74,7 @@ struct WizardStep3View: View {
       .frame(maxWidth: .infinity)
 
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

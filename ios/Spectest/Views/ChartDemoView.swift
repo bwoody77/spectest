@@ -48,6 +48,7 @@ struct ChartDemoView: View {
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isLine) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
+        .specColumnCap(inRow: true)
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(.vertical, CGFloat(6))
         .padding(.horizontal, CGFloat(14))
@@ -63,6 +64,7 @@ struct ChartDemoView: View {
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isBar) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
+        .specColumnCap(inRow: true)
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(.vertical, CGFloat(6))
         .padding(.horizontal, CGFloat(14))
@@ -78,6 +80,7 @@ struct ChartDemoView: View {
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isArea) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
+        .specColumnCap(inRow: true)
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(.vertical, CGFloat(6))
         .padding(.horizontal, CGFloat(14))
@@ -93,6 +96,7 @@ struct ChartDemoView: View {
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isPie) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
+        .specColumnCap(inRow: true)
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(.vertical, CGFloat(6))
         .padding(.horizontal, CGFloat(14))
@@ -108,6 +112,7 @@ struct ChartDemoView: View {
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isDonut) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
+        .specColumnCap(inRow: true)
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(.vertical, CGFloat(6))
         .padding(.horizontal, CGFloat(14))
@@ -125,7 +130,7 @@ struct ChartDemoView: View {
           _specArm0
         }
       }
-
+      .specColumnCap()
       }
       if (vm.isBar) as? Bool ?? false {
       VStack(alignment: .leading, spacing: 0) {
@@ -133,7 +138,7 @@ struct ChartDemoView: View {
           _specArm1
         }
       }
-
+      .specColumnCap()
       }
       if (vm.isArea) as? Bool ?? false {
       VStack(alignment: .leading, spacing: 0) {
@@ -166,12 +171,13 @@ struct ChartDemoView: View {
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
         }
       }
-
+      .specColumnCap()
       }
       if (vm.isPie) as? Bool ?? false {
       VStack(alignment: .leading, spacing: 0) {
@@ -179,7 +185,7 @@ struct ChartDemoView: View {
           _specArm2
         }
       }
-
+      .specColumnCap()
       }
       if (vm.isDonut) as? Bool ?? false {
       VStack(alignment: .leading, spacing: 0) {
@@ -212,14 +218,16 @@ struct ChartDemoView: View {
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
         }
       }
-
+      .specColumnCap()
       }
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
@@ -246,6 +254,7 @@ struct ChartDemoView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(((vm.showGrid) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-secondary")))
                 }
+                .specColumnCap(inRow: true)
                 .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
                 .padding(.vertical, CGFloat(4))
                 .padding(.horizontal, CGFloat(10))
@@ -280,6 +289,7 @@ struct ChartDemoView: View {
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -305,6 +315,7 @@ struct ChartDemoView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(((vm.showValues) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-secondary")))
                 }
+                .specColumnCap(inRow: true)
                 .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
                 .padding(.vertical, CGFloat(4))
                 .padding(.horizontal, CGFloat(10))
@@ -339,6 +350,7 @@ struct ChartDemoView: View {
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -364,6 +376,7 @@ struct ChartDemoView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(((vm.showValues) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-secondary")))
                 }
+                .specColumnCap(inRow: true)
                 .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
                 .padding(.vertical, CGFloat(4))
                 .padding(.horizontal, CGFloat(10))
@@ -398,6 +411,7 @@ struct ChartDemoView: View {
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
+            .specColumnCap()
             .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
           }
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))

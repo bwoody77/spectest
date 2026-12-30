@@ -78,6 +78,7 @@ struct WizardStep2View: View {
           }
           Toggle(specString("Auto-assign reviewer"), isOn: Binding(get: { specTruthy(vm.autoAssign) }, set: { newValue in let v: Any = newValue; vm.autoAssign = v }))
         }
+        .specColumnCap()
         .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -106,6 +107,7 @@ struct WizardStep2View: View {
       .frame(maxWidth: .infinity)
 
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())

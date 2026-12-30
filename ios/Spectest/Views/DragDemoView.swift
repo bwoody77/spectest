@@ -48,6 +48,7 @@ struct DragDemoView: View {
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isSortable) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
+        .specColumnCap(inRow: true)
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(.vertical, CGFloat(6))
         .padding(.horizontal, CGFloat(14))
@@ -63,6 +64,7 @@ struct DragDemoView: View {
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isKanban) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
+        .specColumnCap(inRow: true)
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(.vertical, CGFloat(6))
         .padding(.horizontal, CGFloat(14))
@@ -81,6 +83,7 @@ struct DragDemoView: View {
         _specArm1
       }
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
@@ -112,6 +115,7 @@ struct DragDemoView: View {
 
                 SortableView(badgeColors: ["Critical": "#fef2f2" as Any, "High": "#fef9c3" as Any, "Medium": "#ede9fe" as Any, "Low": "#f0fdf4" as Any] as [String: Any], badgeKey: "priority", gap: "6px", items: vm.sortableItems, labelKey: "name")
               }
+              .specColumnCap(inRow: true)
               .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
             }
             .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -139,6 +143,7 @@ struct DragDemoView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(Color(hex: "#166534"))
                 }
+                .specColumnCap(inRow: true)
                 .padding(specBorderWidth("1px solid #bbf7d0"))
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -152,6 +157,7 @@ struct DragDemoView: View {
                   .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
               }
+              .specColumnCap(inRow: true)
               .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
             }
             .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
@@ -188,6 +194,7 @@ struct DragDemoView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(Color(hex: "#166534"))
             }
+            .specColumnCap(inRow: true)
             .padding(specBorderWidth("1px solid #bbf7d0"))
             .padding(.vertical, CGFloat(4))
             .padding(.horizontal, CGFloat(12))
@@ -208,7 +215,7 @@ struct DragDemoView: View {
         .specFormFieldScroll()
 
       }
-
+      .specColumnCap()
     })
   }
 }

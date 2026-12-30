@@ -70,6 +70,7 @@ struct FeatureTestView: View {
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isP1) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
+        .specColumnCap(inRow: true)
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(.vertical, CGFloat(6))
         .padding(.horizontal, CGFloat(12))
@@ -87,6 +88,7 @@ struct FeatureTestView: View {
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isP2) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
+        .specColumnCap(inRow: true)
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(.vertical, CGFloat(6))
         .padding(.horizontal, CGFloat(12))
@@ -104,6 +106,7 @@ struct FeatureTestView: View {
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isP3) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
+        .specColumnCap(inRow: true)
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(.vertical, CGFloat(6))
         .padding(.horizontal, CGFloat(12))
@@ -121,6 +124,7 @@ struct FeatureTestView: View {
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isP4) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
+        .specColumnCap(inRow: true)
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(.vertical, CGFloat(6))
         .padding(.horizontal, CGFloat(12))
@@ -138,6 +142,7 @@ struct FeatureTestView: View {
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isP6) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
+        .specColumnCap(inRow: true)
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(.vertical, CGFloat(6))
         .padding(.horizontal, CGFloat(12))
@@ -155,6 +160,7 @@ struct FeatureTestView: View {
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isP7) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
+        .specColumnCap(inRow: true)
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(.vertical, CGFloat(6))
         .padding(.horizontal, CGFloat(12))
@@ -172,6 +178,7 @@ struct FeatureTestView: View {
             .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(((vm.isP8) as? Bool ?? false ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
         }
+        .specColumnCap(inRow: true)
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(.vertical, CGFloat(6))
         .padding(.horizontal, CGFloat(12))
@@ -198,7 +205,7 @@ struct FeatureTestView: View {
           _specArm3
         }
       }
-
+      .specColumnCap()
       }
       if (vm.isP6) as? Bool ?? false {
         _specArm4
@@ -225,6 +232,7 @@ struct FeatureTestView: View {
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(Color(hex: "#166534"))
           }
+          .specColumnCap()
           .padding(specBorderWidth("1px solid #bbf7d0"))
           .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -233,12 +241,13 @@ struct FeatureTestView: View {
           .specBorderAll("1px solid #bbf7d0", radius: specPx(ThemeManager.shared.rawToken("radius-md")))
         }
       }
-
+      .specColumnCap()
       }
       if (vm.isP8) as? Bool ?? false {
         _specArm5
       }
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
@@ -273,7 +282,7 @@ struct FeatureTestView: View {
             }))
             .environment(\.specMountFills, true)
         }
-
+        .specColumnCap()
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
           Text(verbatim: specString("@slot(\"name\") — named slots"))
             .font(.footnote)
@@ -290,10 +299,11 @@ struct FeatureTestView: View {
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(Color(hex: "#7c3aed"))
               }
+              .specColumnCap()
               .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
               .background(Color(hex: "#ede9fe"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
               .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
-            }), specSlot_right: AnyView(VStack(alignment: .leading, spacing: 0) {
+            }.specColumnCap()), specSlot_right: AnyView(VStack(alignment: .leading, spacing: 0) {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                 Text(verbatim: specString("Right slot"))
                   .font(.footnote)
@@ -304,12 +314,13 @@ struct FeatureTestView: View {
                   .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                   .foregroundStyle(Color(hex: "#166534"))
               }
+              .specColumnCap()
               .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
               .background(Color(hex: "#dcfce7"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
               .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
-            }))
+            }.specColumnCap()))
         }
-
+        .specColumnCap()
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
           Text(verbatim: specString("@watch — prop change watcher"))
             .font(.footnote)
@@ -321,6 +332,7 @@ struct FeatureTestView: View {
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
             CountDisplayView(value: vm.counter)
+              .specRowItem()
               .environment(\.specMountFills, false)
             HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Button(action: { specClick { vm.increment() } }) {
@@ -329,6 +341,7 @@ struct FeatureTestView: View {
                   .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(Color(hex: "#fff"))
               }
+              .specColumnCap(inRow: true)
               .padding(.vertical, CGFloat(8))
               .padding(.horizontal, CGFloat(16))
               .background(ThemeManager.shared.color("primary"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
@@ -342,6 +355,7 @@ struct FeatureTestView: View {
                   .fixedSize(horizontal: false, vertical: true)
                   .foregroundStyle(ThemeManager.shared.color("text-primary"))
               }
+              .specColumnCap(inRow: true)
               .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
               .padding(.vertical, CGFloat(8))
               .padding(.horizontal, CGFloat(16))
@@ -356,9 +370,9 @@ struct FeatureTestView: View {
           }
 
         }
-
+        .specColumnCap()
       }
-
+      .specColumnCap()
     })
   }
 
@@ -395,6 +409,7 @@ struct FeatureTestView: View {
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
         }
+        .specColumnCap()
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -407,6 +422,7 @@ struct FeatureTestView: View {
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(Color(hex: "#166534"))
         }
+        .specColumnCap()
         .padding(specBorderWidth("1px solid #bbf7d0"))
         .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -414,7 +430,7 @@ struct FeatureTestView: View {
         .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
         .specBorderAll("1px solid #bbf7d0", radius: specPx(ThemeManager.shared.rawToken("radius-md")))
       }
-
+      .specColumnCap()
     })
   }
 
@@ -446,7 +462,7 @@ struct FeatureTestView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
-
+            .specColumnCap(.center, inRow: true)
             VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Image(systemName: specIconName(specString("settings")))
                 .font(.system(size: specPx(32)))
@@ -458,7 +474,7 @@ struct FeatureTestView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
-
+            .specColumnCap(.center, inRow: true)
             VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Image(systemName: specIconName(specString("user")))
                 .font(.system(size: specPx(32)))
@@ -470,7 +486,7 @@ struct FeatureTestView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
-
+            .specColumnCap(.center, inRow: true)
             VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Image(systemName: specIconName(specString("bell")))
                 .font(.system(size: specPx(32)))
@@ -482,7 +498,7 @@ struct FeatureTestView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
-
+            .specColumnCap(.center, inRow: true)
             VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Image(systemName: specIconName(specString("star")))
                 .font(.system(size: specPx(32)))
@@ -494,7 +510,7 @@ struct FeatureTestView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
-
+            .specColumnCap(.center, inRow: true)
             VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Image(systemName: specIconName(specString("zap")))
                 .font(.system(size: specPx(32)))
@@ -506,7 +522,7 @@ struct FeatureTestView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
-
+            .specColumnCap(.center, inRow: true)
           }
 
           Text(verbatim: specString("Size variants (16 / 24 / 32 / 48 px):"))
@@ -544,6 +560,7 @@ struct FeatureTestView: View {
               .font(.body)
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
+          .specColumnCap()
           .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
           .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -551,9 +568,9 @@ struct FeatureTestView: View {
           .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
           .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
         }
-
+        .specColumnCap()
       }
-
+      .specColumnCap()
     })
   }
 
@@ -594,6 +611,7 @@ struct FeatureTestView: View {
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
               .foregroundStyle(Color(hex: "#166534"))
           }
+          .specColumnCap()
           .padding(specBorderWidth("1px solid #bbf7d0"))
           .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -632,6 +650,7 @@ struct FeatureTestView: View {
               .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
+          .specColumnCap(inRow: true)
           .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
           .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -666,6 +685,7 @@ struct FeatureTestView: View {
               .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
+          .specColumnCap(inRow: true)
           .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
           .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -685,6 +705,7 @@ struct FeatureTestView: View {
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(ThemeManager.shared.color("text-secondary"))
         }
+        .specColumnCap()
         .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
         .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -697,6 +718,7 @@ struct FeatureTestView: View {
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
             .foregroundStyle(Color(hex: "#166534"))
         }
+        .specColumnCap()
         .padding(specBorderWidth("1px solid #bbf7d0"))
         .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -704,7 +726,7 @@ struct FeatureTestView: View {
         .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
         .specBorderAll("1px solid #bbf7d0", radius: specPx(ThemeManager.shared.rawToken("radius-md")))
       }
-
+      .specColumnCap()
     })
   }
 
@@ -733,6 +755,7 @@ struct FeatureTestView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle((specEq(vm.matchValue, "A") ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
             }
+            .specColumnCap(inRow: true)
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
             .padding(.vertical, CGFloat(6))
             .padding(.horizontal, CGFloat(14))
@@ -750,6 +773,7 @@ struct FeatureTestView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle((specEq(vm.matchValue, "B") ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
             }
+            .specColumnCap(inRow: true)
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
             .padding(.vertical, CGFloat(6))
             .padding(.horizontal, CGFloat(14))
@@ -767,6 +791,7 @@ struct FeatureTestView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle((specEq(vm.matchValue, "C") ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
             }
+            .specColumnCap(inRow: true)
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
             .padding(.vertical, CGFloat(6))
             .padding(.horizontal, CGFloat(14))
@@ -784,6 +809,7 @@ struct FeatureTestView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle((specEq(vm.matchValue, "D") ? Color(hex: "#fff") : ThemeManager.shared.color("text-primary")))
             }
+            .specColumnCap(inRow: true)
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
             .padding(.vertical, CGFloat(6))
             .padding(.horizontal, CGFloat(14))
@@ -801,6 +827,7 @@ struct FeatureTestView: View {
               .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
               .foregroundStyle(Color(hex: "#5b21b6"))
           }
+          .specColumnCap()
           .padding(specBorderWidth("1px solid #c4b5fd"))
           .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -808,7 +835,7 @@ struct FeatureTestView: View {
           .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
           .specBorderAll("1px solid #c4b5fd", radius: specPx(ThemeManager.shared.rawToken("radius-md")))
         }
-
+        .specColumnCap()
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
           Text(verbatim: specString("match with number arms and wildcard:"))
             .font(.footnote)
@@ -825,6 +852,7 @@ struct FeatureTestView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(Color(hex: "#fff"))
             }
+            .specColumnCap(inRow: true)
             .padding(.vertical, CGFloat(8))
             .padding(.horizontal, CGFloat(16))
             .background(ThemeManager.shared.color("primary"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
@@ -838,6 +866,7 @@ struct FeatureTestView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-primary"))
             }
+            .specColumnCap(inRow: true)
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
             .padding(.vertical, CGFloat(8))
             .padding(.horizontal, CGFloat(16))
@@ -850,7 +879,7 @@ struct FeatureTestView: View {
           }
 
         }
-
+        .specColumnCap()
         VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
           Text(verbatim: specString("match as surface-level construct:"))
             .font(.footnote)
@@ -877,6 +906,7 @@ struct FeatureTestView: View {
               .font(.body)
               .foregroundStyle(ThemeManager.shared.color("text-primary"))
           }
+          .specColumnCap()
           .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
           .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -884,9 +914,9 @@ struct FeatureTestView: View {
           .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
           .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
         }
-
+        .specColumnCap()
       }
-
+      .specColumnCap()
     })
   }
 }

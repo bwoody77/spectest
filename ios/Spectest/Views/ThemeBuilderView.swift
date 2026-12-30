@@ -103,6 +103,7 @@ struct ThemeBuilderView: View {
               .fixedSize(horizontal: false, vertical: true)
               .foregroundStyle((specEq(vm.activeSection, specGet(sec, "id")) ? ThemeManager.shared.color("on-interactive") : ThemeManager.shared.color("text-secondary")))
           }
+          .specColumnCap(inRow: true)
           .padding(.leading, specPx(ThemeManager.shared.rawToken("spacing-3")))
           .padding(.trailing, specPx(ThemeManager.shared.rawToken("spacing-3")))
           .padding(.top, CGFloat(6))
@@ -114,6 +115,7 @@ struct ThemeBuilderView: View {
           .buttonStyle(.plain)
         }
       }
+      .specSidewaysContent()
       }
       .specFormFieldScroll()
       .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -144,12 +146,14 @@ struct ThemeBuilderView: View {
           _specArm6
         }
       }
+      .specPaneContent()
       }
       .specFormFieldScroll()
       .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
       .frame(maxHeight: .infinity, alignment: .topLeading)
       .specFlexGrow(1)
     }
+    .specColumnCap()
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
@@ -207,6 +211,7 @@ struct ThemeBuilderView: View {
                   .monospacedDigit()
                   .foregroundStyle(ThemeManager.shared.color("text-secondary"))
               }
+              .specColumnCap(inRow: true)
               .padding(.leading, specPx(ThemeManager.shared.rawToken("spacing-2")))
               .padding(.trailing, specPx(ThemeManager.shared.rawToken("spacing-2")))
               .padding(.top, CGFloat(4))
@@ -236,7 +241,7 @@ struct ThemeBuilderView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 }
-
+                .specColumnCap(.center, inRow: true)
                 VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                   VStack(alignment: .leading, spacing: 0) {
                   }
@@ -252,7 +257,7 @@ struct ThemeBuilderView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 }
-
+                .specColumnCap(.center, inRow: true)
                 VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                   VStack(alignment: .leading, spacing: 0) {
                   }
@@ -268,7 +273,7 @@ struct ThemeBuilderView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 }
-
+                .specColumnCap(.center, inRow: true)
                 VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                   VStack(alignment: .leading, spacing: 0) {
                   }
@@ -284,7 +289,7 @@ struct ThemeBuilderView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 }
-
+                .specColumnCap(.center, inRow: true)
                 VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                   VStack(alignment: .leading, spacing: 0) {
                   }
@@ -300,12 +305,13 @@ struct ThemeBuilderView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(ThemeManager.shared.color("text-tertiary"))
                 }
-
+                .specColumnCap(.center, inRow: true)
               }
 
             }
-
+            .specColumnCap()
           }
+          .specColumnCap()
           .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
           .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -313,7 +319,7 @@ struct ThemeBuilderView: View {
           .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
           .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
         }
-
+        .specColumnCap()
     })
   }
 
@@ -504,6 +510,7 @@ struct ThemeBuilderView: View {
             }
 
           }
+          .specColumnCap()
           .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
           .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -511,7 +518,7 @@ struct ThemeBuilderView: View {
           .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
           .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
         }
-
+        .specColumnCap()
     })
   }
 
@@ -599,6 +606,7 @@ struct ThemeBuilderView: View {
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-sm-fontWeight")))
                 .foregroundStyle(Color(hex: vm.textSecondaryHex as? String ?? "transparent"))
             }
+            .specColumnCap()
             .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -606,6 +614,7 @@ struct ThemeBuilderView: View {
             .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-sm"))))
             .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-sm")))
           }
+          .specColumnCap()
           .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
           .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -613,7 +622,7 @@ struct ThemeBuilderView: View {
           .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
           .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
         }
-
+        .specColumnCap()
     })
   }
 
@@ -653,6 +662,7 @@ struct ThemeBuilderView: View {
                 }
 
               }
+              .specColumnCap(.center, inRow: true)
               .padding(specBorderWidth((specEq(vm.radiusPreset, specGet(p, "id")) ? ThemeManager.shared.rawToken("borders-accent-interactive") : ThemeManager.shared.rawToken("borders-default"))))
               .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
               .frame(maxWidth: .infinity, alignment: .center)
@@ -666,7 +676,7 @@ struct ThemeBuilderView: View {
           }
 
         }
-
+        .specColumnCap()
     })
   }
 
@@ -726,7 +736,7 @@ struct ThemeBuilderView: View {
           .specFormFieldScroll()
 
         }
-
+        .specColumnCap()
     })
   }
 
@@ -773,6 +783,7 @@ default: return ThemeManager.shared.rawToken("elevation-raised")
                 }
 
               }
+              .specColumnCap(.center, inRow: true)
               .padding(specBorderWidth((specEq(vm.shadowPreset, specGet(p, "id")) ? ThemeManager.shared.rawToken("borders-accent-interactive") : ThemeManager.shared.rawToken("borders-default"))))
               .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
               .frame(maxWidth: .infinity, alignment: .center)
@@ -786,7 +797,7 @@ default: return ThemeManager.shared.rawToken("elevation-raised")
           }
 
         }
-
+        .specColumnCap()
     })
   }
 
@@ -841,7 +852,7 @@ default: return ThemeManager.shared.rawToken("elevation-raised")
               .buttonStyle(.plain)
             }
           }
-
+          .specColumnCap()
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
             Text(verbatim: specString("Live preview — hover and click to feel the speed"))
               .font(.caption2)
@@ -898,6 +909,7 @@ default: return ThemeManager.shared.rawToken("elevation-raised")
             .background(ThemeManager.shared.color("border"))
             Toggle(specString("Toggle switch"), isOn: Binding(get: { specTruthy(vm.motionToggle) }, set: { newValue in let v: Any = newValue; vm.toggleMotionDemo() }))
           }
+          .specColumnCap()
           .padding(specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
           .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
           .frame(maxWidth: .infinity, alignment: .leading)
@@ -905,7 +917,7 @@ default: return ThemeManager.shared.rawToken("elevation-raised")
           .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
           .specBorderAll(ThemeManager.shared.rawToken("borders-default"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
         }
-
+        .specColumnCap()
     })
   }
 }
