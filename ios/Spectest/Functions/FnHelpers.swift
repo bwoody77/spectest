@@ -5258,6 +5258,19 @@ struct SpecWidthCap: Layout {
     }
 }
 
+extension View {
+    /// A text in a vertical button that hugs its content (I-10754), drawn at
+    /// `edge` of the button's box (`space`): 0.5 centered, 1 trailing. The browser's text
+    /// is as wide as the button; a full-width frame here would stretch the
+    /// button, and a visual effect moves the words without touching layout.
+    func specButtonText(_ edge: CGFloat, in space: String) -> some View {
+        visualEffect { content, text in
+            let box = text.bounds(of: .named(space)) ?? CGRect(origin: .zero, size: text.size)
+            return content.offset(x: box.minX + (box.width - text.size.width) * edge)
+        }
+    }
+}
+
 struct SpecPaneContentModifier: ViewModifier {
     let alignment: HorizontalAlignment
     @State private var pane = SpecPaneWidth()
