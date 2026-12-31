@@ -5312,6 +5312,42 @@ extension View {
 }
 // END specWidthCap
 
+// MARK: - A content-width column its children stretch across (I-10775)
+//
+// A web column in a row is as wide as its widest child, and its stretched
+// children are that wide too. A full-width frame in a VStack takes the whole
+// offer instead, so one stretched child spread the column across the row.
+
+/// Offers its one subview its own natural width, or the offer when that is
+/// less, so what fills in it fills that width. `off` changes nothing.
+struct SpecHugWidthLayout: Layout {
+    let off: Bool
+
+    private func fitted(_ proposal: ProposedViewSize, _ view: LayoutSubview) -> ProposedViewSize {
+        if off { return proposal }
+        let natural = view.sizeThatFits(ProposedViewSize(width: nil, height: proposal.height)).width
+        return ProposedViewSize(width: min(natural, proposal.width ?? .infinity), height: proposal.height)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let view = subviews.first else { return .zero }
+        return view.sizeThatFits(fitted(proposal, view))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard let view = subviews.first else { return }
+        view.place(at: bounds.origin, anchor: .topLeading, proposal: fitted(proposal, view))
+    }
+}
+
+extension View {
+    /// A column as wide as its widest child, except while `unless` holds.
+    func specHugWidth(unless off: Bool = false) -> some View {
+        SpecHugWidthLayout(off: off) { self }
+    }
+}
+// END specHugWidth
+
 /// "55%" → 0.55; nil for anything that is not a plain percent.
 func specPercentFraction(_ val: Any?) -> CGFloat? {
     guard let s = val as? String else { return nil }
@@ -10461,9 +10497,9 @@ extension EnvironmentValues {
 }
 
 /// Whether the mount stands in a box with no `layout:`, where the web draws a
-/// plain text button inline (spec#585). Set only for a component whose root
+/// plain text or vertical button inline (spec#585). Set only for a component whose root
 /// `match` has such a button in one arm and a card in another: the card fills
-/// the box, the button stays as wide as its words.
+/// the box, the button stays as wide as its content.
 private struct SpecMountInlineKey: EnvironmentKey {
     static let defaultValue = false
 }
