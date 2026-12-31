@@ -163,6 +163,7 @@ struct TreeDemoView: View {
             .specColumnCap(inRow: true)
             .padding(.leading, specBorderWidth(ThemeManager.shared.rawToken("borders-accent-interactive")))
             .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
+            .frame(maxWidth: .infinity, alignment: .leading)
             .background(ThemeManager.shared.color("surface"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
             .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
             .specBorderSides(nil, top: nil, right: nil, bottom: nil, left: ThemeManager.shared.rawToken("borders-accent-interactive"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
@@ -252,6 +253,7 @@ struct TreeDemoView: View {
             _specArm0
           }
         }
+        .specHugWidth()
         .specColumnCap(inRow: true)
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         .background(ThemeManager.shared.color("surface-raised"), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
