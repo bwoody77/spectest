@@ -11,9 +11,13 @@ final class PackedTabsViewModel {
   var tabs: Any? = nil
   var variant: Any = "pill"
   var focusedId: Any = ""
+  var md: Any { SpecViewport.shared.width >= 768 }
+  var web: Any { SpecViewport.shared.width >= 1 }
   var stripBg: Any { (specEq(variant, "pill") ? ThemeManager.shared.rawToken("surface") : "transparent") }
-  var stripBorder: Any { (specEq(variant, "pill") ? ThemeManager.shared.rawToken("borders-default") : "1px solid transparent") }
-  var stripBorderBot: Any { (specEq(variant, "pill") ? ThemeManager.shared.rawToken("borders-default") : specAdd("1px solid ", ThemeManager.shared.rawToken("border"))) }
+  var phoneRule: Any { ((specEq(variant, "underline") && (web) as? Bool ?? false) && ((!((md) as? Bool ?? false))) as? Bool ?? false) }
+  var stripBorder: Any { (specEq(variant, "pill") ? ThemeManager.shared.rawToken("borders-default") : ((phoneRule) as? Bool ?? false ? "none" : "1px solid transparent")) }
+  var stripBorderBot: Any { (specEq(variant, "pill") ? ThemeManager.shared.rawToken("borders-default") : ((phoneRule) as? Bool ?? false ? "none" : specAdd("1px solid ", ThemeManager.shared.rawToken("border")))) }
+  var stripShadow: Any { ((phoneRule) as? Bool ?? false ? specAdd("inset 0 -1px 0 ", ThemeManager.shared.rawToken("border")) : "") }
   var stripRadius: Any { (specEq(variant, "pill") ? "12px" : "0px") }
   var stripPad: Any { (specEq(variant, "pill") ? "6px" : "0px") }
   var tabStopId: Any { (specNeq(focusedId, "") ? focusedId : activeTab) }
@@ -89,6 +93,7 @@ struct PackedTabsView: View {
       .frame(maxWidth: specMountFills ? .infinity : nil, alignment: .center)
       .background(specFill(vm.stripBg), in: RoundedRectangle(cornerRadius: specPx(vm.stripRadius)))
       .specBorderSides(vm.stripBorder, top: nil, right: nil, bottom: vm.stripBorderBot, left: nil, radius: specPx(vm.stripRadius))
+      .specBoxShadow(vm.stripShadow, radius: specPx(vm.stripRadius))
       .focusable()
       .onKeyPress(.rightArrow) { Task { @MainActor in await vm.moveFocus(1) }; return .handled }
       .onKeyPress(.leftArrow) { Task { @MainActor in await vm.moveFocus(-1) }; return .handled }
