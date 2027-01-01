@@ -89,6 +89,7 @@ struct TreeView: View {
         }
       }
       .specColumnCap()
+      .accessibilityElement(children: .contain)
       .accessibilityLabel(specString("Tree navigation"))
     }
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
