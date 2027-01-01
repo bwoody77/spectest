@@ -5,7 +5,7 @@ func resolveSegmentMeta(_ data: Any = Optional<Any>.none as Any, _ colors: Any =
   let colors = specArr(colors)
   let labelKey = specString(labelKey)
   let colorKey = specString(colorKey)
-  return data.enumerated().map { (i, el) in ({ (d, i) -> Any in
+  return data.enumerated().map { (_specI, _specEl) in ({ (d, i) -> Any in
   return ["label": specString(specCoalesce(specGet(d, labelKey), i)) as Any, "color": _sliceColor(d, i, colors, colorKey)]
-})(el, Double(i)) }
+})(_specEl, Double(_specI)) }
 }

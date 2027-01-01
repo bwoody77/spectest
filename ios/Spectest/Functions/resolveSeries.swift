@@ -10,9 +10,9 @@ func resolveSeries(_ type: Any = Optional<Any>.none as Any, _ series: Any = Opti
     return ([] as [Any])
   }
   if (!specIsNil(series) && (Double(series.count) > 0.0)) {
-    return series.enumerated().map { (i, el) in ({ (s, i) -> Any in
+    return series.enumerated().map { (_specI, _specEl) in ({ (s, i) -> Any in
   return ["key": specGet(s, "key"), "label": specCoalesce(specGet(s, "label"), specGet(s, "key")), "color": specCoalesce(specGet(s, "color"), specCoalesce(specGet(colors, i), _defaultColor(i))), "dashed": specCoalesce(specGet(s, "dashed"), false)]
-})(el, Double(i)) }
+})(_specEl, Double(_specI)) }
   }
   var k: Any = specCoalesce(yKey, "y")
   var c: Any = ((!specIsNil(color) && (color != "")) ? (color as Any as Any?) : _defaultColor(0.0))
