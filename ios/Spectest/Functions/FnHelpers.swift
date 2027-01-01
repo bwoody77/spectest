@@ -10524,6 +10524,19 @@ extension EnvironmentValues {
     }
 }
 
+/// Whether the mount is a cell of any grid, whatever its `align:` (spec#602): a
+/// registry Button at the component's root then fills its column's width.
+private struct SpecGridColumnKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    var specGridColumn: Bool {
+        get { self[SpecGridColumnKey.self] }
+        set { self[SpecGridColumnKey.self] = newValue }
+    }
+}
+
 // ── Bound align as stretch (Vector #3061) ────────────────────────────────
 // Whether a bound `align:` stretches its children on the cross axis, as the
 // web's align-items does: stretch, normal, an unset or empty value, and a
