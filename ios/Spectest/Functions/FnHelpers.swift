@@ -10511,6 +10511,19 @@ extension EnvironmentValues {
     }
 }
 
+/// Whether the mount is a cell of a grid that stretches its cells (spec#597):
+/// the component's root then fills the row's height before its paint.
+private struct SpecGridCellKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    var specGridCell: Bool {
+        get { self[SpecGridCellKey.self] }
+        set { self[SpecGridCellKey.self] = newValue }
+    }
+}
+
 // ── Bound align as stretch (Vector #3061) ────────────────────────────────
 // Whether a bound `align:` stretches its children on the cross axis, as the
 // web's align-items does: stretch, normal, an unset or empty value, and a

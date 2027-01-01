@@ -36,7 +36,7 @@ struct StatsBarView: View {
   var body: some View {
     let _ = vm._specTakeDispatch(onDispatch)
     let _ = vm._specTakeProps(_specParamKey) { vm.done = done; vm.inProgress = inProgress; vm.todo = todo; vm.total = total }
-    SpecGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
+    SpecGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4")), stretch: true) {
       VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
         HStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
           Image(systemName: specIconName(specString("list")))
@@ -71,6 +71,7 @@ struct StatsBarView: View {
       .specColumnCap(inRow: true)
       .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
       .frame(maxWidth: .infinity, alignment: .leading)
+      .frame(maxHeight: .infinity, alignment: .topLeading)
       .background(specFill(ThemeManager.shared.rawToken("gradient-stat-primary-subtle")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .hoverEffect(.highlight)
@@ -111,6 +112,7 @@ struct StatsBarView: View {
       .specColumnCap(inRow: true)
       .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
       .frame(maxWidth: .infinity, alignment: .leading)
+      .frame(maxHeight: .infinity, alignment: .topLeading)
       .background(specFill(ThemeManager.shared.rawToken("gradient-stat-success-subtle")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .hoverEffect(.highlight)
@@ -151,6 +153,7 @@ struct StatsBarView: View {
       .specColumnCap(inRow: true)
       .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
       .frame(maxWidth: .infinity, alignment: .leading)
+      .frame(maxHeight: .infinity, alignment: .topLeading)
       .background(specFill(ThemeManager.shared.rawToken("gradient-stat-warning-subtle")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .hoverEffect(.highlight)
@@ -191,6 +194,7 @@ struct StatsBarView: View {
       .specColumnCap(inRow: true)
       .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
       .frame(maxWidth: .infinity, alignment: .leading)
+      .frame(maxHeight: .infinity, alignment: .topLeading)
       .background(specFill(ThemeManager.shared.rawToken("gradient-stat-neutral-subtle")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
       .hoverEffect(.highlight)

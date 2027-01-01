@@ -175,7 +175,7 @@ struct DataGridDemoView: View {
             }
             .specColumnCap()
             }
-            SpecGrid(columns: specGridColumns("1fr 1fr", gap: specPx(ThemeManager.shared.rawToken("spacing-3"))), spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
+            SpecGrid(columns: specGridColumns("1fr 1fr", gap: specPx(ThemeManager.shared.rawToken("spacing-3"))), spacing: specPx(ThemeManager.shared.rawToken("spacing-3")), stretch: true) {
               VStack(alignment: .leading) {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
                   Text(verbatim: specString("Category"))
@@ -190,6 +190,7 @@ struct DataGridDemoView: View {
                 }
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
               }
+              .frame(maxHeight: .infinity, alignment: .topLeading)
               .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
               VStack(alignment: .leading) {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
@@ -206,6 +207,7 @@ struct DataGridDemoView: View {
                 }
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
               }
+              .frame(maxHeight: .infinity, alignment: .topLeading)
               .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
               VStack(alignment: .leading) {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
@@ -234,6 +236,7 @@ struct DataGridDemoView: View {
                 .specColumnCap(inRow: true)
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
               }
+              .frame(maxHeight: .infinity, alignment: .topLeading)
               .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
               VStack(alignment: .leading) {
                 VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
@@ -249,6 +252,7 @@ struct DataGridDemoView: View {
                 }
                 .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
               }
+              .frame(maxHeight: .infinity, alignment: .topLeading)
               .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
             }
 

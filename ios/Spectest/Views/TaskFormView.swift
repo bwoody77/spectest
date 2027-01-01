@@ -177,7 +177,7 @@ struct TaskFormView: View {
             .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(.separator)))
             .specAccessibilityLabel(specFieldName("", "Notes"))
           }
-          SpecGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
+          SpecGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4")), stretch: true) {
             VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
               VStack(alignment: .leading, spacing: 4) {
                 Text(specString("Assignee")).font(.subheadline).foregroundStyle(.secondary)
@@ -222,6 +222,7 @@ struct TaskFormView: View {
               }
             }
             .specColumnCap(inRow: true)
+            .frame(maxHeight: .infinity, alignment: .topLeading)
             VStack(alignment: .leading, spacing: 4) {
               Text(specString("Priority")).font(.subheadline).foregroundStyle(.secondary)
               Menu {
@@ -256,7 +257,7 @@ struct TaskFormView: View {
             }
           }
 
-          SpecGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
+          SpecGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4")), stretch: true) {
             VStack(alignment: .leading, spacing: 4) {
               Text(specString("Status")).font(.subheadline).foregroundStyle(.secondary)
               Menu {

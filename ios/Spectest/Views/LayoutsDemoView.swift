@@ -345,7 +345,7 @@ struct LayoutsDemoView: View {
                 .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-body-md-fontWeight")))
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
-              SpecGrid(columns: [GridItem(.adaptive(minimum: 200), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
+              SpecGrid(columns: [GridItem(.adaptive(minimum: 200), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4")), stretch: true) {
                 ForEach(Array(specArr([["label": "Users" as Any, "value": "1,284" as Any] as [String: Any], ["label": "Revenue" as Any, "value": "$42.5k" as Any] as [String: Any], ["label": "Orders" as Any, "value": "856" as Any] as [String: Any]] as [Any]).enumerated()), id: \.offset) { _idx, stat in
                   VStack(alignment: .leading) {
                     VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-1"))) {
@@ -362,6 +362,7 @@ struct LayoutsDemoView: View {
                     }
                     .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
                   }
+                  .frame(maxHeight: .infinity, alignment: .topLeading)
                   .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
                 }
               }
@@ -491,7 +492,7 @@ struct LayoutsDemoView: View {
                 .foregroundStyle(ThemeManager.shared.color("text-secondary"))
             }
 
-            SpecGrid(columns: [GridItem(.adaptive(minimum: 200), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
+            SpecGrid(columns: [GridItem(.adaptive(minimum: 200), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4")), stretch: true) {
               ForEach(Array(specArr([["title": "Declarative" as Any, "desc": "Write what you want, not how to render it." as Any] as [String: Any], ["title": "Tiny Output" as Any, "desc": "~2 KB runtime. Zero dependencies." as Any] as [String: Any], ["title": "Theme-able" as Any, "desc": "Design tokens power every component." as Any] as [String: Any]] as [Any]).enumerated()), id: \.offset) { _idx, feat in
                 VStack(alignment: .leading) {
                   VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
@@ -506,6 +507,7 @@ struct LayoutsDemoView: View {
                   }
                   .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
                 }
+                .frame(maxHeight: .infinity, alignment: .topLeading)
                 .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
               }
             }

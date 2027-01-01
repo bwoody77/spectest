@@ -640,7 +640,7 @@ struct ThemeBuilderView: View {
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
 
-          SpecGrid(columns: specGridColumns("1fr 1fr", gap: specPx(ThemeManager.shared.rawToken("spacing-3"))), spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
+          SpecGrid(columns: specGridColumns("1fr 1fr", gap: specPx(ThemeManager.shared.rawToken("spacing-3"))), spacing: specPx(ThemeManager.shared.rawToken("spacing-3")), stretch: true) {
             ForEach(Array(specArr([["id": "sharp" as Any, "label": "Sharp" as Any, "desc": "0 px" as Any, "r": "0px" as Any] as [String: Any], ["id": "default" as Any, "label": "Default" as Any, "desc": "8 px" as Any, "r": "8px" as Any] as [String: Any], ["id": "rounded" as Any, "label": "Rounded" as Any, "desc": "14 px" as Any, "r": "14px" as Any] as [String: Any], ["id": "pill" as Any, "label": "Pill" as Any, "desc": "∞" as Any, "r": "9999px" as Any] as [String: Any]] as [Any]).enumerated()), id: \.offset) { _idx, p in
               Button(action: { specClick { vm.setRadius(specGet(p, "id")) } }) {
               VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
@@ -666,6 +666,7 @@ struct ThemeBuilderView: View {
               .padding(specBorderWidth((specEq(vm.radiusPreset, specGet(p, "id")) ? ThemeManager.shared.rawToken("borders-accent-interactive") : ThemeManager.shared.rawToken("borders-default"))))
               .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
               .frame(maxWidth: .infinity, alignment: .center)
+              .frame(maxHeight: .infinity, alignment: .top)
               .background((specEq(vm.radiusPreset, specGet(p, "id")) ? ThemeManager.shared.color("info-bg") : ThemeManager.shared.color("surface-raised")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
               .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
               .specBorderAll((specEq(vm.radiusPreset, specGet(p, "id")) ? ThemeManager.shared.rawToken("borders-accent-interactive") : ThemeManager.shared.rawToken("borders-default")), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
@@ -754,7 +755,7 @@ struct ThemeBuilderView: View {
               .foregroundStyle(ThemeManager.shared.color("text-secondary"))
           }
 
-          SpecGrid(columns: specGridColumns("1fr 1fr", gap: specPx(ThemeManager.shared.rawToken("spacing-3"))), spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
+          SpecGrid(columns: specGridColumns("1fr 1fr", gap: specPx(ThemeManager.shared.rawToken("spacing-3"))), spacing: specPx(ThemeManager.shared.rawToken("spacing-3")), stretch: true) {
             ForEach(Array(specArr([["id": "flat" as Any, "label": "Flat" as Any, "desc": "No shadows" as Any] as [String: Any], ["id": "subtle" as Any, "label": "Subtle" as Any, "desc": "Minimal depth" as Any] as [String: Any], ["id": "default" as Any, "label": "Default" as Any, "desc": "Balanced" as Any] as [String: Any], ["id": "bold" as Any, "label": "Bold" as Any, "desc": "Strong depth" as Any] as [String: Any]] as [Any]).enumerated()), id: \.offset) { _idx, p in
               Button(action: { specClick { vm.setShadow(specGet(p, "id")) } }) {
               VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
@@ -787,6 +788,7 @@ default: return ThemeManager.shared.rawToken("elevation-raised")
               .padding(specBorderWidth((specEq(vm.shadowPreset, specGet(p, "id")) ? ThemeManager.shared.rawToken("borders-accent-interactive") : ThemeManager.shared.rawToken("borders-default"))))
               .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
               .frame(maxWidth: .infinity, alignment: .center)
+              .frame(maxHeight: .infinity, alignment: .top)
               .background((specEq(vm.shadowPreset, specGet(p, "id")) ? ThemeManager.shared.color("info-bg") : ThemeManager.shared.color("surface-raised")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
               .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
               .specBorderAll((specEq(vm.shadowPreset, specGet(p, "id")) ? ThemeManager.shared.rawToken("borders-accent-interactive") : ThemeManager.shared.rawToken("borders-default")), radius: specPx(ThemeManager.shared.rawToken("radius-md")))

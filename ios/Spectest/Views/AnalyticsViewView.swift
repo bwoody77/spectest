@@ -59,7 +59,7 @@ struct AnalyticsViewView: View {
       }
 
       if (vm.statsLoading) as? Bool ?? false {
-      SpecGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
+      SpecGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4")), stretch: true) {
         if (vm.statsLoading) as? Bool ?? false {
           RoundedRectangle(cornerRadius: 8)
             .fill(Color(.tertiarySystemGroupedBackground))
@@ -81,7 +81,7 @@ struct AnalyticsViewView: View {
       }
 
       }
-      SpecGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
+      SpecGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4")), stretch: true) {
         VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
           Image(systemName: specIconName(specString("list")))
             .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-xl"))))
@@ -106,6 +106,7 @@ struct AnalyticsViewView: View {
         .specColumnCap(.center, inRow: true)
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         .frame(maxWidth: .infinity, alignment: .center)
+        .frame(maxHeight: .infinity, alignment: .top)
         .background(specFill(ThemeManager.shared.rawToken("gradient-stat-primary")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
         .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
         .hoverEffect(.highlight)
@@ -133,6 +134,7 @@ struct AnalyticsViewView: View {
         .specColumnCap(.center, inRow: true)
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         .frame(maxWidth: .infinity, alignment: .center)
+        .frame(maxHeight: .infinity, alignment: .top)
         .background(specFill(ThemeManager.shared.rawToken("gradient-stat-success")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
         .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
         .hoverEffect(.highlight)
@@ -160,6 +162,7 @@ struct AnalyticsViewView: View {
         .specColumnCap(.center, inRow: true)
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         .frame(maxWidth: .infinity, alignment: .center)
+        .frame(maxHeight: .infinity, alignment: .top)
         .background(specFill(ThemeManager.shared.rawToken("gradient-stat-warning")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
         .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
         .hoverEffect(.highlight)
@@ -187,12 +190,13 @@ struct AnalyticsViewView: View {
         .specColumnCap(.center, inRow: true)
         .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         .frame(maxWidth: .infinity, alignment: .center)
+        .frame(maxHeight: .infinity, alignment: .top)
         .background(specFill(ThemeManager.shared.rawToken("gradient-stat-neutral")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
         .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
         .hoverEffect(.highlight)
       }
 
-      SpecGrid(columns: specGridColumns("1fr", gap: specPx(ThemeManager.shared.rawToken("spacing-5"))), spacing: specPx(ThemeManager.shared.rawToken("spacing-5"))) {
+      SpecGrid(columns: specGridColumns("1fr", gap: specPx(ThemeManager.shared.rawToken("spacing-5"))), spacing: specPx(ThemeManager.shared.rawToken("spacing-5")), stretch: true) {
         VStack(alignment: .leading) {
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
             Text(verbatim: specString("Status Breakdown"))
@@ -272,6 +276,7 @@ struct AnalyticsViewView: View {
           .specColumnCap(inRow: true)
           .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         }
+        .frame(maxHeight: .infinity, alignment: .topLeading)
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
         VStack(alignment: .leading) {
           VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
@@ -367,6 +372,7 @@ struct AnalyticsViewView: View {
           .specColumnCap(inRow: true)
           .padding(specPx(ThemeManager.shared.rawToken("spacing-5")))
         }
+        .frame(maxHeight: .infinity, alignment: .topLeading)
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
       }
 
@@ -376,7 +382,7 @@ struct AnalyticsViewView: View {
             .tracking(-0.01 * specPx(ThemeManager.shared.rawToken("type-heading-md-fontSize")))
             .font(.title)
             .fontWeight(specFontWeight(ThemeManager.shared.rawToken("type-heading-md-fontWeight")))
-          SpecGrid(columns: [GridItem(.adaptive(minimum: 200), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
+          SpecGrid(columns: [GridItem(.adaptive(minimum: 200), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4")), stretch: true) {
             VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
               Image(systemName: specIconName(specString("user")))
                 .font(.system(size: specPx(ThemeManager.shared.rawToken("icon-lg"))))
@@ -401,6 +407,7 @@ struct AnalyticsViewView: View {
             .specColumnCap(.center, inRow: true)
             .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
             .frame(maxWidth: .infinity, alignment: .center)
+            .frame(maxHeight: .infinity, alignment: .top)
             .background(specFill(ThemeManager.shared.rawToken("gradient-stat-primary-subtle")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
             .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
             .hoverEffect(.highlight)
@@ -428,6 +435,7 @@ struct AnalyticsViewView: View {
             .specColumnCap(.center, inRow: true)
             .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
             .frame(maxWidth: .infinity, alignment: .center)
+            .frame(maxHeight: .infinity, alignment: .top)
             .background(specFill(ThemeManager.shared.rawToken("gradient-stat-success-subtle")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
             .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
             .hoverEffect(.highlight)
@@ -455,6 +463,7 @@ struct AnalyticsViewView: View {
             .specColumnCap(.center, inRow: true)
             .padding(specPx(ThemeManager.shared.rawToken("spacing-4")))
             .frame(maxWidth: .infinity, alignment: .center)
+            .frame(maxHeight: .infinity, alignment: .top)
             .background(specFill(ThemeManager.shared.rawToken("gradient-stat-warning-subtle")), in: RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
             .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-md"))))
             .hoverEffect(.highlight)

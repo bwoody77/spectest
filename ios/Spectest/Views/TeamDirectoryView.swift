@@ -103,7 +103,7 @@ struct TeamDirectoryView: View {
       }
       .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
       if (vm.usersLoading) as? Bool ?? false {
-      SpecGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
+      SpecGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4")), stretch: true) {
         if (vm.usersLoading) as? Bool ?? false {
           RoundedRectangle(cornerRadius: 8)
             .fill(Color(.tertiarySystemGroupedBackground))
@@ -139,7 +139,7 @@ struct TeamDirectoryView: View {
       }
       .specColumnCap()
       }
-      SpecGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
+      SpecGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: specPx(ThemeManager.shared.rawToken("spacing-4")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-4")), stretch: true) {
         ForEach(Array(specArr(vm.searchResults).enumerated()), id: \.offset) { idx, user in
           VStack(alignment: .leading) {
             VStack(alignment: .center, spacing: specPx(ThemeManager.shared.rawToken("spacing-4"))) {
@@ -192,6 +192,7 @@ struct TeamDirectoryView: View {
             .clipShape(RoundedRectangle(cornerRadius: specPx(ThemeManager.shared.rawToken("radius-lg"))))
             .hoverEffect(.highlight)
           }
+          .frame(maxHeight: .infinity, alignment: .topLeading)
           .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
         }
       }

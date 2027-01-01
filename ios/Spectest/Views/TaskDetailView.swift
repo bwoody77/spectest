@@ -118,7 +118,7 @@ struct TaskDetailView: View {
           .specBorderSides(nil, top: nil, right: nil, bottom: nil, left: ThemeManager.shared.rawToken("borders-accent-interactive-strong"), radius: specPx(ThemeManager.shared.rawToken("radius-md")))
           SpecRemoteImage(url: "https://via.placeholder.com/64", fill: false, spinner: true)
           .accessibilityLabel(specString("Task thumbnail"))
-          SpecGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: specPx(ThemeManager.shared.rawToken("spacing-3")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-3"))) {
+          SpecGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: specPx(ThemeManager.shared.rawToken("spacing-3")))], spacing: specPx(ThemeManager.shared.rawToken("spacing-3")), stretch: true) {
             VStack(alignment: .leading) {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
                 Text(verbatim: specString("Status"))
@@ -133,6 +133,7 @@ struct TaskDetailView: View {
               .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
               .hoverEffect(.highlight)
             }
+            .frame(maxHeight: .infinity, alignment: .topLeading)
             .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
             VStack(alignment: .leading) {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
@@ -148,6 +149,7 @@ struct TaskDetailView: View {
               .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
               .hoverEffect(.highlight)
             }
+            .frame(maxHeight: .infinity, alignment: .topLeading)
             .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
             VStack(alignment: .leading) {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
@@ -164,6 +166,7 @@ struct TaskDetailView: View {
               .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
               .hoverEffect(.highlight)
             }
+            .frame(maxHeight: .infinity, alignment: .topLeading)
             .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
             VStack(alignment: .leading) {
               VStack(alignment: .leading, spacing: specPx(ThemeManager.shared.rawToken("spacing-2"))) {
@@ -182,6 +185,7 @@ struct TaskDetailView: View {
               .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
               .hoverEffect(.highlight)
             }
+            .frame(maxHeight: .infinity, alignment: .topLeading)
             .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
           }
 
