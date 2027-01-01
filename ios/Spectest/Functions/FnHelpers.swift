@@ -5356,13 +5356,15 @@ func specPercentFraction(_ val: Any?) -> CGFloat? {
     return CGFloat(n / 100)
 }
 
-/// A BOUND `max-width:` (2026-10-19, Vector #980). CSS reads "100%", "none",
-/// "auto" and anything it cannot parse as no cap, but specPx reads them as 0,
-/// so `.frame(maxWidth: specPx(vm.maxWidth))` crushed Vector's TimeField —
-/// `maxWidth: '100%'` from the caller — to a zero-wide column.
-func specMaxPx(_ val: Any?) -> CGFloat {
-    let px = specPx(_unwrapOptional(val) ?? "")
-    return px > 0 ? px : .infinity
+/// A bound or token `max-width:` (2026-10-19, Vector #980). CSS reads "100%",
+/// "none", "auto" and anything it cannot parse as no cap, but specPx reads them
+/// as 0, so `.frame(maxWidth: specPx(vm.maxWidth))` crushed Vector's TimeField,
+/// `maxWidth: '100%'` from the caller, to a zero-wide column. No cap is nil, so
+/// the frame does nothing (spec#596), or the whole offer with `fill`, where the
+/// box would fill its parent with no max-width written.
+func specMaxPx(_ val: Any?, font: CGFloat = 16, fill: Bool = false) -> CGFloat? {
+    if let px = specSizeCap(val, font: font), px > 0 { return px }
+    return fill ? .infinity : nil
 }
 
 // MARK: - A text's min-width / max-width (I-7823)
@@ -5373,10 +5375,31 @@ func specMaxPx(_ val: Any?) -> CGFloat {
 // in a column that does not stretch, stays as wide as its words. In a
 // stretching column it fills up to the cap, which `fill` asks for.
 
+/// A `max-width:` / `max-height:` known only when the view draws, in points: a
+/// number, px, ch (0.6 of `font`), em (`font`) or rem (16); nil for no cap,
+/// which is "none", "auto", "", a percent and anything unreadable (spec#596).
+/// 0 is a cap: a closed accordion's panel has a max-height of "0". Keep the
+/// factors in step with size-cap.ts, which reads a literal.
+func specSizeCap(_ val: Any?, font: CGFloat = 16) -> CGFloat? {
+    guard let raw = _unwrapOptional(val) else { return nil }
+    guard let s = raw as? String else {
+        let n = (raw as? Double) ?? (raw as? Int).map(Double.init)
+        return n.flatMap { $0.isFinite && $0 >= 0 ? CGFloat($0) : nil }
+    }
+    let t = s.trimmingCharacters(in: .whitespaces).lowercased()
+    let units: [(String, CGFloat)] = [("rem", 16), ("em", font), ("ch", font * 0.6), ("px", 1)]
+    let unit = units.first { t.hasSuffix($0.0) }
+    let digits = t.dropLast(unit?.0.count ?? 0)
+    // Double() alone also reads "inf", "nan", "1e3" and "-4".
+    guard digits.allSatisfy({ ("0"..."9").contains($0) || $0 == "." }), let n = Double(digits) else { return nil }
+    return CGFloat(n) * (unit?.1 ?? 1)
+}
+
 /// The width a min-/max-width value stands for, or nil for none: "auto",
 /// "none", "", 0 and anything unreadable, and a max of "100%" (the parent
-/// already offers no more). A percent is of `base`, else the screen.
-func specWidthBound(_ val: Any?, base: CGFloat?, isMax: Bool) -> CGFloat? {
+/// already offers no more). A percent is of `base`, else the screen. A max
+/// passes its element's `font` size, and is then read in ch, em and rem too.
+func specWidthBound(_ val: Any?, base: CGFloat?, isMax: Bool, font: CGFloat? = nil) -> CGFloat? {
     guard let raw = _unwrapOptional(val) else { return nil }
     if let s = raw as? String {
         let t = s.trimmingCharacters(in: .whitespaces)
@@ -5385,7 +5408,7 @@ func specWidthBound(_ val: Any?, base: CGFloat?, isMax: Bool) -> CGFloat? {
             let w = max((base ?? specScreenWidth()) * f, 0)
             return w > 0 ? w : nil
         }
-        let px = specPx(t)
+        let px = font.map { specSizeCap(t, font: $0) ?? 0 } ?? specPx(t)
         return px > 0 ? px : nil
     }
     let px = specPx(raw)
@@ -5454,6 +5477,7 @@ struct SpecWidthBoundsModifier: ViewModifier {
     let widthV: Any?
     let minV: Any?
     let maxV: Any?
+    let font: CGFloat
     let fill: Bool
     let alignment: Alignment
     @Environment(\.specPercentBase) private var base
@@ -5463,7 +5487,7 @@ struct SpecWidthBoundsModifier: ViewModifier {
             minW: specWidthBound(minV, base: base.width, isMax: false),
             // A max of "100%" caps a fixed width (the parent does not), so
             // it counts only where there is one.
-            maxW: specWidthBound(maxV, base: base.width, isMax: widthV == nil),
+            maxW: specWidthBound(maxV, base: base.width, isMax: widthV == nil, font: font),
             fill: fill,
             alignment: alignment.horizontal,
             fixedW: specWidthBound(widthV, base: base.width, isMax: false)
@@ -5474,8 +5498,9 @@ struct SpecWidthBoundsModifier: ViewModifier {
 extension View {
     /// A text's `min-width:` / `max-width:`, static ("52px", "45%") or bound,
     /// and the px `width:` they clamp when one is not a literal px (spec#390).
-    func specWidthBounds(width: Any? = nil, min: Any? = nil, max: Any? = nil, fill: Bool = false, alignment: Alignment = .leading) -> some View {
-        modifier(SpecWidthBoundsModifier(widthV: width, minV: min, maxV: max, fill: fill, alignment: alignment))
+    /// `font` is the text's own font size, for a max in ch or em.
+    func specWidthBounds(width: Any? = nil, min: Any? = nil, max: Any? = nil, font: CGFloat = 16, fill: Bool = false, alignment: Alignment = .leading) -> some View {
+        modifier(SpecWidthBoundsModifier(widthV: width, minV: min, maxV: max, font: font, fill: fill, alignment: alignment))
     }
 }
 // END specWidthBounds
@@ -5559,6 +5584,7 @@ struct SpecAspectRatioModifier: ViewModifier {
     let heightV: Any?
     let minV: Any?
     let maxV: Any?
+    let font: CGFloat
     let cutsContent: Bool
     let filled: Bool
     let widthFollows: Bool
@@ -5567,7 +5593,7 @@ struct SpecAspectRatioModifier: ViewModifier {
 
     /// A height, as specWidthBound reads a width: nil for "auto", "none" and 0.
     private func length(_ v: Any?, isMax: Bool = false) -> CGFloat? {
-        specWidthBound(v, base: base.height ?? specScreenHeight(), isMax: isMax)
+        specWidthBound(v, base: base.height ?? specScreenHeight(), isMax: isMax, font: isMax ? font : nil)
     }
 
     func body(content: Content) -> some View {
@@ -5583,10 +5609,10 @@ struct SpecAspectRatioModifier: ViewModifier {
 extension View {
     /// `aspect-ratio:` on a box, after its size frames and before its paint.
     /// `height` is passed only when it is bound (it may be "auto" at runtime).
-    func specAspectRatio(_ ratio: Any?, height: Any? = nil, minHeight: Any? = nil, maxHeight: Any? = nil,
+    func specAspectRatio(_ ratio: Any?, height: Any? = nil, minHeight: Any? = nil, maxHeight: Any? = nil, font: CGFloat = 16,
                          cutsContent: Bool = false, filled: Bool = false, widthFollows: Bool = false,
                          alignment: Alignment = .topLeading) -> some View {
-        modifier(SpecAspectRatioModifier(ratio: ratio, heightV: height, minV: minHeight, maxV: maxHeight,
+        modifier(SpecAspectRatioModifier(ratio: ratio, heightV: height, minV: minHeight, maxV: maxHeight, font: font,
             cutsContent: cutsContent, filled: filled, widthFollows: widthFollows, alignment: alignment))
     }
 }
@@ -9703,7 +9729,8 @@ struct SpecHugScroll<Content: View>: View {
     let content: Content
     @State private var contentHeight: CGFloat? = nil
     @Environment(\.specPercentBase) private var base
-    init(maxHeight: CGFloat, alignment: HorizontalAlignment = .leading, @ViewBuilder content: () -> Content) {
+    /// A nil cap is a bound or token `max-height` that caps nothing (spec#596).
+    init(maxHeight: CGFloat?, alignment: HorizontalAlignment = .leading, @ViewBuilder content: () -> Content) {
         self.capPoints = maxHeight
         self.capFraction = nil
         self.alignment = alignment
