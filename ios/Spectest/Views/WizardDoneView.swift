@@ -55,6 +55,7 @@ struct WizardDoneView: View {
     }
     .specColumnCap(.center)
     .foregroundStyle(ThemeManager.shared.color("text-primary"))
+    .frame(maxWidth: .infinity, alignment: .center)
     .environment(\.font, ThemeManager.shared.themeFont())
     .fontDesign(ThemeManager.shared.fontDesign())
     .specAnchoredPanelHost()
