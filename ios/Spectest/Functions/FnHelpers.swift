@@ -4901,14 +4901,15 @@ struct SpecKeyedEntry: Identifiable {
 }
 
 /// The list paired with its keys. A key that repeats (or is empty) is made
-/// unique with the offset, so ForEach never sees two rows with one id.
-func specKeyed(_ arr: [Any], _ keyOf: (Any) -> Any) -> [SpecKeyedEntry] {
+/// unique with the offset, so every row shows and ForEach never sees two rows
+/// with one id.
+func specKeyed(_ arr: [Any], _ keyOf: (Any) -> Any?) -> [SpecKeyedEntry] {
     var seen = Set<String>()
     var out: [SpecKeyedEntry] = []
     out.reserveCapacity(arr.count)
     for (i, el) in arr.enumerated() {
         var k = specString(keyOf(el))
-        if k.isEmpty || seen.contains(k) { k = k + "#" + String(i) }
+        while k.isEmpty || seen.contains(k) { k += "#" + String(i) }
         seen.insert(k)
         out.append(SpecKeyedEntry(key: k, offset: i, element: el))
     }

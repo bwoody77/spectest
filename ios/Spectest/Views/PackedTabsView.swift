@@ -69,7 +69,8 @@ struct PackedTabsView: View {
     let _ = vm._specTakeProps(_specParamKey) { vm.activeTab = activeTab; vm.countTone = countTone; vm.labelScale = labelScale; vm.size = size; vm.tabs = tabs; vm.variant = variant }
     VStack(alignment: .leading, spacing: 0) {
       SpecFlowLayout(spacing: CGFloat(0)) {
-        ForEach(Array(specArr(vm.tabs).enumerated()), id: \.offset) { _idx, tab in
+        ForEach(specKeyed(specArr(vm.tabs), { tab in specGet(tab, "id") }), id: \.key) { _e1 in
+          let tab = _e1.element
           TabsItemView(active: specEq(specGet(tab, "id"), vm.activeTab), countTone: vm.countTone, divider: specNeq(specGet(tab, "id"), vm.lastId), fillColumn: false, focused: specEq(specGet(tab, "id"), vm.focusedId), labelNoWrap: true, labelScale: vm.labelScale, size: vm.size, tab: tab, tabStop: specEq(specGet(tab, "id"), vm.tabStopId), variant: vm.variant, onDispatch: { specEvent, specPayload in
             _ = specPayload
             switch specString(specEvent) {

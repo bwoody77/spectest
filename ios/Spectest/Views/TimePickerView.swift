@@ -327,7 +327,8 @@ struct TimePickerView: View {
         .specColumnCap()
         if (vm.hasPresets) as? Bool ?? false {
         SpecFlowLayout(spacing: CGFloat(6)) {
-          ForEach(Array(specArr(vm.presetList).enumerated()), id: \.offset) { _idx, p in
+          ForEach(specKeyed(specArr(vm.presetList), { p in specGet(p, "value") }), id: \.key) { _e1 in
+            let p = _e1.element
             Button(action: { specClick { Task { @MainActor in await vm.pickPreset(p) } } }) {
               Text(specString(specGet(p, "label")))
                 .lineLimit(1)
