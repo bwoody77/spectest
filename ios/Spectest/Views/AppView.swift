@@ -254,6 +254,10 @@ struct AppView: View {
           }
           .frame(maxWidth: .infinity)
           .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
+          .padding(.leading, CGFloat(12))
+          .padding(.trailing, CGFloat(12))
+          .padding(.top, CGFloat(6))
+          .padding(.bottom, CGFloat(6))
           .frame(maxWidth: .infinity, alignment: .center)
           .background { Color.clear.specBorderSides(nil, top: nil, right: nil, bottom: ThemeManager.shared.rawToken("borders-default"), left: nil, radius: CGFloat(0)) }
           .background(ThemeManager.shared.color("background"))
@@ -285,7 +289,10 @@ struct AppView: View {
                 }
               }
             }
-
+            .padding(.leading, CGFloat(12))
+            .padding(.trailing, CGFloat(12))
+            .padding(.top, CGFloat(4))
+            .padding(.bottom, CGFloat(4))
           }
           .specColumnCap()
           .padding(.bottom, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
@@ -563,6 +570,7 @@ struct AppView: View {
             .specPaneContent()
             }
             .specFormFieldScroll()
+            .padding(specPx(ThemeManager.shared.rawToken("spacing-3")))
             .specFrameWidth(vm.fullWidth, alignment: .leading)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(ThemeManager.shared.color("surface"))
@@ -701,12 +709,11 @@ struct AppView: View {
           }
           .specColumnCap()
           .padding(.leading, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
-          .frame(width: CGFloat(0), alignment: .leading)
+          .frame(width: CGFloat(280), alignment: .leading)
           .background(ThemeManager.shared.color("surface-raised"))
           .clipped()
           .specBorderSides(nil, top: nil, right: nil, bottom: nil, left: ThemeManager.shared.rawToken("borders-default"), radius: CGFloat(0))
           .specBoxShadow(ThemeManager.shared.rawToken("elevation-overlay"))
-          .specFullBasis(specString("280px") == "100%")
     })
   }
 
@@ -791,12 +798,11 @@ struct AppView: View {
           }
           .specColumnCap()
           .padding(.leading, specBorderWidth(ThemeManager.shared.rawToken("borders-default")))
-          .frame(width: CGFloat(0), alignment: .leading)
+          .frame(width: CGFloat(300), alignment: .leading)
           .background(ThemeManager.shared.color("surface-raised"))
           .clipped()
           .specBorderSides(nil, top: nil, right: nil, bottom: nil, left: ThemeManager.shared.rawToken("borders-default"), radius: CGFloat(0))
           .specBoxShadow(ThemeManager.shared.rawToken("elevation-overlay"))
-          .specFullBasis(specString("300px") == "100%")
     })
   }
 }
