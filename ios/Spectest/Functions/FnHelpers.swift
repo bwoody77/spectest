@@ -4767,6 +4767,24 @@ func specString(_ val: Any?) -> String {
     return String(describing: v)
 }
 
+/// The event name `emit(name)` raises when the name is computed: the one the
+/// compiler gives a literal, and the arm of the parent's switch ("key-down" is
+/// "keyDown", "Pick" is "pick"). A nil name is "", which no arm matches.
+func specEventName(_ name: Any?) -> String {
+    var out = ""
+    var hyphen = false
+    for c in specString(name) {
+        if hyphen {
+            hyphen = false
+            if c >= "a" && c <= "z" && c.isASCII { out += c.uppercased(); continue }
+            out += "-"
+        }
+        if c == "-" { hyphen = true } else { out.append(c) }
+    }
+    if hyphen { out += "-" }
+    return out.prefix(1).lowercased() + out.dropFirst()
+}
+
 /// JS `String(v)` with JS's own text for null ("null"), where specString's
 /// "" is one of the deliberate rules: an `indexOf` / `replace` needle, a map
 /// key, the text a default `sort` compares.
